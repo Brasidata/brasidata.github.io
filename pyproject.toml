@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "brasidatacenter"
-version = "0.23.0"
+version = "0.24.0"
 description = "BrasidataCenter ontology distribution package"
 readme = "README.md"
 license = { text = "Apache-2.0" }

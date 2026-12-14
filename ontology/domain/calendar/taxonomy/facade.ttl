@@ -72,9 +72,9 @@
         "O dia do calendário, por exemplo 2026-10-22. O ano, o mês e o dia da sua descrição de data vêm dele."@pt-br ,
         "El día del calendario, por ejemplo 2026-10-22. El año, el mes y el día de su descripción de fecha salen de él."@es ;
     facade:fieldDatatype xsd:date ;
-    csvw:format "M/d/yyyy (UTC)"@en ,
-        "dd/MM/yyyy (UTC)"@pt-br ,
-        "d/M/yyyy (UTC)"@es ;
+    csvw:format "MMMM d, yyyy (UTC)"@en ,
+        "d 'de' MMMM 'de' yyyy (UTC)"@pt-br ,
+        "d 'de' MMMM 'de' yyyy (UTC)"@es ;
     facade:fieldOrder 1 ;
     facade:isRequired true ;
     facade:isMultivalued false ;

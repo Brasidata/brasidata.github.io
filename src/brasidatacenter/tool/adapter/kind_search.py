@@ -172,13 +172,13 @@ def _score(query: str, names: list[tuple[str, int]]) -> int:
 def search(term: str, limit: int = 8) -> dict[str, Any]:
     """
     What the term names: ``kinds``, the kinds of the taxonomy, best match first, each with its names by language, its
-    definitions and the IFC classes it is bound to; and ``ifc_classes``, the classes of IFC4 whose name has the term in it.
+    definitions and the IFC classes it is bound to, and those of the kinds it is made of (an air conditioning system has the ones of
+    its components); and ``ifc_classes``, the classes of IFC4 whose name has the term in it.
     """
     query = _fold(term).strip()
     if not query:
         return {"kinds": [], "ifc_classes": []}
 
-    bound = _classes_of_kinds()
     scored: list[tuple[int, int, dict[str, Any]]] = []
     for kind in _kinds():
         names = [(name, 0) for name in kind["names"].values()] + [(name, _ALTERNATIVE) for name in kind["others"]]
@@ -193,7 +193,7 @@ def search(term: str, limit: int = 8) -> dict[str, Any]:
             "iri": kind["iri"],
             "names": kind["names"],
             "definitions": kind["definitions"],
-            "ifc": bound.get(kind["iri"], []),
+            "ifc": _bindings_of(kind["iri"]),
         }
         for _, _, kind in scored[:limit]
     ]
