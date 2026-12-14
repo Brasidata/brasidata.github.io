@@ -10,7 +10,7 @@ Browse the published ontologies at **[datacenter.app.br](https://datacenter.app.
 
 | Path | What it is |
 | --- | --- |
-| `ontology/` | The authoritative RDF/Turtle sources, grouped by domain. Domains: `domain/aeco` (core schema, geometry/IFC representation, kind/material taxonomy, catalog), `domain/annotation`, `domain/calendar`, `domain/productivity` and `domain/social`. Tooling vocabularies under `tool/ontobdc`: `core` (including the generated `commands.ttl`, the registry of OntoBDC commands), `facade`, `individual`, `mapping`, `presentation` and `usage`. |
+| `ontology/` | The authoritative RDF/Turtle sources, grouped by domain. Domains: `domain/aeco` (core schema, geometry/IFC representation, kind/material taxonomy, catalog), `domain/annotation`, `domain/calendar`, `domain/planner`, `domain/productivity` and `domain/social`. Tooling vocabularies under `tool/ontobdc`: `core` (including the generated `commands.ttl`, the registry of OntoBDC commands), `facade`, `individual`, `mapping`, `presentation` and `usage`. |
 | `src/brasidatacenter/` | The installable Python package: the resource API (`resources.py`) and the `brasidatacenter` CLI. |
 | `kind_geometric_representation_mapping*.csv` | Reference mapping from AECO element kinds to their geometric representation (IFC class, predefined type, primitive), alongside `domain/aeco/taxonomy/kind.ttl`. |
 | `legacy/` | Superseded tooling (e.g. the old OntoMaker ontology editor), kept for reference and not part of the installed package. |

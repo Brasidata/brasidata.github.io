@@ -4,6 +4,8 @@
 @prefix obdc: <http://datacenter.app.br/ontology/tool/ontobdc/core/ns.ttl#> .
 @prefix socialfacade: <http://datacenter.app.br/ontology/domain/social/taxonomy/facade.ttl#> .
 @prefix productivity: <http://datacenter.app.br/ontology/domain/productivity/taxonomy/type.ttl#> .
+@prefix planner: <http://datacenter.app.br/ontology/domain/planner/taxonomy/type.ttl#> .
+@prefix plannerfacade: <http://datacenter.app.br/ontology/domain/planner/taxonomy/facade.ttl#> .
 @prefix csvw: <http://www.w3.org/ns/csvw#> .
 @prefix dul: <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
@@ -46,6 +48,7 @@
         :RelatedDocumentsField ,
         reference:RelatedEntitiesField ,
         :DependsOnField ,
+        :TaskContextField ,
         socialfacade:TagsField .
 
 :ActionFacade
@@ -323,6 +326,23 @@
     facade:isEditable true ;
     facade:mapsToResource productivity:dependsOn ;
     facade:hasResourceFacade :TaskConstraintReferenceFacade .
+
+:TaskContextField
+    rdf:type facade:FacadeField ;
+    schema:identifier "context" ;
+    schema:name "Context"@en ,
+        "Contexto"@pt-br ,
+        "Contexto"@es ;
+    schema:description "The IRI, in the container graph, of the context the task can be done in."@en ,
+        "O IRI, no grafo do container, do contexto em que a tarefa pode ser feita."@pt-br ,
+        "El IRI, en el grafo del contenedor, del contexto en el que puede hacerse la tarea."@es ;
+    facade:fieldDatatype xsd:anyURI ;
+    facade:fieldOrder 6 ;
+    facade:isRequired false ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:mapsToResource planner:taskContext ;
+    facade:hasResourceFacade plannerfacade:ContextReferenceFacade .
 
 :ExecutesTaskField
     rdf:type facade:FacadeField ;

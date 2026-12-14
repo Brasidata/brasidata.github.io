@@ -24,6 +24,16 @@ ontology:
   frentedetrabalho: http://datacenter.app.br/ontology/domain/productivity/taxonomy/type.ttl#WorkStream
   5w2h: http://datacenter.app.br/ontology/domain/productivity/taxonomy/type.ttl#FiveWTwoH
   fivewtwoh: http://datacenter.app.br/ontology/domain/productivity/taxonomy/type.ttl#FiveWTwoH
+  appointment: http://datacenter.app.br/ontology/domain/planner/taxonomy/type.ttl#Appointment
+  compromisso: http://datacenter.app.br/ontology/domain/planner/taxonomy/type.ttl#Appointment
+  compromiso: http://datacenter.app.br/ontology/domain/planner/taxonomy/type.ttl#Appointment
+  context: http://datacenter.app.br/ontology/domain/planner/taxonomy/type.ttl#Context
+  contexto: http://datacenter.app.br/ontology/domain/planner/taxonomy/type.ttl#Context
+  context_window: http://datacenter.app.br/ontology/domain/planner/taxonomy/type.ttl#ContextWindow
+  contextwindow: http://datacenter.app.br/ontology/domain/planner/taxonomy/type.ttl#ContextWindow
+  janela_de_contexto: http://datacenter.app.br/ontology/domain/planner/taxonomy/type.ttl#ContextWindow
+  janeladecontexto: http://datacenter.app.br/ontology/domain/planner/taxonomy/type.ttl#ContextWindow
+  ventana_de_contexto: http://datacenter.app.br/ontology/domain/planner/taxonomy/type.ttl#ContextWindow
   day: http://datacenter.app.br/ontology/domain/calendar/taxonomy/type.ttl#Day
   dia: http://datacenter.app.br/ontology/domain/calendar/taxonomy/type.ttl#Day
   ifcelement: https://standards.buildingsmart.org/IFC/DEV/IFC4_3/OWL#IfcElement

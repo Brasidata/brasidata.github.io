@@ -1,0 +1,350 @@
+@prefix : <http://datacenter.app.br/ontology/domain/planner/taxonomy/facade.ttl#> .
+@prefix planner: <http://datacenter.app.br/ontology/domain/planner/taxonomy/type.ttl#> .
+@prefix productivity: <http://datacenter.app.br/ontology/domain/productivity/taxonomy/type.ttl#> .
+@prefix reference: <http://datacenter.app.br/ontology/tool/ontobdc/facade/reference.ttl#> .
+@prefix facade: <http://datacenter.app.br/ontology/tool/ontobdc/facade/ns.ttl#> .
+@prefix socialfacade: <http://datacenter.app.br/ontology/domain/social/taxonomy/facade.ttl#> .
+@prefix csvw: <http://www.w3.org/ns/csvw#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix schema: <http://schema.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://datacenter.app.br/ontology/domain/planner/taxonomy/facade.ttl>
+    rdf:type owl:Ontology ;
+    schema:name "Planner Facade"@en ,
+        "Fachada do Planner"@pt-br ,
+        "Fachada del Planner"@es ;
+    schema:description "The public fields of an appointment, a context and a context window."@en ,
+        "Os campos públicos de um compromisso, de um contexto e de uma janela de contexto."@pt-br ,
+        "Los campos públicos de un compromiso, de un contexto y de una ventana de contexto."@es .
+
+#################################################################
+# Facades
+#################################################################
+
+:AppointmentFacade
+    rdf:type facade:DataEntityFacade ;
+    facade:isDeletable true ;
+    facade:isCreatable true ;
+    facade:isCommentable true ;
+    schema:identifier "appointment" ;
+    schema:name "Appointment"@en ,
+        "Compromisso"@pt-br ,
+        "Compromiso"@es ;
+    schema:alternateName "Appointments"@en ;
+    schema:alternateName "Compromissos"@pt-br ;
+    schema:alternateName "Compromisos"@es ;
+    facade:isFacadeOf planner:Appointment ;
+    facade:hasFacadeField
+        :GlobalIdField ,
+        :TitleField ,
+        :DescriptionField ,
+        :CreatedAtField ,
+        :StartsAtField ,
+        :EndsAtField ,
+        :AppointmentContextField ,
+        :AppointmentTaskField ,
+        reference:RelatedEntitiesField ,
+        socialfacade:TagsField .
+
+:ContextFacade
+    rdf:type facade:DataEntityFacade ;
+    facade:isDeletable true ;
+    facade:isCreatable true ;
+    facade:isCommentable true ;
+    schema:identifier "context" ;
+    schema:name "Context"@en ,
+        "Contexto"@pt-br ,
+        "Contexto"@es ;
+    schema:alternateName "Contexts"@en ;
+    schema:alternateName "Contextos"@pt-br ;
+    schema:alternateName "Contextos"@es ;
+    facade:isFacadeOf planner:Context ;
+    facade:hasTreeViewChild [
+        rdf:type facade:TreeViewChild ;
+        facade:childFacade :ContextWindowFacade ;
+        facade:childPath planner:hasContextWindow
+    ] ;
+    facade:hasFacadeField
+        :GlobalIdField ,
+        :TitleField ,
+        :DescriptionField ,
+        :CreatedAtField ,
+        :BookableField ,
+        reference:RelatedEntitiesField ,
+        socialfacade:TagsField .
+
+:ContextWindowFacade
+    rdf:type facade:DataEntityFacade ;
+    facade:isDeletable true ;
+    facade:isCreatable true ;
+    schema:identifier "context_window" ;
+    schema:name "Context window"@en ,
+        "Janela de contexto"@pt-br ,
+        "Ventana de contexto"@es ;
+    schema:alternateName "Context windows"@en ;
+    schema:alternateName "Janelas de contexto"@pt-br ;
+    schema:alternateName "Ventanas de contexto"@es ;
+    facade:isFacadeOf planner:ContextWindow ;
+    facade:hasFacadeField
+        :GlobalIdField ,
+        :TitleField ,
+        :CreatedAtField ,
+        :InContextField ,
+        :WeekdayField ,
+        :WindowStartField ,
+        :WindowEndField ,
+        :ValidFromField ,
+        :ValidUntilField .
+
+:ContextReferenceFacade
+    rdf:type facade:ResourceFacade ;
+    facade:isFacadeOf planner:Context ;
+    facade:hasFacadeField :TitleField .
+
+:TaskReferenceFacade
+    rdf:type facade:ResourceFacade ;
+    facade:isFacadeOf productivity:Task ;
+    facade:hasFacadeField :TitleField .
+
+#################################################################
+# Fields
+#################################################################
+
+:GlobalIdField
+    rdf:type facade:FacadeField ;
+    schema:identifier "global_id" ;
+    schema:name "Global ID"@en ,
+        "Identificador global"@pt-br ,
+        "Identificador global"@es ;
+    facade:fieldDatatype xsd:string ;
+    facade:fieldOrder 0 ;
+    facade:isRequired true ;
+    facade:isMultivalued false ;
+    facade:hasDefault facade:UuidGenerator ;
+    facade:mapsToResource dcterms:identifier .
+
+:TitleField
+    rdf:type facade:FacadeField ;
+    facade:hasListingRole facade:ListingTitle ;
+    schema:identifier "title" ;
+    schema:name "Title"@en ,
+        "Título"@pt-br ,
+        "Título"@es ;
+    facade:fieldDatatype xsd:string ;
+    facade:fieldOrder 1 ;
+    facade:isRequired true ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:mapsToResource dcterms:title .
+
+:DescriptionField
+    rdf:type facade:FacadeField ;
+    facade:hasListingRole facade:ListingSummary ;
+    schema:identifier "description" ;
+    schema:name "Description"@en ,
+        "Descrição"@pt-br ,
+        "Descripción"@es ;
+    facade:fieldDatatype xsd:string ;
+    facade:fieldOrder 2 ;
+    facade:isRequired false ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:mapsToResource dcterms:description .
+
+:CreatedAtField
+    rdf:type facade:FacadeField ;
+    schema:identifier "created_at" ;
+    schema:name "Created at"@en ,
+        "Criado em"@pt-br ,
+        "Creado el"@es ;
+    facade:fieldDatatype xsd:dateTime ;
+    csvw:format "M/d/yyyy h:mm a"@en ,
+        "dd/MM/yyyy HH:mm"@pt-br ,
+        "d/M/yyyy H:mm"@es ;
+    facade:fieldOrder 3 ;
+    facade:isRequired true ;
+    facade:isMultivalued false ;
+    facade:hasDefault facade:CurrentDateTimeGenerator ;
+    facade:mapsToResource dcterms:created .
+
+:StartsAtField
+    rdf:type facade:FacadeField ;
+    schema:identifier "starts_at" ;
+    schema:name "Starts at"@en ,
+        "Começa em"@pt-br ,
+        "Empieza el"@es ;
+    facade:fieldDatatype xsd:dateTime ;
+    csvw:format "M/d/yyyy h:mm a"@en ,
+        "dd/MM/yyyy HH:mm"@pt-br ,
+        "d/M/yyyy H:mm"@es ;
+    facade:fieldOrder 4 ;
+    facade:isRequired true ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:mapsToResource planner:startsAt .
+
+:EndsAtField
+    rdf:type facade:FacadeField ;
+    schema:identifier "ends_at" ;
+    schema:name "Ends at"@en ,
+        "Termina em"@pt-br ,
+        "Termina el"@es ;
+    facade:fieldDatatype xsd:dateTime ;
+    csvw:format "M/d/yyyy h:mm a"@en ,
+        "dd/MM/yyyy HH:mm"@pt-br ,
+        "d/M/yyyy H:mm"@es ;
+    facade:fieldOrder 5 ;
+    facade:isRequired true ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:mapsToResource planner:endsAt .
+
+:AppointmentContextField
+    rdf:type facade:FacadeField ;
+    schema:identifier "context" ;
+    schema:name "Context"@en ,
+        "Contexto"@pt-br ,
+        "Contexto"@es ;
+    schema:description "The IRI, in the container graph, of the context the appointment happens in."@en ,
+        "O IRI, no grafo do container, do contexto em que o compromisso acontece."@pt-br ,
+        "El IRI, en el grafo del contenedor, del contexto en el que ocurre el compromiso."@es ;
+    facade:fieldDatatype xsd:anyURI ;
+    facade:fieldOrder 6 ;
+    facade:isRequired false ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:mapsToResource planner:appointmentContext ;
+    facade:hasResourceFacade :ContextReferenceFacade .
+
+:AppointmentTaskField
+    rdf:type facade:FacadeField ;
+    schema:identifier "task" ;
+    schema:name "Task"@en ,
+        "Tarefa"@pt-br ,
+        "Tarea"@es ;
+    schema:description "The IRI, in the container graph, of the task the appointment is for."@en ,
+        "O IRI, no grafo do container, da tarefa a que o compromisso se destina."@pt-br ,
+        "El IRI, en el grafo del contenedor, de la tarea a la que se destina el compromiso."@es ;
+    facade:fieldDatatype xsd:anyURI ;
+    facade:fieldOrder 7 ;
+    facade:isRequired false ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:mapsToResource planner:appointmentTask ;
+    facade:hasResourceFacade :TaskReferenceFacade .
+
+:BookableField
+    rdf:type facade:FacadeField ;
+    schema:identifier "bookable" ;
+    schema:name "Bookable"@en ,
+        "Agendável"@pt-br ,
+        "Agendable"@es ;
+    schema:description "Whether the time of the context can be booked for appointments: true for the office, false for the commute."@en ,
+        "Se o tempo do contexto pode ser agendado para compromissos: verdadeiro para o escritório, falso para o deslocamento."@pt-br ,
+        "Si el tiempo del contexto puede agendarse para compromisos: verdadero para la oficina, falso para el desplazamiento."@es ;
+    facade:fieldDatatype xsd:boolean ;
+    facade:fieldOrder 4 ;
+    facade:isRequired true ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:mapsToResource planner:bookable .
+
+:InContextField
+    rdf:type facade:FacadeField ;
+    schema:identifier "in_context" ;
+    schema:name "Context"@en ,
+        "Contexto"@pt-br ,
+        "Contexto"@es ;
+    schema:description "The IRI, in the container graph, of the context the person is in during the window."@en ,
+        "O IRI, no grafo do container, do contexto em que a pessoa está durante a janela."@pt-br ,
+        "El IRI, en el grafo del contenedor, del contexto en el que la persona está durante la ventana."@es ;
+    facade:fieldDatatype xsd:anyURI ;
+    facade:fieldOrder 4 ;
+    facade:isRequired true ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:mapsToResource planner:inContext ;
+    facade:hasResourceFacade :ContextReferenceFacade .
+
+:WeekdayField
+    rdf:type facade:FacadeField ;
+    schema:identifier "weekday" ;
+    schema:name "Weekdays"@en ,
+        "Dias da semana"@pt-br ,
+        "Días de la semana"@es ;
+    schema:description "The days of the week on which the window holds, from 1 (Monday) to 7 (Sunday), as in ISO 8601."@en ,
+        "Os dias da semana em que a janela vale, de 1 (segunda-feira) a 7 (domingo), como na ISO 8601."@pt-br ,
+        "Los días de la semana en los que vale la ventana, de 1 (lunes) a 7 (domingo), como en la ISO 8601."@es ;
+    facade:fieldDatatype xsd:integer ;
+    facade:fieldOrder 5 ;
+    facade:isRequired true ;
+    facade:isMultivalued true ;
+    facade:isEditable true ;
+    facade:mapsToResource planner:weekday .
+
+:WindowStartField
+    rdf:type facade:FacadeField ;
+    schema:identifier "window_start" ;
+    schema:name "Start"@en ,
+        "Início"@pt-br ,
+        "Inicio"@es ;
+    facade:fieldDatatype xsd:time ;
+    csvw:format "h:mm a"@en ,
+        "HH:mm"@pt-br ,
+        "H:mm"@es ;
+    facade:fieldOrder 6 ;
+    facade:isRequired true ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:mapsToResource planner:windowStart .
+
+:WindowEndField
+    rdf:type facade:FacadeField ;
+    schema:identifier "window_end" ;
+    schema:name "End"@en ,
+        "Término"@pt-br ,
+        "Fin"@es ;
+    facade:fieldDatatype xsd:time ;
+    csvw:format "h:mm a"@en ,
+        "HH:mm"@pt-br ,
+        "H:mm"@es ;
+    facade:fieldOrder 7 ;
+    facade:isRequired true ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:mapsToResource planner:windowEnd .
+
+:ValidFromField
+    rdf:type facade:FacadeField ;
+    schema:identifier "valid_from" ;
+    schema:name "Valid from"@en ,
+        "Válida de"@pt-br ,
+        "Válida desde"@es ;
+    schema:description "The first date on which the window holds. Without it, the window has always held."@en ,
+        "A primeira data em que a janela vale. Sem ela, a janela sempre valeu."@pt-br ,
+        "La primera fecha en que vale la ventana. Sin ella, la ventana siempre ha valido."@es ;
+    facade:fieldDatatype xsd:date ;
+    facade:fieldOrder 8 ;
+    facade:isRequired false ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:mapsToResource planner:validFrom .
+
+:ValidUntilField
+    rdf:type facade:FacadeField ;
+    schema:identifier "valid_until" ;
+    schema:name "Valid until"@en ,
+        "Válida até"@pt-br ,
+        "Válida hasta"@es ;
+    schema:description "The last date on which the window holds. Without it, the window holds for ever."@en ,
+        "A última data em que a janela vale. Sem ela, a janela vale para sempre."@pt-br ,
+        "La última fecha en que vale la ventana. Sin ella, la ventana vale para siempre."@es ;
+    facade:fieldDatatype xsd:date ;
+    facade:fieldOrder 9 ;
+    facade:isRequired false ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:mapsToResource planner:validUntil .
