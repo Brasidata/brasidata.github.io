@@ -215,11 +215,6 @@
             owl:hasValue ifc4owl:BORED
         ] .
 
-# Estacas — Tipo de fundação profunda utilizada para transmitir cargas a camadas resistentes do solo em maior profundidade.
-# -----------------------------------------------------------------------------
-
-
-
 :BasementIfcBinding rdf:type owl:Class ;
     rdfs:subClassOf aeco:IfcElementBinding ,
         ifc4owl:IfcSpace ,
@@ -686,6 +681,25 @@
             owl:hasValue ifc4owl:ROOFING
         ] .
 
+# CisternaFechada — Cisterna coberta, para armazenamento de água.
+# -----------------------------------------------------------------------------
+
+
+
+:ClosedCisternIfcBinding rdf:type owl:Class ;
+    rdfs:subClassOf aeco:IfcElementBinding ,
+        ifc4owl:IfcTank ,
+        [
+            rdf:type owl:Restriction ;
+            owl:onProperty aeco:bindsIfcElementFor ;
+            owl:hasValue kind:CisternaFechada
+        ] ,
+        [
+            rdf:type owl:Restriction ;
+            owl:onProperty ifc4owl:predefinedType_IfcTank ;
+            owl:hasValue ifc4owl:STORAGE
+        ] .
+
 # TelhaDeAcrilico — Telha de acrílico translúcido.
 # -----------------------------------------------------------------------------
 
@@ -772,7 +786,7 @@
         [
             rdf:type owl:Restriction ;
             owl:onProperty ifc4owl:predefinedType_IfcFooting ;
-            owl:hasValue ifc4owl:FOOTING_PAD
+            owl:hasValue ifc4owl:PAD_FOOTING
         ] ,
         [
             rdf:type owl:Restriction ;
@@ -819,6 +833,11 @@
             rdf:type owl:Restriction ;
             owl:onProperty aeco:bindsIfcElementFor ;
             owl:hasValue kind:MuroDeContencao
+        ] ,
+        [
+            rdf:type owl:Restriction ;
+            owl:onProperty ifc4owl:predefinedType_IfcWall ;
+            owl:hasValue ifc4owl:RETAININGWALL
         ] .
 
 # MuroDeContrafortes — Muro de contenção reforçado por contrafortes.
@@ -1095,8 +1114,14 @@
         ] ,
         [
             rdf:type owl:Restriction ;
-            owl:onProperty aeco:requiresIfcProperty ;
-            owl:hasValue "Pset_DoorCommon.FireRating"
+            owl:onProperty aeco:ifcPropertyCriterion ;
+            owl:hasValue [
+                rdf:type aeco:IfcPropertyCriterion ;
+                aeco:ifcPropertyName "Pset_DoorCommon.FireRating" ;
+                aeco:ifcPropertyForbidden "N/A" ,
+                    "0" ,
+                    ""
+            ]
         ] .
 
 
@@ -2484,6 +2509,25 @@
         ] .
 
 
+# CisternaAberta — Cisterna sem cobertura.
+# -----------------------------------------------------------------------------
+
+
+
+:OpenCisternIfcBinding rdf:type owl:Class ;
+    rdfs:subClassOf aeco:IfcElementBinding ,
+        ifc4owl:IfcTank ,
+        [
+            rdf:type owl:Restriction ;
+            owl:onProperty aeco:bindsIfcElementFor ;
+            owl:hasValue kind:CisternaAberta
+        ] ,
+        [
+            rdf:type owl:Restriction ;
+            owl:onProperty ifc4owl:predefinedType_IfcTank ;
+            owl:hasValue ifc4owl:BASIN
+        ] .
+
 # Porta (Door)
 # -----------------------------------------------------------------------------
 
@@ -2673,15 +2717,6 @@
 # -----------------------------------------------------------------------------
 
 
-
-:PileGroupIfcBinding rdf:type owl:Class ;
-    rdfs:subClassOf aeco:IfcElementBinding ,
-        ifc4owl:IfcPile ,
-        [
-            rdf:type owl:Restriction ;
-            owl:onProperty aeco:bindsIfcElementFor ;
-            owl:hasValue kind:Estacas
-        ] .
 
 # FachadaCortina — Fachada leve não estrutural, geralmente de vidro e perfis metálicos.
 # -----------------------------------------------------------------------------
@@ -2936,6 +2971,11 @@
             rdf:type owl:Restriction ;
             owl:onProperty aeco:bindsIfcElementFor ;
             owl:hasValue kind:MuroDeArrimo
+        ] ,
+        [
+            rdf:type owl:Restriction ;
+            owl:onProperty ifc4owl:predefinedType_IfcWall ;
+            owl:hasValue ifc4owl:RETAININGWALL
         ] .
 
 # MuroDeContencao — Muro que contém maciços de terra.
@@ -3414,6 +3454,26 @@
             rdf:type owl:Restriction ;
             owl:onProperty aeco:bindsIfcElementFor ;
             owl:hasValue kind:Chapa
+        ] ,
+        [
+            rdf:type owl:Restriction ;
+            owl:onProperty ifc4owl:predefinedType_IfcPlate ;
+            owl:hasValue ifc4owl:SHEET
+        ] ,
+        [
+            rdf:type owl:Restriction ;
+            owl:onProperty aeco:materialIsFallback ;
+            owl:hasValue true
+        ] ,
+        [
+            rdf:type owl:Restriction ;
+            owl:onProperty aeco:requiresIfcMaterial ;
+            owl:hasValue "Steel"
+        ] ,
+        [
+            rdf:type owl:Restriction ;
+            owl:onProperty aeco:requiresIfcMaterial ;
+            owl:hasValue "Aço"
         ] .
 
 # Chuveiro — Aparelho que distribui água em jato para banho.
@@ -3560,6 +3620,11 @@
             rdf:type owl:Restriction ;
             owl:onProperty aeco:bindsIfcElementFor ;
             owl:hasValue kind:MuroDeSuporte
+        ] ,
+        [
+            rdf:type owl:Restriction ;
+            owl:onProperty ifc4owl:predefinedType_IfcWall ;
+            owl:hasValue ifc4owl:RETAININGWALL
         ] .
 
 # MuroDeTesta — Muro na extremidade de bueiros ou galerias que contém o aterro.
@@ -3763,11 +3828,6 @@
             rdf:type owl:Restriction ;
             owl:onProperty aeco:bindsIfcElementFor ;
             owl:hasValue kind:Cisterna
-        ] ,
-        [
-            rdf:type owl:Restriction ;
-            owl:onProperty ifc4owl:predefinedType_IfcTank ;
-            owl:hasValue ifc4owl:STORAGE
         ] .
 
 # ClapboardSiding — Revestimento de fachada em tábuas horizontais sobrepostas.
@@ -3990,7 +4050,7 @@
 
 :WaterHeaterIfcBinding rdf:type owl:Class ;
     rdfs:subClassOf aeco:IfcElementBinding ,
-        ifc4owl:IfcTank ,
+        ifc4owl:IfcBoiler ,
         [
             rdf:type owl:Restriction ;
             owl:onProperty aeco:bindsIfcElementFor ;
@@ -4518,4 +4578,42 @@
             rdf:type owl:Restriction ;
             owl:onProperty aeco:bindsIfcElementFor ;
             owl:hasValue kind:Joelho
+        ] .
+
+:GlassIfcBinding rdf:type owl:Class ;
+    rdfs:subClassOf aeco:IfcElementBinding ,
+        ifc4owl:IfcPlate ,
+        [
+            rdf:type owl:Restriction ;
+            owl:onProperty aeco:bindsIfcElementFor ;
+            owl:hasValue kind:Vidro
+        ] ,
+        [
+            rdf:type owl:Restriction ;
+            owl:onProperty ifc4owl:predefinedType_IfcPlate ;
+            owl:hasValue ifc4owl:CURTAIN_PANEL
+        ] ,
+        [
+            rdf:type owl:Restriction ;
+            owl:onProperty aeco:materialIsFallback ;
+            owl:hasValue true
+        ] ,
+        [
+            rdf:type owl:Restriction ;
+            owl:onProperty aeco:requiresIfcMaterial ;
+            owl:hasValue "Glass"
+        ] ,
+        [
+            rdf:type owl:Restriction ;
+            owl:onProperty aeco:requiresIfcMaterial ;
+            owl:hasValue "Vidro"
+        ] .
+
+:PitIfcBinding rdf:type owl:Class ;
+    rdfs:subClassOf aeco:IfcElementBinding ,
+        ifc4owl:IfcTank ,
+        [
+            rdf:type owl:Restriction ;
+            owl:onProperty aeco:bindsIfcElementFor ;
+            owl:hasValue kind:Fossa
         ] .

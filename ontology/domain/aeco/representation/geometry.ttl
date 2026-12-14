@@ -260,10 +260,6 @@
         ] .
 
 
-# Estacas — Tipo de fundação profunda utilizada para transmitir cargas a camadas resistentes do solo em maior profundidade.
-# -----------------------------------------------------------------------------
-
-
 :BasementVisual rdf:type owl:Class ;
     rdfs:subClassOf aeco:VisualRepresentation ,
         [
@@ -2763,7 +2759,7 @@
         [
             rdf:type owl:Restriction ;
             owl:onProperty aeco:isVisualRepresentationOf ;
-            owl:someValuesFrom kind:Estacas
+            owl:someValuesFrom kind:Estaca
         ] ,
         [
             rdf:type owl:Restriction ;

@@ -54,9 +54,11 @@ skos:prefLabel
 :Abertura
     rdf:type owl:Class ;
     dcterms:identifier "Abertura" ;
-    skos:prefLabel "Abertura"@pt-br ;
+    skos:prefLabel "Abertura"@pt-br,
+        "Opening"@en ;
     skos:altLabel "Abertura",
-        "Abertura"@pt-br .
+        "Abertura"@pt-br ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcOpeningElementOPENING> .
 
 :AberturaDeValas
     rdf:type owl:Class ;
@@ -232,9 +234,13 @@ skos:prefLabel
 :Adega
     rdf:type owl:Class ;
     dcterms:identifier "Adega" ;
-    skos:prefLabel "Adega"@pt-br ;
+    skos:prefLabel "Adega"@pt-br,
+        "Wine cellar"@en ;
     skos:altLabel "Adega",
-        "Adega"@pt-br .
+        "Adega"@pt-br,
+        "Wine cellars"@en ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/SL_90_50_98> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSpace> .
 
 :AdequacaoDeComodo
     rdf:type owl:Class ;
@@ -374,17 +380,23 @@ skos:prefLabel
 :AguaDeUmaCobertura
     rdf:type owl:Class ;
     dcterms:identifier "AguaDeUmaCobertura" ;
-    skos:prefLabel "Água de uma cobertura"@pt-br ;
+    skos:prefLabel "Água de uma cobertura"@pt-br,
+        "Roof plane"@en ;
     skos:altLabel "AguaDeUmCobertura"@pt-br,
         "AguaDeUmaCobertura" ;
-    skos:definition "Plano inclinado de um telhado."@pt-br .
+    skos:definition "Plano inclinado de um telhado."@pt-br ;
+    skos:closeMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSlabROOF> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/EF_30_10> .
 
 :AguaDoTelhado
     rdf:type owl:Class ;
     dcterms:identifier "AguaDoTelhado" ;
-    skos:prefLabel "Água do telhado"@pt-br ;
+    skos:prefLabel "Água do telhado"@pt-br,
+        "Roof slope"@en ;
     skos:altLabel "AguaDeOTelhado"@pt-br,
-        "AguaDoTelhado" .
+        "AguaDoTelhado" ;
+    skos:closeMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSlabROOF> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/EF_30_10> .
 
 :AguaFria
     rdf:type owl:Class ;
@@ -399,17 +411,22 @@ skos:prefLabel
 :AguaFurtada
     rdf:type owl:Class ;
     dcterms:identifier "AguaFurtada" ;
-    skos:prefLabel "Água-furtada"@pt-br ;
+    skos:prefLabel "Água-furtada"@pt-br,
+        "Garret"@en ;
     skos:altLabel "Agua-furtada"@pt-br,
         "AguaFurtada" ;
-    skos:definition "Vão entre as tesouras do telhado, semelhante a um sótão, com janelas que se abrem em um volume para fora do telhado."@pt-br .
+    skos:definition "Vão entre as tesouras do telhado, semelhante a um sótão, com janelas que se abrem em um volume para fora do telhado."@pt-br ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSpace> .
 
 :AguaMestra
     rdf:type owl:Class ;
     dcterms:identifier "AguaMestra" ;
-    skos:prefLabel "Água-mestra"@pt-br ;
+    skos:prefLabel "Água-mestra"@pt-br,
+        "Main roof slope"@en ;
     skos:altLabel "Agua-mestra"@pt-br,
-        "AguaMestra" .
+        "AguaMestra" ;
+    skos:closeMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSlabROOF> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/EF_30_10> .
 
 :AguaPluvial
     rdf:type owl:Class ;
@@ -466,9 +483,12 @@ skos:prefLabel
 :Alcapao
     rdf:type owl:Class ;
     dcterms:identifier "Alcapao" ;
-    skos:prefLabel "Alçapão"@pt-br ;
+    skos:prefLabel "Alçapão"@pt-br,
+        "Trapdoor"@en ;
     skos:altLabel "Alcapao",
-        "Alcapao"@pt-br .
+        "Alcapao"@pt-br ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcDoorTRAPDOOR> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_30_59_36> .
 
 :Alcar
     rdf:type owl:Class ;
@@ -480,9 +500,11 @@ skos:prefLabel
 :Alcova
     rdf:type owl:Class ;
     dcterms:identifier "Alcova" ;
-    skos:prefLabel "Alcova"@pt-br ;
+    skos:prefLabel "Alcova"@pt-br,
+        "Alcove"@en ;
     skos:altLabel "Alcova",
-        "Alcova"@pt-br .
+        "Alcova"@pt-br ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSpace> .
 
 :Aldrava
     rdf:type owl:Class ;
@@ -513,17 +535,23 @@ skos:prefLabel
     rdf:type owl:Class ;
     owl:equivalentClass :Fundacao ;
     dcterms:identifier "Alicerce" ;
-    skos:prefLabel "Alicerce"@pt-br ;
+    skos:prefLabel "Alicerce"@pt-br,
+        "Foundation base"@en ;
     skos:altLabel "Alicerce",
         "Alicerce"@pt-br ;
-    skos:definition "Fundação ou base da edificação."@pt-br .
+    skos:definition "Fundação ou base da edificação."@pt-br ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcFooting> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_20_85_13> .
 
 :Alisar
     rdf:type owl:Class ;
     dcterms:identifier "Alisar" ;
-    skos:prefLabel "Alisar"@pt-br ;
+    skos:prefLabel "Alisar"@pt-br,
+        "Casing"@en ;
     skos:altLabel "Alisar",
-        "Alisar"@pt-br .
+        "Alisar"@pt-br ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCoveringMOLDING> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_35_90_43> .
 
 :Alma
     rdf:type owl:Class ;
@@ -542,9 +570,12 @@ skos:prefLabel
 :Alpendre
     rdf:type owl:Class ;
     dcterms:identifier "Alpendre" ;
-    skos:prefLabel "Alpendre"@pt-br ;
+    skos:prefLabel "Alpendre"@pt-br,
+        "Porch"@en ;
     skos:altLabel "Alpendre",
-        "Alpendre"@pt-br .
+        "Alpendre"@pt-br ;
+    skos:closeMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/SL_90_10_64> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSpace> .
 
 :AlteracaoDeLimites
     rdf:type owl:Class ;
@@ -622,10 +653,12 @@ skos:prefLabel
 :Amarracao
     rdf:type owl:Class ;
     dcterms:identifier "Amarracao" ;
-    skos:prefLabel "Amarração"@pt-br ;
+    skos:prefLabel "Amarração"@pt-br,
+        "Reinforcement tie"@en ;
     skos:altLabel "Amarracao",
         "Amarracao"@pt-br ;
-    skos:definition "Parte da armadura destinada a transmitir os esforços de uma peça para outra."@pt-br .
+    skos:definition "Parte da armadura destinada a transmitir os esforços de uma peça para outra."@pt-br ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcReinforcingBar> .
 
 :Amianto
     rdf:type owl:Class ;
@@ -710,9 +743,12 @@ skos:prefLabel
 :AnteSala
     rdf:type owl:Class ;
     dcterms:identifier "AnteSala" ;
-    skos:prefLabel "Ante-sala"@pt-br ;
+    skos:prefLabel "Ante-sala"@pt-br,
+        "Anteroom"@en ;
     skos:altLabel "Ante-sala"@pt-br,
-        "AnteSala" .
+        "AnteSala" ;
+    skos:closeMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/SL_90_10_94> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSpace> .
 
 :Apicoado
     rdf:type owl:Class ;
@@ -724,9 +760,12 @@ skos:prefLabel
 :Aplique
     rdf:type owl:Class ;
     dcterms:identifier "Aplique" ;
-    skos:prefLabel "Aplique"@pt-br ;
+    skos:prefLabel "Aplique"@pt-br,
+        "Wall light"@en ;
     skos:altLabel "Aplicar"@pt-br,
-        "Aplique" .
+        "Aplique" ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcLightFixture> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_70_70_48> .
 
 :Aprumar
     rdf:type owl:Class ;
@@ -915,9 +954,11 @@ skos:prefLabel
 :Arquitrave
     rdf:type owl:Class ;
     dcterms:identifier "Arquitrave" ;
-    skos:prefLabel "Arquitrave"@pt-br ;
+    skos:prefLabel "Arquitrave"@pt-br,
+        "Architrave"@en ;
     skos:altLabel "Arquitrave",
-        "Arquitrave"@pt-br .
+        "Arquitrave"@pt-br ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcBeam> .
 
 :Arquivolta
     rdf:type owl:Class ;
@@ -1048,7 +1089,9 @@ skos:prefLabel
         "Wood floor"@en ;
     skos:altLabel "AssoalhoDeMadeira",
         "AssoalhoDeMadeira"@pt-br,
-        "WoodFloor"@en .
+        "WoodFloor"@en ;
+    skos:closeMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Ss_30_20_95> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCoveringFLOORING> .
 
 :Aterramento
     rdf:type owl:Class ;
@@ -1077,9 +1120,13 @@ skos:prefLabel
 :Atrio
     rdf:type owl:Class ;
     dcterms:identifier "Atrio" ;
-    skos:prefLabel "Átrio"@pt-br ;
+    skos:prefLabel "Átrio"@pt-br,
+        "Atrium"@en ;
     skos:altLabel "Atrio",
-        "Atrio"@pt-br .
+        "Atrio"@pt-br,
+        "Atriums"@en ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/SL_90_10_04> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSpace> .
 
 :AtritoLateral
     rdf:type owl:Class ;
@@ -1133,19 +1180,25 @@ skos:prefLabel
 :Azulejo
     rdf:type owl:Class ;
     dcterms:identifier "Azulejo" ;
-    skos:prefLabel "Azulejo"@pt-br ;
+    skos:prefLabel "Azulejo"@pt-br,
+        "Wall tile"@en ;
     skos:altLabel "Azulejo",
-        "Azulejo"@pt-br .
+        "Azulejo"@pt-br ;
+    skos:closeMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_35_93_96_19> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCovering> .
 
 :BaciaSanitaria
     rdf:type owl:Class ;
     owl:equivalentClass :ToiletPan ;
     dcterms:identifier "BaciaSanitaria" ;
     skos:prefLabel "Bacia sanitária"@pt-br,
-        "Toilet"@en ;
+        "Toilet Pan"@en ;
     skos:altLabel "BaciaSanitaria",
         "BaciaSanitario"@pt-br,
-        "Toilet"@en .
+        "Toilet"@en,
+        "WC pans"@en ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSanitaryTerminalTOILETPAN> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_40_20_93_94> .
 
 :Backfill
     rdf:type owl:Class ;
@@ -1202,10 +1255,13 @@ skos:prefLabel
     rdf:type owl:Class ;
     rdfs:subClassOf :Fundacao ;
     dcterms:identifier "Baldrame" ;
-    skos:prefLabel "Baldrame"@pt-br ;
+    skos:prefLabel "Baldrame"@pt-br,
+        "Footing Beam"@en ;
     skos:altLabel "Baldrame",
         "Baldrame"@pt-br ;
-    skos:definition "Tipo de fundação para pequenas edificações, constituída por uma viga de alvenaria, concreto simples ou concreto armado, construída diretamente no solo em pequena vala e empregada em casos de cargas leves sobre solo firme."@pt-br .
+    skos:definition "Tipo de fundação para pequenas edificações, constituída por uma viga de alvenaria, concreto simples ou concreto armado, construída diretamente no solo em pequena vala e empregada em casos de cargas leves sobre solo firme."@pt-br ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcFootingFOOTING_BEAM> ;
+    skos:closeMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_20_85_13_35> .
 
 :Bancada
     rdf:type owl:Class ;
@@ -1227,9 +1283,12 @@ skos:prefLabel
 :Bandeira
     rdf:type owl:Class ;
     dcterms:identifier "Bandeira" ;
-    skos:prefLabel "Bandeira"@pt-br ;
+    skos:prefLabel "Bandeira"@pt-br,
+        "Transom"@en ;
     skos:altLabel "Bandeira",
-        "Bandeira"@pt-br .
+        "Bandeira"@pt-br ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcWindow> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_30_59_98> .
 
 :Bangalo
     rdf:type owl:Class ;
@@ -1243,20 +1302,24 @@ skos:prefLabel
     owl:equivalentClass :Bathtub ;
     dcterms:identifier "Banheira" ;
     skos:prefLabel "Banheira"@pt-br,
-        "Bathtub"@en ;
+        "Bath"@en ;
     skos:altLabel "Banheira",
         "Banheira"@pt-br,
-        "Bathtub"@en .
+        "Baths"@en,
+        "Bathtub"@en ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSanitaryTerminalBATH> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_40_20_06_08> .
 
 :Banheiro
     rdf:type owl:Class ;
     owl:equivalentClass :Toilet ;
     dcterms:identifier "Banheiro" ;
     skos:prefLabel "Banheiro"@pt-br,
-        "Toilet"@en ;
+        "Bathroom"@en ;
     skos:altLabel "Banheiro",
-        "Banheiro"@pt-br,
-        "Toilet"@en .
+        "Banheiro"@pt-br ;
+    skos:closeMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/SL_35_80_08> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSpace> .
 
 :Banner
     rdf:type owl:Class ;
@@ -1268,9 +1331,11 @@ skos:prefLabel
 :Banzo
     rdf:type owl:Class ;
     dcterms:identifier "Banzo" ;
-    skos:prefLabel "Banzo"@pt-br ;
+    skos:prefLabel "Banzo"@pt-br,
+        "Chord"@en ;
     skos:altLabel "Banzo",
-        "Banzo"@pt-br .
+        "Banzo"@pt-br ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcMemberCHORD> .
 
 :BarraAntiPanico
     rdf:type owl:Class ;
@@ -1289,9 +1354,11 @@ skos:prefLabel
 :Barrado
     rdf:type owl:Class ;
     dcterms:identifier "Barrado" ;
-    skos:prefLabel "Barrado"@pt-br ;
+    skos:prefLabel "Barrado"@pt-br,
+        "Dado"@en ;
     skos:altLabel "Barrado",
-        "Barrar"@pt-br .
+        "Barrar"@pt-br ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCovering> .
 
 :Barragem
     rdf:type owl:Class ;
@@ -1321,10 +1388,13 @@ skos:prefLabel
 :Barrote
     rdf:type owl:Class ;
     dcterms:identifier "Barrote" ;
-    skos:prefLabel "Barrote"@pt-br ;
+    skos:prefLabel "Barrote"@pt-br,
+        "Wood joist"@en ;
     skos:altLabel "Barrote",
         "Barrote"@pt-br ;
-    skos:definition "Elemento prismático de madeira usado em construção civil."@pt-br .
+    skos:definition "Elemento prismático de madeira usado em construção civil."@pt-br ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcMember> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_20_76_88> .
 
 :Basalto
     rdf:type owl:Class ;
@@ -1340,7 +1410,9 @@ skos:prefLabel
         "Basculante"@pt-br ;
     skos:altLabel "AwningWindow"@en,
         "Basculante",
-        "Basculante"@pt-br .
+        "Basculante"@pt-br ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcWindowWINDOW> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_30_59_98> .
 
 :Basement
     rdf:type owl:Class ;
@@ -1386,9 +1458,12 @@ skos:prefLabel
 :BayWindow
     rdf:type owl:Class ;
     dcterms:identifier "BayWindow" ;
-    skos:prefLabel "Bay-Window"@pt-br ;
+    skos:prefLabel "Bay-Window"@pt-br,
+        "Bay window"@en ;
     skos:altLabel "Bay-window"@pt-br,
-        "BayWindow" .
+        "BayWindow" ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcWindow> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_30_59_98> .
 
 :BDI
     rdf:type owl:Class ;
@@ -1581,14 +1656,16 @@ skos:prefLabel
     rdf:type owl:Class ;
     owl:equivalentClass :PileCap ;
     dcterms:identifier "BlocoDeCoroamento" ;
-    skos:prefLabel "Bloco de coroamento"@pt-br ,
-        "Pile cap"@en ;
-    skos:altLabel "BlocoDeCoroamento" ,
-        "Bloco de coroamento de estacas"@pt-br ,
-        "Bloco sobre estacas"@pt-br ,
+    skos:prefLabel "Bloco de coroamento"@pt-br,
+        "Pile Cap"@en ;
+    skos:altLabel "BlocoDeCoroamento",
+        "Bloco de coroamento de estacas"@pt-br,
+        "Bloco sobre estacas"@pt-br,
         "PileCap"@en ;
     skos:definition "Elemento de fundação que recebe as cargas de um pilar ou conjunto de pilares e as transmite a uma estaca ou grupo de estacas."@pt-br ,
-        "Foundation element transferring loads from one or more columns to a pile or pile group."@en .
+        "Foundation element transferring loads from one or more columns to a pile or pile group."@en ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcFootingPILE_CAP> ;
+    skos:closeMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_20_85_62_19> .
 
 :BlocoDeFundacao
     rdf:type owl:Class ;
@@ -1639,16 +1716,22 @@ skos:prefLabel
 :Boiler
     rdf:type owl:Class ;
     dcterms:identifier "Boiler" ;
-    skos:prefLabel "Boiler"@pt-br ;
+    skos:prefLabel "Boiler"@pt-br,
+        "Boiler"@en ;
     skos:altLabel "Boiler",
-        "Boiler"@pt-br .
+        "Boiler"@pt-br,
+        "Water heater"@en ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcBoiler> ;
+    skos:closeMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_60_60_96> .
 
 :Boiserie
     rdf:type owl:Class ;
     dcterms:identifier "Boiserie" ;
-    skos:prefLabel "Boiserie"@pt-br ;
+    skos:prefLabel "Boiserie"@pt-br,
+        "Boiserie"@en ;
     skos:altLabel "Boiserie",
-        "Boiserie"@pt-br .
+        "Boiserie"@pt-br ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCovering> .
 
 :Boleado
     rdf:type owl:Class ;
@@ -1667,33 +1750,46 @@ skos:prefLabel
 :Bomba
     rdf:type owl:Class ;
     dcterms:identifier "Bomba" ;
-    skos:prefLabel "Bomba"@pt-br ;
+    skos:prefLabel "Bomba"@pt-br,
+        "Pump"@en ;
     skos:altLabel "Bomba",
-        "Bomba"@pt-br .
+        "Bomba"@pt-br ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcPump> ;
+    skos:closeMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_65_53> .
 
 :BombaAspirante
     rdf:type owl:Class ;
     dcterms:identifier "BombaAspirante" ;
-    skos:prefLabel "Bomba aspirante"@pt-br ;
+    skos:prefLabel "Bomba aspirante"@pt-br,
+        "Suction pump"@en ;
     skos:altLabel "BombaAspirante",
-        "BombaAspirante"@pt-br .
+        "BombaAspirante"@pt-br,
+        "Suction pumps"@en ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_65_53_86_86> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcPump> .
 
 :BombaCentrifuga
     rdf:type owl:Class ;
     dcterms:identifier "BombaCentrifuga" ;
-    skos:prefLabel "Bomba centrífuga"@pt-br ;
+    skos:prefLabel "Bomba centrífuga"@pt-br,
+        "Centrifugal pump"@en ;
     skos:altLabel "BombaCentrifuga",
-        "BombaCentrifugo"@pt-br .
+        "BombaCentrifugo"@pt-br,
+        "Centrifugal pumps"@en ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_65_53_86_12> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcPump> .
 
 :BombaHidraulica
     rdf:type owl:Class ;
     owl:equivalentClass :Pump ;
     dcterms:identifier "BombaHidraulica" ;
     skos:prefLabel "Bomba hidráulica"@pt-br,
-        "Pump"@en ;
+        "Hydraulic pump"@en ;
     skos:altLabel "BombaHidraulica",
         "BombaHidraulico"@pt-br,
-        "Pump"@en .
+        "Pump"@en ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcPump> ;
+    skos:closeMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_65_53> .
 
 :Boneca
     rdf:type owl:Class ;
@@ -1763,9 +1859,12 @@ skos:prefLabel
 :Brise
     rdf:type owl:Class ;
     dcterms:identifier "Brise" ;
-    skos:prefLabel "Brise"@pt-br ;
+    skos:prefLabel "Brise"@pt-br,
+        "Brise-soleil"@en ;
     skos:altLabel "Brise",
-        "Brise"@pt-br .
+        "Brise"@pt-br ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_30_59_09> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcShadingDevice> .
 
 :Brita
     rdf:type owl:Class ;
@@ -1863,10 +1962,11 @@ skos:prefLabel
     owl:equivalentClass :Wire ;
     dcterms:identifier "Cabo" ;
     skos:prefLabel "Cabo"@pt-br,
-        "Wire"@en ;
+        "Cable Segment"@en ;
     skos:altLabel "Cabo",
-        "Cabo"@pt-br,
-        "Wire"@en .
+        "Cabo"@pt-br ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCableSegmentCABLESEGMENT> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_65_70> .
 
 :Cabochao
     rdf:type owl:Class ;
@@ -1892,22 +1992,26 @@ skos:prefLabel
 :Cadeira
     rdf:type owl:Class ;
     dcterms:identifier "Cadeira" ;
-    skos:prefLabel "Chair"@en,
-        "Cadeira"@pt-br ;
+    skos:prefLabel "Cadeira"@pt-br,
+        "Chair"@en ;
     skos:altLabel "Cadeira",
-        "Cadeira"@pt-br,
-        "Chair"@en .
+        "Cadeira"@pt-br ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcFurnitureCHAIR> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_40_50_12> .
 
 :CadeiraDeEscritorio
     rdf:type owl:Class ;
     owl:equivalentClass :OfficeChair ;
     dcterms:identifier "CadeiraDeEscritorio" ;
-    skos:prefLabel "Office chair"@en,
-        "Cadeira de escritório"@pt-br ;
+    skos:prefLabel "Cadeira de escritório"@pt-br,
+        "Office chair"@en ;
     skos:altLabel "CadeiraDeEscritorio",
         "CadeiraDeEscritorio"@pt-br,
+        "Office chairs"@en,
         "OfficeChair"@en ;
-    skos:definition "Assento com encosto e, geralmente, rodas, destinado ao uso em estações de trabalho e escritórios."@pt-br .
+    skos:definition "Assento com encosto e, geralmente, rodas, destinado ao uso em estações de trabalho e escritórios."@pt-br ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_40_50_12_57> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcFurnitureCHAIR> .
 
 :Caiar
     rdf:type owl:Class ;
@@ -1919,23 +2023,32 @@ skos:prefLabel
 :Caibro
     rdf:type owl:Class ;
     dcterms:identifier "Caibro" ;
-    skos:prefLabel "Caibro"@pt-br ;
+    skos:prefLabel "Caibro"@pt-br,
+        "Rafter"@en ;
     skos:altLabel "Caibro",
-        "Caibro"@pt-br .
+        "Caibro"@pt-br ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcMemberRAFTER> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_20_76_88> .
 
 :CaixaDAgua
     rdf:type owl:Class ;
     dcterms:identifier "CaixaDAgua" ;
-    skos:prefLabel "Caixa-d'água"@pt-br ;
+    skos:prefLabel "Caixa-d'água"@pt-br,
+        "Water tank"@en ;
     skos:altLabel "Caixa-d'Agua"@pt-br,
-        "CaixaDAgua" .
+        "CaixaDAgua" ;
+    skos:closeMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcTankSTORAGE> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_60_50_96> .
 
 :CaixaDeEscada
     rdf:type owl:Class ;
     dcterms:identifier "CaixaDeEscada" ;
-    skos:prefLabel "Caixa de escada"@pt-br ;
+    skos:prefLabel "Caixa de escada"@pt-br,
+        "Stairwell"@en ;
     skos:altLabel "CaixaDeEscada",
-        "CaixaDeEscada"@pt-br .
+        "CaixaDeEscada"@pt-br ;
+    skos:closeMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/SL_90_10_87> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSpace> .
 
 :CaixaDeFogo
     rdf:type owl:Class ;
@@ -1950,18 +2063,24 @@ skos:prefLabel
     owl:equivalentClass :GreaseTrap ;
     dcterms:identifier "CaixaDeGordura" ;
     skos:prefLabel "Caixa de gordura"@pt-br,
-        "Grease trap"@en ;
+        "Grease interceptor"@en ;
     skos:altLabel "CaixaDeGordura",
         "CaixaDeGordura"@pt-br,
-        "GreaseTrap"@en .
+        "Grease trap"@en,
+        "GreaseTrap"@en ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcInterceptorGREASE> ;
+    skos:closeMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_65_52_25_06> .
 
 :CaixaDeInspecao
     rdf:type owl:Class ;
     owl:equivalentClass :CaixaDePassagem ;
     dcterms:identifier "CaixaDeInspecao" ;
-    skos:prefLabel "Caixa de inspeção"@pt-br ;
+    skos:prefLabel "Caixa de inspeção"@pt-br,
+        "Inspection Chamber"@en ;
     skos:altLabel "CaixaDeInspecao",
-        "CaixaDeInspecao"@pt-br .
+        "CaixaDeInspecao"@pt-br ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcDistributionChamberElementINSPECTIONCHAMBER> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_65_52_01_01> .
 
 :CaixaDePassagem
     rdf:type owl:Class ;
@@ -1971,7 +2090,9 @@ skos:prefLabel
         "Junction Box"@en ;
     skos:altLabel "CaixaDePassagem",
         "CaixaDePassagem"@pt-br,
-        "JunctionBox"@en .
+        "JunctionBox"@en ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcJunctionBox> ;
+    skos:closeMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_80_77_28_08> .
 
 :Caixilharia
     rdf:type owl:Class ;
@@ -2068,12 +2189,14 @@ skos:prefLabel
     rdf:type owl:Class ;
     owl:equivalentClass :Bed ;
     dcterms:identifier "Cama" ;
-    skos:prefLabel "Bed"@en,
-        "Cama"@pt-br ;
-    skos:altLabel "Bed"@en,
-        "Cama",
-        "Cama"@pt-br ;
-    skos:definition "Mobiliário destinado ao repouso e sono humano, composta geralmente por base estrado, colchão e cabeceira."@pt-br .
+    skos:prefLabel "Cama"@pt-br,
+        "Bed"@en ;
+    skos:altLabel "Cama",
+        "Cama"@pt-br,
+        "Beds"@en ;
+    skos:definition "Mobiliário destinado ao repouso e sono humano, composta geralmente por base estrado, colchão e cabeceira."@pt-br ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcFurnitureBED> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_40_50_06> .
 
 :CamaraDeFumaca
     rdf:type owl:Class ;
@@ -2224,11 +2347,12 @@ skos:prefLabel
 :Carpete
     rdf:type owl:Class ;
     dcterms:identifier "Carpete" ;
-    skos:prefLabel "Carpet"@en,
+    skos:prefLabel "Carpete"@pt-br,
+        "Carpet"@en ;
+    skos:altLabel "Carpete",
         "Carpete"@pt-br ;
-    skos:altLabel "Carpet"@en,
-        "Carpete",
-        "Carpete"@pt-br .
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCoveringFLOORING> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_35_57_11> .
 
 :CarpeteDeMadeira
     rdf:type owl:Class ;
@@ -2238,7 +2362,8 @@ skos:prefLabel
         "Wooden carpet flooring"@en ;
     skos:altLabel "CarpeteDeMadeira",
         "CarpeteDeMadeira"@pt-br,
-        "WoodenCarpetFlooring"@en .
+        "WoodenCarpetFlooring"@en ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCoveringFLOORING> .
 
 :Carpinteiro
     rdf:type owl:Class ;
@@ -2323,9 +2448,12 @@ skos:prefLabel
 :Cavilha
     rdf:type owl:Class ;
     dcterms:identifier "Cavilha" ;
-    skos:prefLabel "Cavilha"@pt-br ;
+    skos:prefLabel "Cavilha"@pt-br,
+        "Dowel"@en ;
     skos:altLabel "Cavilha",
-        "Cavilha"@pt-br .
+        "Cavilha"@pt-br ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcMechanicalFastenerDOWEL> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_20_29_23> .
 
 :Ceiling
     rdf:type owl:Class ;
@@ -2434,9 +2562,12 @@ skos:prefLabel
 :Chamine
     rdf:type owl:Class ;
     dcterms:identifier "Chamine" ;
-    skos:prefLabel "Chaminé"@pt-br ;
+    skos:prefLabel "Chaminé"@pt-br,
+        "Chimney"@en ;
     skos:altLabel "Chamine",
-        "Chamine"@pt-br .
+        "Chamine"@pt-br ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcChimney> ;
+    skos:closeMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_70_65_30> .
 
 :Chanfrar
     rdf:type owl:Class ;
@@ -2448,10 +2579,12 @@ skos:prefLabel
 :Chapa
     rdf:type owl:Class ;
     dcterms:identifier "Chapa" ;
-    skos:prefLabel "Chapa"@pt-br ;
+    skos:prefLabel "Chapa"@pt-br,
+        "Sheet"@en ;
     skos:altLabel "Chapa",
         "Chapa"@pt-br ;
-    skos:definition "Estrutura laminar sujeita a esforços em seu plano."@pt-br .
+    skos:definition "Estrutura laminar sujeita a esforços em seu plano."@pt-br ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcPlateSHEET> .
 
 :Chapeu
     rdf:type owl:Class ;
@@ -2515,8 +2648,9 @@ skos:prefLabel
     skos:prefLabel "Chuveiro"@pt-br,
         "Shower"@en ;
     skos:altLabel "Chuveiro",
-        "Chuveiro"@pt-br,
-        "Shower"@en .
+        "Chuveiro"@pt-br ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSanitaryTerminalSHOWER> ;
+    skos:closeMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_40_20_87_76> .
 
 :CienciaTecnica
     rdf:type owl:Class ;
@@ -2529,9 +2663,12 @@ skos:prefLabel
 :Cimalha
     rdf:type owl:Class ;
     dcterms:identifier "Cimalha" ;
-    skos:prefLabel "Cimalha"@pt-br ;
+    skos:prefLabel "Cimalha"@pt-br,
+        "Eaves cornice"@en ;
     skos:altLabel "Cimalha",
-        "Cimalha"@pt-br .
+        "Cimalha"@pt-br ;
+    skos:closeMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_35_90_43_62> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCoveringMOLDING> .
 
 :Cimbre
     rdf:type owl:Class ;
@@ -2588,10 +2725,13 @@ skos:prefLabel
 :Cinta
     rdf:type owl:Class ;
     dcterms:identifier "Cinta" ;
-    skos:prefLabel "Cinta"@pt-br ;
+    skos:prefLabel "Cinta"@pt-br,
+        "Bond beam"@en ;
     skos:altLabel "Cinta",
         "Cinta"@pt-br,
-        "Cintamento"@pt-br .
+        "Cintamento"@pt-br ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcBeam> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_20_85_08> .
 
 :Cinzel
     rdf:type owl:Class ;
@@ -2646,23 +2786,53 @@ skos:prefLabel
 :Cisterna
     rdf:type owl:Class ;
     dcterms:identifier "Cisterna" ;
-    skos:prefLabel "Cisterna"@pt-br ;
+    skos:prefLabel "Cisterna"@pt-br,
+        "Cistern"@en ;
     skos:altLabel "Cisterna",
-        "Cisterna"@pt-br .
+        "Cisterna"@pt-br ;
+    skos:closeMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_60_50_96> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcTank> .
+
+:CisternaAberta
+    rdf:type owl:Class ;
+    rdfs:subClassOf :Cisterna ;
+    dcterms:identifier "CisternaAberta" ;
+    skos:prefLabel "Cisterna aberta"@pt-br,
+        "Open cistern"@en ;
+    skos:altLabel "CisternaAberta",
+        "CisternaAberta"@pt-br ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcTankBASIN> .
+
+:CisternaFechada
+    rdf:type owl:Class ;
+    rdfs:subClassOf :Cisterna ;
+    dcterms:identifier "CisternaFechada" ;
+    skos:prefLabel "Cisterna fechada"@pt-br,
+        "Closed cistern"@en ;
+    skos:altLabel "CisternaFechada",
+        "CisternaFechada"@pt-br ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcTankSTORAGE> .
 
 :ClapboardSiding
     rdf:type owl:Class ;
     dcterms:identifier "ClapboardSiding" ;
-    skos:prefLabel "Clapboard Siding"@pt-br ;
+    skos:prefLabel "Clapboard Siding"@pt-br,
+        "Clapboard siding"@en ;
     skos:altLabel "ClapboardSiding",
-        "ClapboardSiding"@pt-br .
+        "ClapboardSiding"@pt-br ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCoveringCLADDING> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_25_71_14> .
 
 :Claraboia
     rdf:type owl:Class ;
     dcterms:identifier "Claraboia" ;
-    skos:prefLabel "Clarabóia"@pt-br ;
+    skos:prefLabel "Clarabóia"@pt-br,
+        "Skylight"@en ;
     skos:altLabel "Claraboia",
-        "Claraboia"@pt-br .
+        "Claraboia"@pt-br,
+        "Skylights"@en ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcWindowSKYLIGHT> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_30_59_72_77> .
 
 :Classico
     rdf:type owl:Class ;
@@ -2688,9 +2858,12 @@ skos:prefLabel
 :Closet
     rdf:type owl:Class ;
     dcterms:identifier "Closet" ;
-    skos:prefLabel "Closet"@pt-br ;
+    skos:prefLabel "Closet"@pt-br,
+        "Walk-in closet"@en ;
     skos:altLabel "Closet",
-        "Closet"@pt-br .
+        "Closet"@pt-br ;
+    skos:closeMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/SL_90_50_93> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSpace> .
 
 :Cobertura
     rdf:type owl:Class ;
@@ -2771,9 +2944,13 @@ skos:prefLabel
 :ColetorDeEnergiaSolar
     rdf:type owl:Class ;
     dcterms:identifier "ColetorDeEnergiaSolar" ;
-    skos:prefLabel "Coletor de Energia Solar"@pt-br ;
+    skos:prefLabel "Coletor de Energia Solar"@pt-br,
+        "Solar Collector"@en ;
     skos:altLabel "ColetorDeEnergiaSolar",
-        "ColetorDeEnergiaSolar"@pt-br .
+        "ColetorDeEnergiaSolar"@pt-br,
+        "Solar heat collectors"@en ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSolarDeviceSOLARCOLLECTOR> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_60_60_81> .
 
 :ColherDePedreiro
     rdf:type owl:Class ;
@@ -2855,7 +3032,8 @@ skos:prefLabel
         "ComodoContiguo"@pt-br,
         "ambiente contíguo"@pt-br ;
     skos:definition "A room immediately adjacent to another, sharing a physical boundary with it, typically a wall, without requiring a direct doorway or passage between them."@en,
-        "Cômodo situado imediatamente junto a outro, compartilhando com ele uma divisa física, normalmente uma parede, sem que seja necessária a existência de porta ou passagem direta entre ambos."@pt-br .
+        "Cômodo situado imediatamente junto a outro, compartilhando com ele uma divisa física, normalmente uma parede, sem que seja necessária a existência de porta ou passagem direta entre ambos."@pt-br ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSpace> .
 
 :Compactacao
     rdf:type owl:Class ;
@@ -2983,10 +3161,13 @@ skos:prefLabel
     owl:equivalentClass :ElectricalConduit ;
     dcterms:identifier "Conduite" ;
     skos:prefLabel "Conduíte"@pt-br,
-        "Electrical conduit"@en ;
+        "Conduit Segment"@en ;
     skos:altLabel "Conduite",
         "Conduite"@pt-br,
-        "ElectricalConduit"@en .
+        "Electrical conduit"@en,
+        "ElectricalConduit"@en ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCableCarrierSegmentCONDUITSEGMENT> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_65_70_11> .
 
 :Condutor
     rdf:type owl:Class ;
@@ -2995,8 +3176,8 @@ skos:prefLabel
     skos:prefLabel "Condutor"@pt-br,
         "Downpipe"@en ;
     skos:altLabel "Condutor",
-        "Condutor"@pt-br,
-        "Downpipe"@en .
+        "Condutor"@pt-br ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcPipeSegment> .
 
 :Conexao
     rdf:type owl:Class ;
@@ -3090,7 +3271,9 @@ skos:prefLabel
         "Permanent retaining wall"@en ;
     skos:altLabel "ContencaoDefinitiva",
         "ContencaoDefinitivo"@pt-br,
-        "PermanentRetainingWall"@en .
+        "PermanentRetainingWall"@en ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcWall> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Ss_20_60> .
 
 :ContencaoProvisoria
     rdf:type owl:Class ;
@@ -3099,8 +3282,9 @@ skos:prefLabel
     skos:prefLabel "Contenção provisória"@pt-br,
         "Temporary retaining wall"@en ;
     skos:altLabel "ContencaoProvisoria",
-        "ContencaoProvisorio"@pt-br,
-        "TemporaryRetainWall"@en .
+        "ContencaoProvisorio"@pt-br ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcWall> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Ss_20_60> .
 
 :ContraAbside
     rdf:type owl:Class ;
@@ -3133,25 +3317,31 @@ skos:prefLabel
 :Contrapiso
     rdf:type owl:Class ;
     dcterms:identifier "Contrapiso" ;
-    skos:prefLabel "Contrapiso"@pt-br ;
+    skos:prefLabel "Contrapiso"@pt-br,
+        "Floor screed"@en ;
     skos:altLabel "Contrapiso",
-        "Contrapiso"@pt-br .
+        "Contrapiso"@pt-br ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCovering> .
 
 :Contraventamento
     rdf:type owl:Class ;
     dcterms:identifier "Contraventamento" ;
-    skos:prefLabel "Bracing"@en,
-        "Contraventamento"@pt-br ;
-    skos:altLabel "Bracing"@en,
-        "Contraventamento",
-        "Contraventamento"@pt-br .
+    skos:prefLabel "Contraventamento"@pt-br,
+        "Brace"@en ;
+    skos:altLabel "Contraventamento",
+        "Contraventamento"@pt-br,
+        "Bracing"@en ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcMemberBRACE> .
 
 :Contraverga
     rdf:type owl:Class ;
     dcterms:identifier "Contraverga" ;
-    skos:prefLabel "Contraverga"@pt-br ;
+    skos:prefLabel "Contraverga"@pt-br,
+        "Subsill"@en ;
     skos:altLabel "Contraverga",
-        "Contraverga"@pt-br .
+        "Contraverga"@pt-br ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcBeam> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_20_85_08> .
 
 :ControleTecnologico
     rdf:type owl:Class ;
@@ -3184,9 +3374,12 @@ skos:prefLabel
 :Cornija
     rdf:type owl:Class ;
     dcterms:identifier "Cornija" ;
-    skos:prefLabel "Cornija"@pt-br ;
+    skos:prefLabel "Cornija"@pt-br,
+        "Cornice"@en ;
     skos:altLabel "Cornija",
-        "Cornija"@pt-br .
+        "Cornija"@pt-br ;
+    skos:closeMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_35_90_43_62> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCoveringMOLDING> .
 
 :CorpoDeProva
     rdf:type owl:Class ;
@@ -3204,7 +3397,9 @@ skos:prefLabel
         "Corridor"@en ;
     skos:altLabel "Corredor",
         "Corredor"@pt-br,
-        "Corridor"@en .
+        "Corridors"@en ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/SL_90_10_15> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSpace> .
 
 :Corridor
     rdf:type owl:Class ;
@@ -3216,9 +3411,13 @@ skos:prefLabel
 :Corrimao
     rdf:type owl:Class ;
     dcterms:identifier "Corrimao" ;
-    skos:prefLabel "Corrimão"@pt-br ;
+    skos:prefLabel "Corrimão"@pt-br,
+        "Handrail"@en ;
     skos:altLabel "Corrimao",
-        "Corrimao"@pt-br .
+        "Corrimao"@pt-br,
+        "Handrails"@en ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcRailingHANDRAIL> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_25_30_36> .
 
 :Corrosao
     rdf:type owl:Class ;
@@ -3257,11 +3456,12 @@ skos:prefLabel
 :CortinaAtirantada
     rdf:type owl:Class ;
     dcterms:identifier "CortinaAtirantada" ;
-    skos:prefLabel "Anchored wall"@en,
-        "Cortina atirantada"@pt-br ;
-    skos:altLabel "AnchoreWall"@en,
-        "CortinaAtirantada",
-        "CortinaAtirantar"@pt-br .
+    skos:prefLabel "Cortina atirantada"@pt-br,
+        "Anchored wall"@en ;
+    skos:altLabel "CortinaAtirantada",
+        "CortinaAtirantar"@pt-br ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcWall> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Ss_20_60_30> .
 
 :Costela
     rdf:type owl:Class ;
@@ -3325,8 +3525,8 @@ skos:prefLabel
     skos:prefLabel "Cozinha"@pt-br,
         "Kitchen"@en ;
     skos:altLabel "Cozinha",
-        "Cozinha"@pt-br,
-        "Kitchen"@en .
+        "Cozinha"@pt-br ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSpace> .
 
 :Crack
     rdf:type owl:Class ;
@@ -3406,9 +3606,12 @@ skos:prefLabel
 :Cupula
     rdf:type owl:Class ;
     dcterms:identifier "Cupula" ;
-    skos:prefLabel "Cúpula"@pt-br ;
+    skos:prefLabel "Cúpula"@pt-br,
+        "Cupola"@en ;
     skos:altLabel "Cupula",
-        "Cupula"@pt-br .
+        "Cupula"@pt-br,
+        "Dome Roof"@en ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcRoofDOME_ROOF> .
 
 :CurtainWall
     rdf:type owl:Class ;
@@ -3543,9 +3746,12 @@ skos:prefLabel
 :Desvao
     rdf:type owl:Class ;
     dcterms:identifier "Desvao" ;
-    skos:prefLabel "Desvão"@pt-br ;
+    skos:prefLabel "Desvão"@pt-br,
+        "Roof void"@en ;
     skos:altLabel "Desvao",
-        "Desvao"@pt-br .
+        "Desvao"@pt-br ;
+    skos:closeMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/SL_90_60_74> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSpace> .
 
 :DiaphragmWall
     rdf:type owl:Class ;
@@ -3583,18 +3789,23 @@ skos:prefLabel
 :Disjuntor
     rdf:type owl:Class ;
     dcterms:identifier "Disjuntor" ;
-    skos:prefLabel "Circuit breaker"@en,
-        "Disjuntor"@pt-br ;
-    skos:altLabel "CircuitBreaker"@en,
-        "Disjuntor",
-        "Disjuntor"@pt-br .
+    skos:prefLabel "Disjuntor"@pt-br,
+        "Circuit Breaker"@en ;
+    skos:altLabel "Disjuntor",
+        "Disjuntor"@pt-br,
+        "CircuitBreaker"@en ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcProtectiveDeviceCIRCUITBREAKER> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_65_72_27> .
 
 :Divisoria
     rdf:type owl:Class ;
     dcterms:identifier "Divisoria" ;
-    skos:prefLabel "Divisória"@pt-br ;
+    skos:prefLabel "Divisória"@pt-br,
+        "Partition"@en ;
     skos:altLabel "Divisoria",
-        "Divisoria"@pt-br .
+        "Divisoria"@pt-br ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcWallPARTITIONING> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Ss_25_12_65> .
 
 :DivisoriaDeMadeira
     rdf:type owl:Class ;
@@ -3604,7 +3815,9 @@ skos:prefLabel
         "Wooden partition"@en ;
     skos:altLabel "DivisoriaDeMadeira",
         "DivisoriaDeMadeira"@pt-br,
-        "WoodenPartition"@en .
+        "WoodenPartition"@en ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcWallPARTITIONING> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Ss_25_12_65> .
 
 :DivisoriaDeMdf
     rdf:type owl:Class ;
@@ -3614,7 +3827,9 @@ skos:prefLabel
         "MDF board partition"@en ;
     skos:altLabel "DivisoriaDeMdf",
         "DivisoriaDeMdf"@pt-br,
-        "MdfBoardPartition"@en .
+        "MdfBoardPartition"@en ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcWallPARTITIONING> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Ss_25_12_65> .
 
 :DivisoriaDeVidro
     rdf:type owl:Class ;
@@ -3624,7 +3839,9 @@ skos:prefLabel
         "Glass partition"@en ;
     skos:altLabel "DivisoriaDeVidro",
         "DivisoriaDeVidro"@pt-br,
-        "GlassPartition"@en .
+        "GlassPartition"@en ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcWallPARTITIONING> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Ss_25_12_65> .
 
 :Dobradica
     rdf:type owl:Class ;
@@ -3647,11 +3864,12 @@ skos:prefLabel
 :Domo
     rdf:type owl:Class ;
     dcterms:identifier "Domo" ;
-    skos:prefLabel "Dome"@en,
-        "Domo"@pt-br ;
-    skos:altLabel "Dome"@en,
-        "Domo",
-        "Domo"@pt-br .
+    skos:prefLabel "Domo"@pt-br,
+        "Dome"@en ;
+    skos:altLabel "Domo",
+        "Domo"@pt-br,
+        "Dome Roof"@en ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcRoofDOME_ROOF> .
 
 :Door
     rdf:type owl:Class ;
@@ -3679,19 +3897,24 @@ skos:prefLabel
 :Dormer
     rdf:type owl:Class ;
     dcterms:identifier "Dormer" ;
-    skos:prefLabel "Dormer"@pt-br ;
+    skos:prefLabel "Dormer"@pt-br,
+        "Dormer"@en ;
     skos:altLabel "Dormer",
         "Dormer"@pt-br,
-        "Window"@pt-br .
+        "Window"@pt-br ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcWindow> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_30_59_98> .
 
 :Dormitorio
     rdf:type owl:Class ;
     dcterms:identifier "Dormitorio" ;
-    skos:prefLabel "Bedroom"@en,
-        "Dormitório"@pt-br ;
-    skos:altLabel "Bedroom"@en,
-        "Dormitorio",
-        "Dormitorio"@pt-br .
+    skos:prefLabel "Dormitório"@pt-br,
+        "Bedroom"@en ;
+    skos:altLabel "Dormitorio",
+        "Dormitorio"@pt-br,
+        "Bedrooms"@en ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/SL_45_10_09> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSpace> .
 
 :Downpipe
     rdf:type owl:Class ;
@@ -3769,10 +3992,13 @@ skos:prefLabel
 :Drywall
     rdf:type owl:Class ;
     dcterms:identifier "Drywall" ;
-    skos:prefLabel "Drywall"@pt-br ;
+    skos:prefLabel "Drywall"@pt-br,
+        "Drywall"@en ;
     skos:altLabel "Drywall",
         "Drywall"@pt-br ;
-    skos:definition "Sistema de paredes executadas com gesso acartonado."@pt-br .
+    skos:definition "Sistema de paredes executadas com gesso acartonado."@pt-br ;
+    skos:closeMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Ss_25_10_30> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcWall> .
 
 :DuchaHigienica
     rdf:type owl:Class ;
@@ -3904,8 +4130,9 @@ skos:prefLabel
     skos:prefLabel "Elevador"@pt-br,
         "Elevator"@en ;
     skos:altLabel "Elevador",
-        "Elevador"@pt-br,
-        "Elevator"@en .
+        "Elevador"@pt-br ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcTransportElementELEVATOR> ;
+    skos:closeMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/EF_80_50> .
 
 :ElevadorCremalheira
     rdf:type owl:Class ;
@@ -3943,9 +4170,12 @@ skos:prefLabel
 :Empena
     rdf:type owl:Class ;
     dcterms:identifier "Empena" ;
-    skos:prefLabel "Empena"@pt-br ;
+    skos:prefLabel "Empena"@pt-br,
+        "Gable wall"@en ;
     skos:altLabel "Empena",
-        "Empena"@pt-br .
+        "Empena"@pt-br ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcWall> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/EF_25_10> .
 
 :Empreitada
     rdf:type owl:Class ;
@@ -4094,10 +4324,11 @@ skos:prefLabel
     owl:equivalentClass :Ladder ;
     dcterms:identifier "Escada" ;
     skos:prefLabel "Escada"@pt-br,
-        "Ladder"@en ;
+        "Stair"@en ;
     skos:altLabel "Escada",
-        "Escada"@pt-br,
-        "Ladder"@en .
+        "Escada"@pt-br ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcStair> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_25_30_85> .
 
 :EscadasRolantes
     rdf:type owl:Class ;
@@ -4107,7 +4338,9 @@ skos:prefLabel
         "Escalator"@en ;
     skos:altLabel "EscadaRolante"@pt-br,
         "EscadasRolantes",
-        "Escalator"@en .
+        "Escalators"@en ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcTransportElementESCALATOR> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_65_80_28_21> .
 
 :Escalator
     rdf:type owl:Class ;
@@ -4129,10 +4362,13 @@ skos:prefLabel
 :Escora
     rdf:type owl:Class ;
     dcterms:identifier "Escora" ;
-    skos:prefLabel "Escora"@pt-br ;
+    skos:prefLabel "Escora"@pt-br,
+        "Strut"@en ;
     skos:altLabel "Escora",
         "Escora"@pt-br ;
-    skos:definition "Barra sujeita essencialmente a esforços axiais de compressão ou elemento provisório de sustentação, metálico ou de madeira, disposto sob lajes e vigas durante o amadurecimento do concreto."@pt-br .
+    skos:definition "Barra sujeita essencialmente a esforços axiais de compressão ou elemento provisório de sustentação, metálico ou de madeira, disposto sob lajes e vigas durante o amadurecimento do concreto."@pt-br ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcMemberSTRUT> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_20_85_86> .
 
 :Escoramento
     rdf:type owl:Class ;
@@ -4258,41 +4494,54 @@ skos:prefLabel
 :Estaca
     rdf:type owl:Class ;
     dcterms:identifier "Estaca" ;
-    skos:prefLabel "Estaca"@pt-br ;
+    skos:prefLabel "Estaca"@pt-br,
+        "Pile"@en ;
     skos:altLabel "Estaca",
-        "Estaca"@pt-br .
+        "Estaca"@pt-br ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcPile> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_20_85_62> .
 
 :EstacaBroca
     rdf:type owl:Class ;
     dcterms:identifier "EstacaBroca" ;
-    skos:prefLabel "Estaca broca"@pt-br ;
+    skos:prefLabel "Estaca broca"@pt-br,
+        "Auger pile"@en ;
     skos:altLabel "EstacaBroca",
-        "EstacaBroca"@pt-br .
+        "EstacaBroca"@pt-br,
+        "Bored pile"@en ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcPileBORED> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_20_85_62> .
 
 :EstacaDeConcretoPreMoldada
     rdf:type owl:Class ;
     dcterms:identifier "EstacaDeConcretoPreMoldada" ;
-    skos:prefLabel "Concrete drive pile"@en,
-        "Estaca de concreto pré-moldada"@pt-br ;
-    skos:altLabel "ConcreteDrivePile"@en,
-        "EstacaDeConcretoPre-moldar"@pt-br,
-        "EstacaDeConcretoPreMoldada" .
+    skos:prefLabel "Estaca de concreto pré-moldada"@pt-br,
+        "Driven pile"@en ;
+    skos:altLabel "EstacaDeConcretoPre-moldar"@pt-br,
+        "EstacaDeConcretoPreMoldada" ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcPileDRIVEN> ;
+    skos:closeMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_20_85_62_18> .
 
 :EstacaEscavada
     rdf:type owl:Class ;
     dcterms:identifier "EstacaEscavada" ;
-    skos:prefLabel "Drilled pile"@en,
-        "Estaca escavada"@pt-br ;
-    skos:altLabel "DrillPile"@en,
-        "EstacaEscavada",
-        "EstacaEscavar"@pt-br .
+    skos:prefLabel "Estaca escavada"@pt-br,
+        "Bored pile"@en ;
+    skos:altLabel "EstacaEscavada",
+        "EstacaEscavar"@pt-br,
+        "Drilled pile"@en ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcPileBORED> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_20_85_62> .
 
 :EstacaFlutuante
     rdf:type owl:Class ;
     dcterms:identifier "EstacaFlutuante" ;
-    skos:prefLabel "Estaca flutuante"@pt-br ;
+    skos:prefLabel "Estaca flutuante"@pt-br,
+        "Friction pile"@en ;
     skos:altLabel "EstacaFlutuante",
-        "EstacaFlutuante"@pt-br .
+        "EstacaFlutuante"@pt-br ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcPileFRICTION> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_20_85_62> .
 
 :EstacaFranki
     rdf:type owl:Class ;
@@ -4302,7 +4551,9 @@ skos:prefLabel
         "Franki pile"@en ;
     skos:altLabel "EstacaFranki",
         "EstacaFranki"@pt-br,
-        "FrankiPile"@en .
+        "FrankiPile"@en ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcPileDRIVEN> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_20_85_62> .
 
 :EstacaHeliceContinua
     rdf:type owl:Class ;
@@ -4311,21 +4562,29 @@ skos:prefLabel
         "Estaca hélice contínua"@pt-br ;
     skos:altLabel "AugercastPile"@en,
         "EstacaHeliceContinua",
-        "EstacaHeliceContinuo"@pt-br .
+        "EstacaHeliceContinuo"@pt-br ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcPileBORED> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_20_85_62> .
 
 :EstacaInteira
     rdf:type owl:Class ;
     dcterms:identifier "EstacaInteira" ;
-    skos:prefLabel "Estaca inteira"@pt-br ;
+    skos:prefLabel "Estaca inteira"@pt-br,
+        "Full-length pile"@en ;
     skos:altLabel "EstacaInteira",
-        "EstacaInteiro"@pt-br .
+        "EstacaInteiro"@pt-br ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcPile> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_20_85_62> .
 
 :EstacaIntermediaria
     rdf:type owl:Class ;
     dcterms:identifier "EstacaIntermediaria" ;
-    skos:prefLabel "Estaca intermediária"@pt-br ;
+    skos:prefLabel "Estaca intermediária"@pt-br,
+        "Intermediate pile"@en ;
     skos:altLabel "EstacaIntermediaria",
-        "EstacaIntermediaria"@pt-br .
+        "EstacaIntermediaria"@pt-br ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcPile> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_20_85_62> .
 
 :EstacaMetalica
     rdf:type owl:Class ;
@@ -4345,7 +4604,9 @@ skos:prefLabel
     skos:altLabel "BarrettePile"@en,
         "Estaca barrete"@pt-br,
         "Estacao",
-        "Estacao"@pt-br .
+        "Estacao"@pt-br ;
+    skos:closeMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcPileBORED> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_20_85_62> .
 
 :EstacaoDeTratamentoDeAgua
     rdf:type owl:Class ;
@@ -4380,10 +4641,13 @@ skos:prefLabel
 :EstacaPirulito
     rdf:type owl:Class ;
     dcterms:identifier "EstacaPirulito" ;
-    skos:prefLabel "Estaca pirulito"@pt-br ;
+    skos:prefLabel "Estaca pirulito"@pt-br,
+        "Mushroom-head pile"@en ;
     skos:altLabel "EstacaPirulito",
         "EstacaPirulito"@pt-br,
-        "estaca prancha"@pt-br .
+        "estaca prancha"@pt-br ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcPile> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_20_85_62> .
 
 :EstacaRaiz
     rdf:type owl:Class ;
@@ -4392,17 +4656,9 @@ skos:prefLabel
     skos:prefLabel "Estaca raiz"@pt-br,
         "Micropile"@en ;
     skos:altLabel "EstacaRaiz",
-        "EstacaRaiz"@pt-br,
-        "Micropile"@en .
-
-:Estacas
-    rdf:type owl:Class ;
-    rdfs:subClassOf :Fundacao ;
-    dcterms:identifier "Estacas" ;
-    skos:prefLabel "Estacas"@pt-br ;
-    skos:altLabel "Estaca"@pt-br,
-        "Estacas" ;
-    skos:definition "Tipo de fundação profunda utilizada para transmitir cargas a camadas resistentes do solo em maior profundidade."@pt-br .
+        "EstacaRaiz"@pt-br ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcPileBORED> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_20_85_62> .
 
 :EstacasJustapostas
     rdf:type owl:Class ;
@@ -4427,9 +4683,12 @@ skos:prefLabel
 :EstacaStrauss
     rdf:type owl:Class ;
     dcterms:identifier "EstacaStrauss" ;
-    skos:prefLabel "Estaca strauss"@pt-br ;
+    skos:prefLabel "Estaca strauss"@pt-br,
+        "Strauss pile"@en ;
     skos:altLabel "EstacaStrau"@pt-br,
-        "EstacaStrauss" .
+        "EstacaStrauss" ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcPileBORED> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_20_85_62> .
 
 :EstacaZero
     rdf:type owl:Class ;
@@ -4635,11 +4894,13 @@ skos:prefLabel
 :FachadaCortina
     rdf:type owl:Class ;
     dcterms:identifier "FachadaCortina" ;
-    skos:prefLabel "Curtain wall"@en,
-        "Fachada cortina"@pt-br ;
-    skos:altLabel "CurtainWall"@en,
-        "FachadaCortina",
-        "FachadaCortino"@pt-br .
+    skos:prefLabel "Fachada cortina"@pt-br,
+        "Curtain Wall"@en ;
+    skos:altLabel "FachadaCortina",
+        "FachadaCortino"@pt-br,
+        "CurtainWall"@en ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCurtainWall> ;
+    skos:closeMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Ss_25_10_20> .
 
 :FactorOfSafety
     rdf:type owl:Class ;
@@ -4771,9 +5032,12 @@ skos:prefLabel
 :Filete
     rdf:type owl:Class ;
     dcterms:identifier "Filete" ;
-    skos:prefLabel "Filete"@pt-br ;
+    skos:prefLabel "Filete"@pt-br,
+        "Fillet"@en ;
     skos:altLabel "Filete",
-        "Filete"@pt-br .
+        "Filete"@pt-br ;
+    skos:closeMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_35_90_07> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCoveringMOLDING> .
 
 :Financiador
     rdf:type owl:Class ;
@@ -4996,16 +5260,23 @@ skos:prefLabel
 :Forro
     rdf:type owl:Class ;
     dcterms:identifier "Forro" ;
-    skos:prefLabel "Forro"@pt-br ;
+    skos:prefLabel "Forro"@pt-br,
+        "Ceiling lining"@en ;
     skos:altLabel "Forro",
-        "Forro"@pt-br .
+        "Forro"@pt-br,
+        "Ceiling"@en ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCoveringCEILING> ;
+    skos:closeMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Ss_30_25> .
 
 :ForroDeGessoAcartonado
     rdf:type owl:Class ;
     dcterms:identifier "ForroDeGessoAcartonado" ;
-    skos:prefLabel "Forro de Gesso Acartonado"@pt-br ;
+    skos:prefLabel "Forro de Gesso Acartonado"@pt-br,
+        "Gypsum board ceiling"@en ;
     skos:altLabel "ForroDeGessoAcartonado",
-        "ForroDeGessoAcartonado"@pt-br .
+        "ForroDeGessoAcartonado"@pt-br ;
+    skos:closeMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Ss_30_25_10> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCoveringCEILING> .
 
 :ForroDeMadeira
     rdf:type owl:Class ;
@@ -5015,7 +5286,9 @@ skos:prefLabel
         "Wood ceiling"@en ;
     skos:altLabel "ForroDeMadeira",
         "ForroDeMadeira"@pt-br,
-        "WoodCeiling"@en .
+        "WoodCeiling"@en ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCoveringCEILING> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Ss_30_25> .
 
 :ForroDePlacasDeGesso
     rdf:type owl:Class ;
@@ -5025,7 +5298,9 @@ skos:prefLabel
         "Plasterboard ceiling"@en ;
     skos:altLabel "ForroDePlacaDeGesso"@pt-br,
         "ForroDePlacasDeGesso",
-        "PlasterboardCeiling"@en .
+        "PlasterboardCeiling"@en ;
+    skos:closeMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Ss_30_25_10> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCoveringCEILING> .
 
 :ForroDePvc
     rdf:type owl:Class ;
@@ -5035,7 +5310,9 @@ skos:prefLabel
         "PVC ceiling"@en ;
     skos:altLabel "ForroDePvc",
         "ForroDePvc"@pt-br,
-        "PvcCeiling"@en .
+        "PvcCeiling"@en ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCoveringCEILING> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Ss_30_25> .
 
 :ForroMetalico
     rdf:type owl:Class ;
@@ -5045,7 +5322,9 @@ skos:prefLabel
         "Metal ceiling"@en ;
     skos:altLabel "ForroMetalico",
         "ForroMetalico"@pt-br,
-        "MetalCeiling"@en .
+        "MetalCeiling"@en ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCoveringCEILING> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Ss_30_25> .
 
 :ForroMineral
     rdf:type owl:Class ;
@@ -5055,14 +5334,29 @@ skos:prefLabel
         "Mineral Fiber Ceiling"@en ;
     skos:altLabel "ForroMineral",
         "ForroMineral"@pt-br,
-        "MineralFiberCeiling"@en .
+        "MineralFiberCeiling"@en ;
+    skos:closeMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Ss_30_25_22> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCoveringCEILING> .
+
+:Fossa
+    rdf:type owl:Class ;
+    dcterms:identifier "Fossa" ;
+    skos:prefLabel "Fossa"@pt-br,
+        "Cesspit"@en ;
+    skos:altLabel "Fossa",
+        "Fossa"@pt-br ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcTank> .
 
 :FossaSeptica
     rdf:type owl:Class ;
+    rdfs:subClassOf :Fossa ;
     dcterms:identifier "FossaSeptica" ;
-    skos:prefLabel "Fossa séptica"@pt-br ;
+    skos:prefLabel "Fossa séptica"@pt-br,
+        "Septic tank"@en ;
     skos:altLabel "FossaSeptica",
-        "FossaSeptico"@pt-br .
+        "FossaSeptico"@pt-br ;
+    skos:closeMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_70_55_76_64> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcTank> .
 
 :FracaoAutonoma
     rdf:type owl:Class ;
@@ -5095,9 +5389,12 @@ skos:prefLabel
 :Frechal
     rdf:type owl:Class ;
     dcterms:identifier "Frechal" ;
-    skos:prefLabel "Frechal"@pt-br ;
+    skos:prefLabel "Frechal"@pt-br,
+        "Wall plate"@en ;
     skos:altLabel "Frechal",
-        "Frechal"@pt-br .
+        "Frechal"@pt-br ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcBeam> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_20_85_08> .
 
 :Fresar
     rdf:type owl:Class ;
@@ -5116,9 +5413,12 @@ skos:prefLabel
 :Friso
     rdf:type owl:Class ;
     dcterms:identifier "Friso" ;
-    skos:prefLabel "Friso"@pt-br ;
+    skos:prefLabel "Friso"@pt-br,
+        "Frieze"@en ;
     skos:altLabel "Friso",
-        "Friso"@pt-br .
+        "Friso"@pt-br ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCoveringMOLDING> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_35_90_43> .
 
 :Frontao
     rdf:type owl:Class ;
@@ -5151,7 +5451,9 @@ skos:prefLabel
         "Shallow foundation"@en ;
     skos:altLabel "FundacaoDireta",
         "FundacaoDireto"@pt-br,
-        "ShallowFoundation"@en .
+        "ShallowFoundation"@en ;
+    skos:closeMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcFooting> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_20_85_13> .
 
 :FundacaoProfunda
     rdf:type owl:Class ;
@@ -5308,9 +5610,12 @@ skos:prefLabel
 :Gelosia
     rdf:type owl:Class ;
     dcterms:identifier "Gelosia" ;
-    skos:prefLabel "Gelosia"@pt-br ;
+    skos:prefLabel "Gelosia"@pt-br,
+        "Jalousie"@en ;
     skos:altLabel "Gelosia",
-        "Gelosia"@pt-br .
+        "Gelosia"@pt-br ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcShadingDeviceJALOUSIE> ;
+    skos:closeMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_30_59_48> .
 
 :Geminada
     rdf:type owl:Class ;
@@ -5373,11 +5678,12 @@ skos:prefLabel
 :Gerador
     rdf:type owl:Class ;
     dcterms:identifier "Gerador" ;
-    skos:prefLabel "Generator"@en,
-        "Gerador"@pt-br ;
-    skos:altLabel "Generator"@en,
-        "Gerador",
-        "Gerador"@pt-br .
+    skos:prefLabel "Gerador"@pt-br,
+        "Electric Generator"@en ;
+    skos:altLabel "Gerador",
+        "Gerador"@pt-br,
+        "Generator"@en ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcElectricGenerator> .
 
 :Gesso
     rdf:type owl:Class ;
@@ -5588,16 +5894,22 @@ skos:prefLabel
 :GuardaCorpo
     rdf:type owl:Class ;
     dcterms:identifier "GuardaCorpo" ;
-    skos:prefLabel "Guarda-corpo"@pt-br ;
+    skos:prefLabel "Guarda-corpo"@pt-br,
+        "Guardrail"@en ;
     skos:altLabel "Guarda-corpo"@pt-br,
-        "GuardaCorpo" .
+        "GuardaCorpo" ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcRailingGUARDRAIL> ;
+    skos:closeMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Ss_25_60_05_05> .
 
 :Guarnicao
     rdf:type owl:Class ;
     dcterms:identifier "Guarnicao" ;
-    skos:prefLabel "Guarnição"@pt-br ;
+    skos:prefLabel "Guarnição"@pt-br,
+        "Trim"@en ;
     skos:altLabel "Guarnicao",
-        "Guarnicao"@pt-br .
+        "Guarnicao"@pt-br ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCoveringMOLDING> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_35_90_43> .
 
 :GuarnicaoDePorta
     rdf:type owl:Class ;
@@ -5606,7 +5918,9 @@ skos:prefLabel
         "Guarnição (de porta)"@pt-br ;
     skos:altLabel "DoorCase"@en,
         "GuarnicaoDePorta",
-        "GuarnicaoDePorta"@pt-br .
+        "GuarnicaoDePorta"@pt-br ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCoveringMOLDING> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_35_90_43> .
 
 :Guia
     rdf:type owl:Class ;
@@ -5653,10 +5967,14 @@ skos:prefLabel
 :HallDeEntrada
     rdf:type owl:Class ;
     dcterms:identifier "HallDeEntrada" ;
-    skos:prefLabel "Hall de Entrada"@pt-br ;
+    skos:prefLabel "Hall de Entrada"@pt-br,
+        "Entrance hall"@en ;
     skos:altLabel "HallDeEntrada",
-        "HallDeEntrada"@pt-br ;
-    skos:definition "Espaço do edifício situado junto à entrada e que dá acesso aos demais ambientes."@pt-br .
+        "HallDeEntrada"@pt-br,
+        "Entrance halls"@en ;
+    skos:definition "Espaço do edifício situado junto à entrada e que dá acesso aos demais ambientes."@pt-br ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/SL_90_10_27> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSpace> .
 
 :Hammer
     rdf:type owl:Class ;
@@ -5701,9 +6019,13 @@ skos:prefLabel
 :Hidromassagem
     rdf:type owl:Class ;
     dcterms:identifier "Hidromassagem" ;
-    skos:prefLabel "Hidromassagem"@pt-br ;
+    skos:prefLabel "Hidromassagem"@pt-br,
+        "Whirlpool bath"@en ;
     skos:altLabel "Hidromassagem",
-        "Hidromassagem"@pt-br .
+        "Hidromassagem"@pt-br,
+        "Whirlpool baths"@en ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_40_20_06_99> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSanitaryTerminalBATH> .
 
 :Hinge
     rdf:type owl:Class ;
@@ -5722,9 +6044,11 @@ skos:prefLabel
 :HomeTheater
     rdf:type owl:Class ;
     dcterms:identifier "HomeTheater" ;
-    skos:prefLabel "Home Theater"@pt-br ;
+    skos:prefLabel "Home Theater"@pt-br,
+        "Home theater"@en ;
     skos:altLabel "HomeTheater",
-        "HomeTheater"@pt-br .
+        "HomeTheater"@pt-br ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSpace> .
 
 :HotWater
     rdf:type owl:Class ;
@@ -5941,16 +6265,20 @@ skos:prefLabel
     skos:prefLabel "Janela"@pt-br,
         "Window"@en ;
     skos:altLabel "Janela",
-        "Janela"@pt-br,
-        "Window"@en ;
-    skos:definition "Abertura em paredes, telhados ou pisos destinada à iluminação natural, ventilação e visual para o exterior."@pt-br .
+        "Janela"@pt-br ;
+    skos:definition "Abertura em paredes, telhados ou pisos destinada à iluminação natural, ventilação e visual para o exterior."@pt-br ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcWindowWINDOW> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_30_59_98> .
 
 :JanelaDeSacada
     rdf:type owl:Class ;
     dcterms:identifier "JanelaDeSacada" ;
-    skos:prefLabel "Janela de sacada"@pt-br ;
+    skos:prefLabel "Janela de sacada"@pt-br,
+        "Balcony window"@en ;
     skos:altLabel "JanelaDeSacada",
-        "JanelaDeSacada"@pt-br .
+        "JanelaDeSacada"@pt-br ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcWindow> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_30_59_98> .
 
 :Jirau
     rdf:type owl:Class ;
@@ -5963,11 +6291,12 @@ skos:prefLabel
     rdf:type owl:Class ;
     owl:equivalentClass :Elbow ;
     dcterms:identifier "Joelho" ;
-    skos:prefLabel "Elbow"@en,
-        "Joelho"@pt-br ;
+    skos:prefLabel "Joelho"@pt-br,
+        "Elbow"@en ;
     skos:altLabel "Joelho",
-        "Joelho"@pt-br,
-        "Elbow"@en .
+        "Joelho"@pt-br ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcPipeFitting> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_65_52> .
 
 :Jorramento
     rdf:type owl:Class ;
@@ -6008,9 +6337,11 @@ skos:prefLabel
 :Kitchenette
     rdf:type owl:Class ;
     dcterms:identifier "Kitchenette" ;
-    skos:prefLabel "Kitchenette"@pt-br ;
+    skos:prefLabel "Kitchenette"@pt-br,
+        "Kitchenette"@en ;
     skos:altLabel "Kitchenette",
-        "Kitchenette"@pt-br .
+        "Kitchenette"@pt-br ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSpace> .
 
 :KitchenSink
     rdf:type owl:Class ;
@@ -6054,23 +6385,31 @@ skos:prefLabel
 :Ladrao
     rdf:type owl:Class ;
     dcterms:identifier "Ladrao" ;
-    skos:prefLabel "Ladrão"@pt-br ;
+    skos:prefLabel "Ladrão"@pt-br,
+        "Overflow pipe"@en ;
     skos:altLabel "Ladrao",
-        "Ladrao"@pt-br .
+        "Ladrao"@pt-br ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcPipeSegment> .
 
 :Ladrilho
     rdf:type owl:Class ;
     dcterms:identifier "Ladrilho" ;
-    skos:prefLabel "Ladrilho"@pt-br ;
+    skos:prefLabel "Ladrilho"@pt-br,
+        "Floor tile"@en ;
     skos:altLabel "Ladrilho",
-        "Ladrilho"@pt-br .
+        "Ladrilho"@pt-br ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCoveringFLOORING> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_35_93_96> .
 
 :LadrilhoHidraulico
     rdf:type owl:Class ;
     dcterms:identifier "LadrilhoHidraulico" ;
-    skos:prefLabel "Ladrilho Hidráulico"@pt-br ;
+    skos:prefLabel "Ladrilho Hidráulico"@pt-br,
+        "Cement tile"@en ;
     skos:altLabel "LadrilhoHidraulico",
-        "LadrilhoHidraulico"@pt-br .
+        "LadrilhoHidraulico"@pt-br ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCoveringFLOORING> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_35_93_96> .
 
 :Laje
     rdf:type owl:Class ;
@@ -6079,9 +6418,10 @@ skos:prefLabel
     skos:prefLabel "Laje"@pt-br,
         "Slab"@en ;
     skos:altLabel "Laje",
-        "Laje"@pt-br,
-        "Slab"@en ;
-    skos:definition "Estrutura bidimensional plana destinada a receber esforços preferencialmente perpendiculares ao seu plano, usada como piso ou cobertura."@pt-br .
+        "Laje"@pt-br ;
+    skos:definition "Estrutura bidimensional plana destinada a receber esforços preferencialmente perpendiculares ao seu plano, usada como piso ou cobertura."@pt-br ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSlab> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_20_85_14> .
 
 :LajeCogumelo
     rdf:type owl:Class ;
@@ -6091,7 +6431,9 @@ skos:prefLabel
         "Mushroom slab"@en ;
     skos:altLabel "LajeCogumelo",
         "LajeCogumelo"@pt-br,
-        "MushroomSlab"@en .
+        "MushroomSlab"@en ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSlab> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_20_85_14> .
 
 :LamaBentonitica
     rdf:type owl:Class ;
@@ -6112,12 +6454,14 @@ skos:prefLabel
 :Lambril
     rdf:type owl:Class ;
     dcterms:identifier "Lambril" ;
-    skos:prefLabel "Lambril"@pt-br ;
+    skos:prefLabel "Lambril"@pt-br,
+        "Wainscot"@en ;
     skos:altLabel "Lambril",
         "Lambril"@pt-br,
         "Lambris"@pt-br,
         "rodapé"@pt-br ;
-    skos:definition "Faixa inferior das paredes junto ao pavimento, também designada rodapé em determinados usos."@pt-br .
+    skos:definition "Faixa inferior das paredes junto ao pavimento, também designada rodapé em determinados usos."@pt-br ;
+    skos:closeMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCoveringSKIRTINGBOARD> .
 
 :Laminado
     rdf:type owl:Class ;
@@ -6137,11 +6481,15 @@ skos:prefLabel
     rdf:type owl:Class ;
     owl:equivalentClass :LightBulb ;
     dcterms:identifier "Lampada" ;
-    skos:prefLabel "Light bulb"@en,
-        "Lâmpada"@pt-br ;
+    skos:prefLabel "Lâmpada"@pt-br,
+        "Lamp"@en ;
     skos:altLabel "Lampada",
         "Lampada"@pt-br,
-        "LightBulb"@en .
+        "Lamps"@en,
+        "Light bulb"@en,
+        "LightBulb"@en ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcLamp> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_70_70_46> .
 
 :Landscaping
     rdf:type owl:Class ;
@@ -6209,29 +6557,34 @@ skos:prefLabel
     owl:equivalentClass :Restroom ;
     dcterms:identifier "Lavabo" ;
     skos:prefLabel "Lavabo"@pt-br,
-        "Restroom"@en ;
+        "Powder room"@en ;
     skos:altLabel "Lavabo",
-        "Lavabo"@pt-br,
-        "Restroom"@en .
+        "Lavabo"@pt-br ;
+    skos:closeMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/SL_35_80_89> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSpace> .
 
 :Lavanderia
     rdf:type owl:Class ;
     dcterms:identifier "Lavanderia" ;
-    skos:prefLabel "Laundry"@en,
-        "Lavanderia"@pt-br ;
-    skos:altLabel "Laundry"@en,
-        "Lavanderia",
-        "Lavanderia"@pt-br .
+    skos:prefLabel "Lavanderia"@pt-br,
+        "Laundry"@en ;
+    skos:altLabel "Lavanderia",
+        "Lavanderia"@pt-br,
+        "Laundries"@en ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/SL_30_60_47> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSpace> .
 
 :Lavatorio
     rdf:type owl:Class ;
     owl:equivalentClass :Washbasin ;
     dcterms:identifier "Lavatorio" ;
     skos:prefLabel "Lavatório"@pt-br,
-        "Washbasin"@en ;
+        "Washhand Basin"@en ;
     skos:altLabel "Lavatorio",
         "Lavatorio"@pt-br,
-        "Washbasin"@en .
+        "Washbasin"@en ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSanitaryTerminalWASHHANDBASIN> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_40_20_96> .
 
 :LeitoRochoso
     rdf:type owl:Class ;
@@ -6326,9 +6679,13 @@ skos:prefLabel
 :Living
     rdf:type owl:Class ;
     dcterms:identifier "Living" ;
-    skos:prefLabel "Living"@pt-br ;
+    skos:prefLabel "Living"@pt-br,
+        "Lounge"@en ;
     skos:altLabel "Living",
-        "Living"@pt-br .
+        "Living"@pt-br,
+        "Living rooms"@en ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/SL_45_10_49> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSpace> .
 
 :LivingRoom
     rdf:type owl:Class ;
@@ -6357,9 +6714,12 @@ skos:prefLabel
 :Longarina
     rdf:type owl:Class ;
     dcterms:identifier "Longarina" ;
-    skos:prefLabel "Longarina"@pt-br ;
+    skos:prefLabel "Longarina"@pt-br,
+        "Stringer"@en ;
     skos:altLabel "Longarina",
-        "Longarina"@pt-br .
+        "Longarina"@pt-br ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcBeam> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_20_85_08> .
 
 :Lote
     rdf:type owl:Class ;
@@ -6443,9 +6803,11 @@ skos:prefLabel
 :Mainel
     rdf:type owl:Class ;
     dcterms:identifier "Mainel" ;
-    skos:prefLabel "Mainel"@pt-br ;
+    skos:prefLabel "Mainel"@pt-br,
+        "Mullion"@en ;
     skos:altLabel "Mainel",
-        "Mainel"@pt-br .
+        "Mainel"@pt-br ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcMemberMULLION> .
 
 :Manhole
     rdf:type owl:Class ;
@@ -6458,9 +6820,12 @@ skos:prefLabel
 :Manilha
     rdf:type owl:Class ;
     dcterms:identifier "Manilha" ;
-    skos:prefLabel "Manilha"@pt-br ;
+    skos:prefLabel "Manilha"@pt-br,
+        "Spigot pipe"@en ;
     skos:altLabel "Manilha",
-        "Manilha"@pt-br .
+        "Manilha"@pt-br ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcPipeSegment> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_65_52> .
 
 :Mansarda
     rdf:type owl:Class ;
@@ -6481,9 +6846,11 @@ skos:prefLabel
 :MaoFrancesa
     rdf:type owl:Class ;
     dcterms:identifier "MaoFrancesa" ;
-    skos:prefLabel "Mão-francesa"@pt-br ;
+    skos:prefLabel "Mão-francesa"@pt-br,
+        "Knee brace"@en ;
     skos:altLabel "Mao-francesa"@pt-br,
-        "MaoFrancesa" .
+        "MaoFrancesa" ;
+    skos:closeMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcMemberBRACE> .
 
 :Maquete
     rdf:type owl:Class ;
@@ -6523,9 +6890,12 @@ skos:prefLabel
 :Marquise
     rdf:type owl:Class ;
     dcterms:identifier "Marquise" ;
-    skos:prefLabel "Marquise"@pt-br ;
+    skos:prefLabel "Marquise"@pt-br,
+        "Canopy"@en ;
     skos:altLabel "Marquise",
-        "Marquise"@pt-br .
+        "Marquise"@pt-br ;
+    skos:closeMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Ss_25_50_45_10> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSlab> .
 
 :Marreta
     rdf:type owl:Class ;
@@ -6601,9 +6971,12 @@ skos:prefLabel
 :MaximAir
     rdf:type owl:Class ;
     dcterms:identifier "MaximAir" ;
-    skos:prefLabel "Maxim-air"@pt-br ;
+    skos:prefLabel "Maxim-air"@pt-br,
+        "Projected window"@en ;
     skos:altLabel "Maxim-air"@pt-br,
-        "MaximAir" .
+        "MaximAir" ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcWindowWINDOW> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_30_59_98> .
 
 :MdfBoardPartition
     rdf:type owl:Class ;
@@ -6636,9 +7009,12 @@ skos:prefLabel
 :MeiaParede
     rdf:type owl:Class ;
     dcterms:identifier "MeiaParede" ;
-    skos:prefLabel "Meia-parede"@pt-br ;
+    skos:prefLabel "Meia-parede"@pt-br,
+        "Half wall"@en ;
     skos:altLabel "Meia-parede"@pt-br,
-        "MeiaParede" .
+        "MeiaParede" ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcWall> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/EF_25_10> .
 
 :MeioBloco
     rdf:type owl:Class ;
@@ -6702,13 +7078,16 @@ skos:prefLabel
     rdf:type owl:Class ;
     owl:equivalentClass :OfficeDesk ;
     dcterms:identifier "MesaDeEscritorio" ;
-    skos:prefLabel "Office desk"@en,
-        "Mesa de escritório"@pt-br ;
-    skos:altLabel "Desk"@en,
-        "MesaDeEscritorio",
+    skos:prefLabel "Mesa de escritório"@pt-br,
+        "Office desk"@en ;
+    skos:altLabel "MesaDeEscritorio",
         "MesaDeEscritorio"@pt-br,
+        "Desk"@en,
+        "Office desks"@en,
         "OfficeDesk"@en ;
-    skos:definition "Mobiliário com tampo plano e altura adequada para atividades de escrita, leitura e trabalho intelectual em ambiente de escritório."@pt-br .
+    skos:definition "Mobiliário com tampo plano e altura adequada para atividades de escrita, leitura e trabalho intelectual em ambiente de escritório."@pt-br ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_40_50_21_59> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcFurnitureDESK> .
 
 :Microasfalto
     rdf:type owl:Class ;
@@ -6776,9 +7155,12 @@ skos:prefLabel
 :MontaCarga
     rdf:type owl:Class ;
     dcterms:identifier "MontaCarga" ;
-    skos:prefLabel "Monta-carga"@pt-br ;
+    skos:prefLabel "Monta-carga"@pt-br,
+        "Goods lift"@en ;
     skos:altLabel "Monta-carga"@pt-br,
-        "MontaCarga" .
+        "MontaCarga" ;
+    skos:closeMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcTransportElementELEVATOR> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/EF_80_50> .
 
 :Montante
     rdf:type owl:Class ;
@@ -6842,14 +7224,19 @@ skos:prefLabel
         "Retaining wall"@en ;
     skos:altLabel "MuroDeArrimo",
         "MuroDeArrimo"@pt-br,
-        "RetainWall"@en .
+        "RetainWall"@en ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcWallRETAININGWALL> ;
+    skos:closeMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Ss_20_60> .
 
 :MuroDeContencao
     rdf:type owl:Class ;
     dcterms:identifier "MuroDeContencao" ;
-    skos:prefLabel "Muro de contenção"@pt-br ;
+    skos:prefLabel "Muro de contenção"@pt-br,
+        "Earth retaining wall"@en ;
     skos:altLabel "MuroDeContencao",
-        "MuroDeContencao"@pt-br .
+        "MuroDeContencao"@pt-br ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcWallRETAININGWALL> ;
+    skos:closeMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Ss_20_60> .
 
 :MuroDeContrafortes
     rdf:type owl:Class ;
@@ -6858,7 +7245,9 @@ skos:prefLabel
         "Muro de contrafortes"@pt-br ;
     skos:altLabel "CounterfortWall"@en,
         "MuroDeContraforte"@pt-br,
-        "MuroDeContrafortes" .
+        "MuroDeContrafortes" ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcWall> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Ss_20_60> .
 
 :MuroDeFlexao
     rdf:type owl:Class ;
@@ -6867,16 +7256,19 @@ skos:prefLabel
         "Muro de flexão"@pt-br ;
     skos:altLabel "CantileverWall"@en,
         "MuroDeFlexao",
-        "MuroDeFlexao"@pt-br .
+        "MuroDeFlexao"@pt-br ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcWall> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Ss_20_60> .
 
 :MuroDeGabiao
     rdf:type owl:Class ;
     dcterms:identifier "MuroDeGabiao" ;
-    skos:prefLabel "Gabion"@en,
-        "Muro de gabião"@pt-br ;
-    skos:altLabel "Gabion"@en,
-        "MuroDeGabiao",
-        "MuroDeGabiao"@pt-br .
+    skos:prefLabel "Muro de gabião"@pt-br,
+        "Gabion wall"@en ;
+    skos:altLabel "MuroDeGabiao",
+        "MuroDeGabiao"@pt-br,
+        "Gabion"@en ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcWall> .
 
 :MuroDeGravidade
     rdf:type owl:Class ;
@@ -6885,22 +7277,30 @@ skos:prefLabel
         "Muro de gravidade"@pt-br ;
     skos:altLabel "GravityWall"@en,
         "MuroDeGravidade",
-        "MuroDeGravidade"@pt-br .
+        "MuroDeGravidade"@pt-br ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Ss_20_60_35> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcWall> .
 
 :MuroDeSuporte
     rdf:type owl:Class ;
     dcterms:identifier "MuroDeSuporte" ;
-    skos:prefLabel "Muro de suporte"@pt-br ;
+    skos:prefLabel "Muro de suporte"@pt-br,
+        "Support wall"@en ;
     skos:altLabel "MuroDeSuporte",
         "MuroDeSuporte"@pt-br ;
-    skos:definition "Estrutura destinada à contenção de terras."@pt-br .
+    skos:definition "Estrutura destinada à contenção de terras."@pt-br ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcWallRETAININGWALL> ;
+    skos:closeMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Ss_20_60> .
 
 :MuroDeTesta
     rdf:type owl:Class ;
     dcterms:identifier "MuroDeTesta" ;
-    skos:prefLabel "Muro de testa"@pt-br ;
+    skos:prefLabel "Muro de testa"@pt-br,
+        "Headwall"@en ;
     skos:altLabel "MuroDeTesta",
-        "MuroDeTesta"@pt-br .
+        "MuroDeTesta"@pt-br ;
+    skos:closeMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Ss_20_50_30_37> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcWall> .
 
 :MushroomSlab
     rdf:type owl:Class ;
@@ -6935,9 +7335,11 @@ skos:prefLabel
 :Nicho
     rdf:type owl:Class ;
     dcterms:identifier "Nicho" ;
-    skos:prefLabel "Nicho"@pt-br ;
+    skos:prefLabel "Nicho"@pt-br,
+        "Recess"@en ;
     skos:altLabel "Nicho",
-        "Nicho"@pt-br .
+        "Nicho"@pt-br ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcOpeningElementRECESS> .
 
 :Nivel
     rdf:type owl:Class ;
@@ -6981,20 +7383,24 @@ skos:prefLabel
 :NovoComodo
     rdf:type owl:Class ;
     dcterms:identifier "NovoComodo" ;
-    skos:prefLabel "Novo cômodo"@pt-br ;
+    skos:prefLabel "Novo cômodo"@pt-br,
+        "New room"@en ;
     skos:altLabel "NovoComodo",
         "NovoComodo"@pt-br ;
-    skos:definition "Cômodo criado por construção, ampliação ou reconfiguração de uma edificação existente."@pt-br .
+    skos:definition "Cômodo criado por construção, ampliação ou reconfiguração de uma edificação existente."@pt-br ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSpace> .
 
 :NovoComodoContiguo
     rdf:type owl:Class ;
     rdfs:subClassOf :ComodoContiguo,
         :NovoComodo ;
     dcterms:identifier "NovoComodoContiguo" ;
-    skos:prefLabel "Novo cômodo contíguo"@pt-br ;
+    skos:prefLabel "Novo cômodo contíguo"@pt-br,
+        "New adjacent room"@en ;
     skos:altLabel "NovoComodoContiguo",
         "NovoComodoContiguo"@pt-br ;
-    skos:definition "Novo cômodo situado imediatamente junto a outro, compartilhando com ele uma divisa física, normalmente uma parede."@pt-br .
+    skos:definition "Novo cômodo situado imediatamente junto a outro, compartilhando com ele uma divisa física, normalmente uma parede."@pt-br ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSpace> .
 
 :NylonLine
     rdf:type owl:Class ;
@@ -7036,9 +7442,12 @@ skos:prefLabel
 :Oitao
     rdf:type owl:Class ;
     dcterms:identifier "Oitao" ;
-    skos:prefLabel "Oitão"@pt-br ;
+    skos:prefLabel "Oitão"@pt-br,
+        "Gable"@en ;
     skos:altLabel "Oitao",
-        "Oitao"@pt-br .
+        "Oitao"@pt-br ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcWall> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/EF_25_10> .
 
 :Ombreira
     rdf:type owl:Class ;
@@ -7140,16 +7549,18 @@ skos:prefLabel
     rdf:type owl:Class ;
     rdfs:subClassOf :Sapata ;
     dcterms:identifier "PadFooting" ;
-    skos:prefLabel "Pad footing"@en,
-        "Sapata isolada"@pt-br ;
+    skos:prefLabel "Sapata isolada"@pt-br,
+        "Pad Footing"@en ;
     skos:altLabel "PadFooting",
-        "PadFooting"@en,
         "SapataIsolar"@pt-br,
         "fundação em sapata"@pt-br,
         "fundação por sapata"@pt-br,
-        "isolated footing"@en ;
+        "isolated footing"@en,
+        "PadFooting"@en ;
     skos:definition "A shallow foundation element that transfers the concentrated load of a column, or a small group of columns, to the ground."@en,
-        "Elemento de fundação superficial que transmite ao solo a carga concentrada de um pilar ou de um pequeno grupo de pilares."@pt-br .
+        "Elemento de fundação superficial que transmite ao solo a carga concentrada de um pilar ou de um pequeno grupo de pilares."@pt-br ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcFootingPAD_FOOTING> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_20_85_13> .
 
 :Padrao
     rdf:type owl:Class ;
@@ -7232,14 +7643,19 @@ skos:prefLabel
         "Wall"@en ;
     skos:altLabel "Parede",
         "Parede"@pt-br,
-        "Wall"@en .
+        "Walls"@en ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcWall> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/EF_25_10> .
 
 :ParedeDeGessoAcartonado
     rdf:type owl:Class ;
     dcterms:identifier "ParedeDeGessoAcartonado" ;
-    skos:prefLabel "Parede de Gesso Acartonado"@pt-br ;
+    skos:prefLabel "Parede de Gesso Acartonado"@pt-br,
+        "Plasterboard wall"@en ;
     skos:altLabel "ParedeDeGessoAcartonado",
-        "ParedeDeGessoAcartonado"@pt-br .
+        "ParedeDeGessoAcartonado"@pt-br ;
+    skos:closeMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Ss_25_10_30> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcWall> .
 
 :ParedeDiafragma
     rdf:type owl:Class ;
@@ -7248,30 +7664,39 @@ skos:prefLabel
         "Parede diafragma"@pt-br ;
     skos:altLabel "DiaphragmWall"@en,
         "ParedeDiafragma",
-        "ParedeDiafragma"@pt-br .
+        "ParedeDiafragma"@pt-br ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcWall> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Ss_20_60_30> .
 
 :ParedeEstrutural
     rdf:type owl:Class ;
     dcterms:identifier "ParedeEstrutural" ;
-    skos:prefLabel "Bearing wall"@en,
-        "Parede Estrutural"@pt-br ;
-    skos:altLabel "BearWall"@en,
-        "ParedeEstrutural",
-        "ParedeEstrutural"@pt-br .
+    skos:prefLabel "Parede Estrutural"@pt-br,
+        "Bearing wall"@en ;
+    skos:altLabel "ParedeEstrutural",
+        "ParedeEstrutural"@pt-br ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcWall> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/EF_25_10> .
 
 :ParedeSolteira
     rdf:type owl:Class ;
     dcterms:identifier "ParedeSolteira" ;
-    skos:prefLabel "Parede Solteira"@pt-br ;
+    skos:prefLabel "Parede Solteira"@pt-br,
+        "Single-leaf wall"@en ;
     skos:altLabel "ParedeSolteira",
-        "ParedeSolteira"@pt-br .
+        "ParedeSolteira"@pt-br ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcWall> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/EF_25_10> .
 
 :Parquet
     rdf:type owl:Class ;
     dcterms:identifier "Parquet" ;
-    skos:prefLabel "Parquet"@pt-br ;
+    skos:prefLabel "Parquet"@pt-br,
+        "Parquet"@en ;
     skos:altLabel "Parquet",
-        "Parquet"@pt-br .
+        "Parquet"@pt-br ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCoveringFLOORING> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Ss_30_20_90> .
 
 :Partido
     rdf:type owl:Class ;
@@ -7300,16 +7725,23 @@ skos:prefLabel
 :Pastilha
     rdf:type owl:Class ;
     dcterms:identifier "Pastilha" ;
-    skos:prefLabel "Pastilha"@pt-br ;
+    skos:prefLabel "Pastilha"@pt-br,
+        "Mosaic tile"@en ;
     skos:altLabel "Pastilha",
-        "Pastilha"@pt-br .
+        "Pastilha"@pt-br,
+        "Mosaic tiles"@en ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_35_93_96_53> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCovering> .
 
 :Patamar
     rdf:type owl:Class ;
     dcterms:identifier "Patamar" ;
-    skos:prefLabel "Patamar"@pt-br ;
+    skos:prefLabel "Patamar"@pt-br,
+        "Landing"@en ;
     skos:altLabel "Patamar",
-        "Patamar"@pt-br .
+        "Patamar"@pt-br ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSlabLANDING> ;
+    skos:closeMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/SL_90_10_46> .
 
 :Patina
     rdf:type owl:Class ;
@@ -7468,9 +7900,12 @@ skos:prefLabel
 :PeleDeVidro
     rdf:type owl:Class ;
     dcterms:identifier "PeleDeVidro" ;
-    skos:prefLabel "Pele de Vidro"@pt-br ;
+    skos:prefLabel "Pele de Vidro"@pt-br,
+        "Glass curtain wall"@en ;
     skos:altLabel "PeleDeVidro",
-        "PeleDeVidro"@pt-br .
+        "PeleDeVidro"@pt-br ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCurtainWall> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Ss_25_10_20> .
 
 :Peliculas
     rdf:type owl:Class ;
@@ -7535,9 +7970,12 @@ skos:prefLabel
 :Persiana
     rdf:type owl:Class ;
     dcterms:identifier "Persiana" ;
-    skos:prefLabel "Persiana"@pt-br ;
+    skos:prefLabel "Persiana"@pt-br,
+        "Blind"@en ;
     skos:altLabel "Persiana",
-        "Persiana"@pt-br .
+        "Persiana"@pt-br ;
+    skos:closeMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_30_59_07> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcShadingDevice> .
 
 :Perspectiva
     rdf:type owl:Class ;
@@ -7595,18 +8033,23 @@ skos:prefLabel
         "Sink"@en ;
     skos:altLabel "Pia",
         "Pia"@pt-br,
-        "Sink"@en .
+        "Sinks"@en ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSanitaryTerminalSINK> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_40_20_96_81> .
 
 :PiaDeCozinha
     rdf:type owl:Class ;
     rdfs:subClassOf :Pia ;
     owl:equivalentClass :KitchenSink ;
     dcterms:identifier "PiaDeCozinha" ;
-    skos:prefLabel "Kitchen sink"@en,
-        "Pia de cozinha"@pt-br ;
-    skos:altLabel "KitchenSink"@en,
-        "PiaDeCozinha",
-        "PiaDeCozinha"@pt-br .
+    skos:prefLabel "Pia de cozinha"@pt-br,
+        "Kitchen sink"@en ;
+    skos:altLabel "PiaDeCozinha",
+        "PiaDeCozinha"@pt-br,
+        "Kitchen sinks"@en,
+        "KitchenSink"@en ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_40_20_96_45> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSanitaryTerminalSINK> .
 
 :Piche
     rdf:type owl:Class ;
@@ -7618,20 +8061,25 @@ skos:prefLabel
 :Pilar
     rdf:type owl:Class ;
     dcterms:identifier "Pilar" ;
-    skos:prefLabel "Column"@en,
-        "Pilar"@pt-br ;
-    skos:altLabel "Column"@en,
-        "Pilar",
+    skos:prefLabel "Pilar"@pt-br,
+        "Column"@en ;
+    skos:altLabel "Pilar",
         "Pilar"@pt-br,
         "Pillar"@en ;
-    skos:definition "Elemento estrutural de eixo predominantemente vertical submetido essencialmente a esforços axiais."@pt-br .
+    skos:definition "Elemento estrutural de eixo predominantemente vertical submetido essencialmente a esforços axiais."@pt-br ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcColumnCOLUMN> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_20_85_16> .
 
 :Pilastra
     rdf:type owl:Class ;
     dcterms:identifier "Pilastra" ;
-    skos:prefLabel "Pilastra"@pt-br ;
+    skos:prefLabel "Pilastra"@pt-br,
+        "Pilaster"@en ;
     skos:altLabel "Pilastra",
-        "Pilastra"@pt-br .
+        "Pilastra"@pt-br,
+        "Pilasters"@en ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcColumnPILASTER> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_35_90_43_61> .
 
 :PileCap
     rdf:type owl:Class ;
@@ -7722,9 +8170,12 @@ skos:prefLabel
 :Piso
     rdf:type owl:Class ;
     dcterms:identifier "Piso" ;
-    skos:prefLabel "Piso"@pt-br ;
+    skos:prefLabel "Piso"@pt-br,
+        "Flooring"@en ;
     skos:altLabel "Piso",
-        "Piso"@pt-br .
+        "Piso"@pt-br ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCoveringFLOORING> ;
+    skos:closeMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/EF_30_20> .
 
 :PisoAPiso
     rdf:type owl:Class ;
@@ -7742,16 +8193,19 @@ skos:prefLabel
         "Piso cerâmico"@pt-br ;
     skos:altLabel "CeramicFloor"@en,
         "PisoCeramico",
-        "PisoCeramico"@pt-br .
+        "PisoCeramico"@pt-br ;
+    skos:closeMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_35_93_96_19> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCoveringFLOORING> .
 
 :PisoCimentado
     rdf:type owl:Class ;
     dcterms:identifier "PisoCimentado" ;
-    skos:prefLabel "Concrete floors"@en,
-        "Piso cimentado"@pt-br ;
-    skos:altLabel "ConcreteFloor"@en,
-        "PisoCimentado",
-        "PisoCimentar"@pt-br .
+    skos:prefLabel "Piso cimentado"@pt-br,
+        "Cement floor"@en ;
+    skos:altLabel "PisoCimentado",
+        "PisoCimentar"@pt-br ;
+    skos:closeMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Ss_30_42_54> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCoveringFLOORING> .
 
 :PisoElevado
     rdf:type owl:Class ;
@@ -7760,15 +8214,19 @@ skos:prefLabel
     skos:prefLabel "Piso elevado"@pt-br,
         "Raised flooring"@en ;
     skos:altLabel "PisoElevado",
-        "PisoElevar"@pt-br,
-        "RaiseFlooring"@en .
+        "PisoElevar"@pt-br ;
+    skos:closeMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_25_71_42_70> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCoveringFLOORING> .
 
 :PisoEmborrachado
     rdf:type owl:Class ;
     dcterms:identifier "PisoEmborrachado" ;
-    skos:prefLabel "Piso Emborrachado"@pt-br ;
+    skos:prefLabel "Piso Emborrachado"@pt-br,
+        "Rubber floor"@en ;
     skos:altLabel "PisoEmborrachado",
-        "PisoEmborrachado"@pt-br .
+        "PisoEmborrachado"@pt-br ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCoveringFLOORING> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_35_57_71> .
 
 :PisoIndustrialEmConcreto
     rdf:type owl:Class ;
@@ -7777,7 +8235,9 @@ skos:prefLabel
         "Piso industrial em concreto"@pt-br ;
     skos:altLabel "IndustrialConcreteFloor"@en,
         "PisoIndustrialEmConcreto",
-        "PisoIndustrialEmConcreto"@pt-br .
+        "PisoIndustrialEmConcreto"@pt-br ;
+    skos:closeMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Ss_30_42_54> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSlab> .
 
 :PisoVinilico
     rdf:type owl:Class ;
@@ -7787,7 +8247,9 @@ skos:prefLabel
         "Vinyl flooring"@en ;
     skos:altLabel "PisoVinilico",
         "PisoVinilico"@pt-br,
-        "VinylFlooring"@en .
+        "VinylFlooring"@en ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCoveringFLOORING> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_35_57_71> .
 
 :Pivotante
     rdf:type owl:Class ;
@@ -7799,10 +8261,12 @@ skos:prefLabel
 :Placa
     rdf:type owl:Class ;
     dcterms:identifier "Placa" ;
-    skos:prefLabel "Placa"@pt-br ;
+    skos:prefLabel "Placa"@pt-br,
+        "Plate"@en ;
     skos:altLabel "Placa",
         "Placa"@pt-br ;
-    skos:definition "Estrutura bidimensional plana disposta verticalmente e destinada a receber esforços predominantemente em seu plano."@pt-br .
+    skos:definition "Estrutura bidimensional plana disposta verticalmente e destinada a receber esforços predominantemente em seu plano."@pt-br ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcPlate> .
 
 :PlacasDeObra
     rdf:type owl:Class ;
@@ -7964,19 +8428,23 @@ skos:prefLabel
 :PocoDeVentilacao
     rdf:type owl:Class ;
     dcterms:identifier "PocoDeVentilacao" ;
-    skos:prefLabel "Poço de ventilação"@pt-br ;
+    skos:prefLabel "Poço de ventilação"@pt-br,
+        "Ventilation shaft"@en ;
     skos:altLabel "PocoDeVentilacao",
         "PocoDeVentilacao"@pt-br ;
-    skos:definition "Espaço vertical ou vazio construtivo destinado a promover a ventilação natural de ambientes internos e a renovação do ar."@pt-br .
+    skos:definition "Espaço vertical ou vazio construtivo destinado a promover a ventilação natural de ambientes internos e a renovação do ar."@pt-br ;
+    skos:closeMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/SL_90_60_02> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSpace> .
 
 :PocoDeVisita
     rdf:type owl:Class ;
     dcterms:identifier "PocoDeVisita" ;
-    skos:prefLabel "Manhole"@en,
-        "Poço de visita"@pt-br ;
-    skos:altLabel "Manhole"@en,
-        "PocoDeVisita",
-        "PocoDeVisita"@pt-br .
+    skos:prefLabel "Poço de visita"@pt-br,
+        "Manhole"@en ;
+    skos:altLabel "PocoDeVisita",
+        "PocoDeVisita"@pt-br ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcDistributionChamberElementMANHOLE> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_65_52_01> .
 
 :PocoRomano
     rdf:type owl:Class ;
@@ -8025,11 +8493,11 @@ skos:prefLabel
 :Porao
     rdf:type owl:Class ;
     dcterms:identifier "Porao" ;
-    skos:prefLabel "Cellar"@en,
-        "Porão"@pt-br ;
-    skos:altLabel "Cellar"@en,
-        "Porao",
-        "Porao"@pt-br .
+    skos:prefLabel "Porão"@pt-br,
+        "Cellar"@en ;
+    skos:altLabel "Porao",
+        "Porao"@pt-br ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSpace> .
 
 :Porcelanato
     rdf:type owl:Class ;
@@ -8051,44 +8519,51 @@ skos:prefLabel
     rdfs:subClassOf :Abertura ;
     owl:equivalentClass :Door ;
     dcterms:identifier "Porta" ;
-    skos:prefLabel "Door"@en,
+    skos:prefLabel "Porta"@pt-br,
+        "Door"@en ;
+    skos:altLabel "Porta",
         "Porta"@pt-br ;
-    skos:altLabel "Door"@en,
-        "Porta",
-        "Porta"@pt-br ;
-    skos:definition "Elemento de abertura que permite ou bloqueia o acesso a ambientes, compartimentos ou áreas externas."@pt-br .
+    skos:definition "Elemento de abertura que permite ou bloqueia o acesso a ambientes, compartimentos ou áreas externas."@pt-br ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcDoorDOOR> ;
+    skos:closeMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_30_59_24> .
 
 :PortaCortaFogo
     rdf:type owl:Class ;
     rdfs:subClassOf :Porta ;
     dcterms:identifier "PortaCortaFogo" ;
     skos:prefLabel "Porta corta-fogo"@pt-br,
-        "Fire door"@en,
-        "Puerta cortafuego"@es-es ;
+        "Puerta cortafuego"@es-es,
+        "Fire doorset"@en ;
     skos:altLabel "Portas corta-fogo"@pt-br,
+        "Puertas cortafuego"@es-es,
+        "Fire door"@en,
         "Fire doors"@en,
-        "Puertas cortafuego"@es-es ;
+        "Fire doorsets"@en ;
     skos:definition "Porta que tem uma resistência ao fogo declarada (a propriedade FireRating do conjunto de propriedades da porta), própria para impedir a propagação do fogo entre ambientes."@pt-br,
         "A door that has a declared fire resistance (the FireRating property of the property set of the door), made to stop the spread of fire between rooms."@en,
-        "Puerta que tiene una resistencia al fuego declarada (la propiedad FireRating del conjunto de propiedades de la puerta), destinada a impedir la propagación del fuego entre estancias."@es-es .
+        "Puerta que tiene una resistencia al fuego declarada (la propiedad FireRating del conjunto de propiedades de la puerta), destinada a impedir la propagación del fuego entre estancias."@es-es ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_30_59_24_28> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcDoor> .
 
 :PortaDeCorrer
     rdf:type owl:Class ;
     dcterms:identifier "PortaDeCorrer" ;
-    skos:prefLabel "By pass door"@en,
-        "Porta de correr"@pt-br ;
-    skos:altLabel "ByPassDoor"@en,
-        "PortaDeCorrer",
-        "PortaDeCorrer"@pt-br .
+    skos:prefLabel "Porta de correr"@pt-br,
+        "Sliding door"@en ;
+    skos:altLabel "PortaDeCorrer",
+        "PortaDeCorrer"@pt-br ;
+    skos:closeMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_30_59_24_81> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcDoorDOOR> .
 
 :Portao
     rdf:type owl:Class ;
     dcterms:identifier "Portao" ;
-    skos:prefLabel "Gate"@en,
-        "Portão"@pt-br ;
-    skos:altLabel "Gate"@en,
-        "Portao",
-        "Portao"@pt-br .
+    skos:prefLabel "Portão"@pt-br,
+        "Gate"@en ;
+    skos:altLabel "Portao",
+        "Portao"@pt-br ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcDoorGATE> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_30_59_34> .
 
 :PostForming
     rdf:type owl:Class ;
@@ -8171,7 +8646,9 @@ skos:prefLabel
         "Toilet"@en ;
     skos:altLabel "Privada",
         "Privado"@pt-br,
-        "Toilet"@en .
+        "Toilet Pan"@en ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSanitaryTerminalTOILETPAN> ;
+    skos:closeMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_40_20_93_94> .
 
 :ProfundidadeEquivalente
     rdf:type owl:Class ;
@@ -8260,10 +8737,12 @@ skos:prefLabel
     owl:equivalentClass :SlabOnGrade ;
     dcterms:identifier "Radier" ;
     skos:prefLabel "Radier"@pt-br,
-        "Slab-on-grade"@en ;
+        "Mat foundation"@en ;
     skos:altLabel "Radier",
         "Radier"@pt-br,
-        "SlabOnGrade"@en .
+        "Base slab"@en ;
+    skos:closeMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSlabBASESLAB> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_20_85_13> .
 
 :Railroad
     rdf:type owl:Class ;
@@ -8293,11 +8772,13 @@ skos:prefLabel
     rdfs:subClassOf :Ralo ;
     owl:equivalentClass :FloorWaste ;
     dcterms:identifier "RaloSeco" ;
-    skos:prefLabel "Floor waste"@en,
-        "Ralo seco"@pt-br ;
-    skos:altLabel "FloorWaste"@en,
-        "RaloSeco",
-        "RaloSeco"@pt-br .
+    skos:prefLabel "Ralo seco"@pt-br,
+        "Floor Waste"@en ;
+    skos:altLabel "RaloSeco",
+        "RaloSeco"@pt-br,
+        "FloorWaste"@en ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcWasteTerminalFLOORWASTE> ;
+    skos:closeMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_65_52_24_31> .
 
 :RaloSifonado
     rdf:type owl:Class ;
@@ -8308,7 +8789,9 @@ skos:prefLabel
         "Ralo sifonado"@pt-br ;
     skos:altLabel "FloorTrap"@en,
         "RaloSifonado",
-        "RaloSifonado"@pt-br .
+        "RaloSifonado"@pt-br ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcWasteTerminalFLOORTRAP> ;
+    skos:closeMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_65_52_24_31> .
 
 :ReadyMixedConcrete
     rdf:type owl:Class ;
@@ -8451,8 +8934,9 @@ skos:prefLabel
     skos:prefLabel "Reservatório"@pt-br,
         "Tank"@en ;
     skos:altLabel "Reservatorio",
-        "Reservatorio"@pt-br,
-        "Tank"@en .
+        "Reservatorio"@pt-br ;
+    skos:closeMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcTankSTORAGE> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_60_50> .
 
 :ResidenciasEmSerie
     rdf:type owl:Class ;
@@ -8495,9 +8979,11 @@ skos:prefLabel
 :Respiro
     rdf:type owl:Class ;
     dcterms:identifier "Respiro" ;
-    skos:prefLabel "Respiro"@pt-br ;
+    skos:prefLabel "Respiro"@pt-br,
+        "Vent pipe"@en ;
     skos:altLabel "Respirar"@pt-br,
-        "Respiro" .
+        "Respiro" ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcPipeSegment> .
 
 :Restroom
     rdf:type owl:Class ;
@@ -8524,9 +9010,11 @@ skos:prefLabel
 :Revestimento
     rdf:type owl:Class ;
     dcterms:identifier "Revestimento" ;
-    skos:prefLabel "Revestimento"@pt-br ;
+    skos:prefLabel "Revestimento"@pt-br,
+        "Surface covering"@en ;
     skos:altLabel "Revestimento",
-        "Revestimento"@pt-br .
+        "Revestimento"@pt-br ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCovering> .
 
 :Rincao
     rdf:type owl:Class ;
@@ -8538,10 +9026,13 @@ skos:prefLabel
 :Ripa
     rdf:type owl:Class ;
     dcterms:identifier "Ripa" ;
-    skos:prefLabel "Ripa"@pt-br ;
+    skos:prefLabel "Ripa"@pt-br,
+        "Tile batten"@en ;
     skos:altLabel "Ripa",
         "Ripa"@pt-br ;
-    skos:definition "Elemento da cobertura colocado sobre as varas ou caibros e destinado a apoiar as telhas."@pt-br .
+    skos:definition "Elemento da cobertura colocado sobre as varas ou caibros e destinado a apoiar as telhas."@pt-br ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcMember> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_20_76_88> .
 
 :Road
     rdf:type owl:Class ;
@@ -8584,28 +9075,37 @@ skos:prefLabel
 :RodaMeio
     rdf:type owl:Class ;
     dcterms:identifier "RodaMeio" ;
-    skos:prefLabel "Roda-meio"@pt-br ;
+    skos:prefLabel "Roda-meio"@pt-br,
+        "Chair rail"@en ;
     skos:altLabel "Roda-meio"@pt-br,
         "RodaMeio" ;
-    skos:definition "Elemento de acabamento semelhante ao rodapé, situado aproximadamente à meia altura da parede."@pt-br .
+    skos:definition "Elemento de acabamento semelhante ao rodapé, situado aproximadamente à meia altura da parede."@pt-br ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCoveringMOLDING> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_35_90_43> .
 
 :Rodape
     rdf:type owl:Class ;
     dcterms:identifier "Rodape" ;
-    skos:prefLabel "Rodapé"@pt-br ;
+    skos:prefLabel "Rodapé"@pt-br,
+        "Skirting Board"@en ;
     skos:altLabel "Rodameio"@pt-br,
         "Rodape",
         "Rodape"@pt-br,
         "Rodateto"@pt-br ;
-    skos:definition "Elemento situado na junção das paredes com o piso, destinado à proteção da parede e ao acabamento."@pt-br .
+    skos:definition "Elemento situado na junção das paredes com o piso, destinado à proteção da parede e ao acabamento."@pt-br ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCoveringSKIRTINGBOARD> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_35_90_43> .
 
 :RodaTeto
     rdf:type owl:Class ;
     dcterms:identifier "RodaTeto" ;
-    skos:prefLabel "Roda-teto"@pt-br ;
+    skos:prefLabel "Roda-teto"@pt-br,
+        "Crown molding"@en ;
     skos:altLabel "Roda-teto"@pt-br,
         "RodaTeto" ;
-    skos:definition "Elemento de acabamento semelhante ao rodapé, situado na junção do teto com as paredes."@pt-br .
+    skos:definition "Elemento de acabamento semelhante ao rodapé, situado na junção do teto com as paredes."@pt-br ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCoveringMOLDING> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_35_90_43> .
 
 :RoloDePintura
     rdf:type owl:Class ;
@@ -8667,9 +9167,12 @@ skos:prefLabel
 :Saguao
     rdf:type owl:Class ;
     dcterms:identifier "Saguao" ;
-    skos:prefLabel "Saguão"@pt-br ;
+    skos:prefLabel "Saguão"@pt-br,
+        "Lobby"@en ;
     skos:altLabel "Saguao",
-        "Saguao"@pt-br .
+        "Saguao"@pt-br ;
+    skos:closeMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/SL_90_10_51> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSpace> .
 
 :Saibro
     rdf:type owl:Class ;
@@ -8681,20 +9184,22 @@ skos:prefLabel
 :Sala
     rdf:type owl:Class ;
     dcterms:identifier "Sala" ;
-    skos:prefLabel "Room"@en,
+    skos:prefLabel "Sala"@pt-br,
+        "Room"@en ;
+    skos:altLabel "Sala",
         "Sala"@pt-br ;
-    skos:altLabel "Room"@en,
-        "Sala",
-        "Sala"@pt-br .
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSpace> .
 
 :SalaDeEstar
     rdf:type owl:Class ;
     dcterms:identifier "SalaDeEstar" ;
-    skos:prefLabel "Living room"@en,
-        "Sala de estar"@pt-br ;
-    skos:altLabel "LiveRoom"@en,
-        "SalaDeEstar",
-        "SalaDeEstar"@pt-br .
+    skos:prefLabel "Sala de estar"@pt-br,
+        "Living room"@en ;
+    skos:altLabel "SalaDeEstar",
+        "SalaDeEstar"@pt-br,
+        "Living rooms"@en ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/SL_45_10_49> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSpace> .
 
 :SalaDeJantar
     rdf:type owl:Class ;
@@ -8703,14 +9208,19 @@ skos:prefLabel
         "Sala de jantar"@pt-br ;
     skos:altLabel "DiningRoom"@en,
         "SalaDeJantar",
-        "SalaDeJantar"@pt-br .
+        "SalaDeJantar"@pt-br ;
+    skos:closeMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/SL_45_10_22> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSpace> .
 
 :Sanca
     rdf:type owl:Class ;
     dcterms:identifier "Sanca" ;
-    skos:prefLabel "Sanca"@pt-br ;
+    skos:prefLabel "Sanca"@pt-br,
+        "Cove"@en ;
     skos:altLabel "Sanca",
-        "Sanca"@pt-br .
+        "Sanca"@pt-br ;
+    skos:closeMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_35_90_43_17> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCovering> .
 
 :Sand
     rdf:type owl:Class ;
@@ -8740,22 +9250,27 @@ skos:prefLabel
     owl:equivalentClass :SpreadFooting ;
     dcterms:identifier "Sapata" ;
     skos:prefLabel "Sapata"@pt-br,
-        "Spread footing"@en ;
+        "Footing"@en ;
     skos:altLabel "Sapata",
         "Sapata"@pt-br,
         "Sapatas"@pt-br,
+        "Spread footing"@en,
         "SpreadFooting"@en ;
-    skos:definition "Elemento de fundação superficial que distribui ao solo cargas provenientes de pilares ou paredes."@pt-br .
+    skos:definition "Elemento de fundação superficial que distribui ao solo cargas provenientes de pilares ou paredes."@pt-br ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcFooting> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_20_85_13> .
 
 :SapataCorrida
     rdf:type owl:Class ;
     owl:equivalentClass :StripFooting ;
     dcterms:identifier "SapataCorrida" ;
     skos:prefLabel "Sapata corrida"@pt-br,
-        "Strip footing"@en ;
+        "Strip Footing"@en ;
     skos:altLabel "SapataCorrida",
         "SapataCorrida"@pt-br,
-        "StripFooting"@en .
+        "StripFooting"@en ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcFootingSTRIP_FOOTING> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_20_85_13> .
 
 :SapataDeConcreto
     rdf:type owl:Class ;
@@ -8768,7 +9283,9 @@ skos:prefLabel
         "ConcreteSpreadFooting"@en,
         "SapataDeConcreto",
         "SapataDeConcreto"@pt-br ;
-    skos:definition "Sapata executada em concreto simples ou armado, destinada a distribuir cargas concentradas de pilares ao solo de fundação."@pt-br .
+    skos:definition "Sapata executada em concreto simples ou armado, destinada a distribuir cargas concentradas de pilares ao solo de fundação."@pt-br ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcFootingPAD_FOOTING> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_20_85_13> .
 
 :Sarjeta
     rdf:type owl:Class ;
@@ -8789,9 +9306,12 @@ skos:prefLabel
 :Sarrafo
     rdf:type owl:Class ;
     dcterms:identifier "Sarrafo" ;
-    skos:prefLabel "Sarrafo"@pt-br ;
+    skos:prefLabel "Sarrafo"@pt-br,
+        "Timber batten"@en ;
     skos:altLabel "Sarrafo",
-        "Sarrafo"@pt-br .
+        "Sarrafo"@pt-br ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcMember> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_20_76_88> .
 
 :Saw
     rdf:type owl:Class ;
@@ -8963,9 +9483,13 @@ skos:prefLabel
 :Shaft
     rdf:type owl:Class ;
     dcterms:identifier "Shaft" ;
-    skos:prefLabel "Shaft"@pt-br ;
+    skos:prefLabel "Shaft"@pt-br,
+        "Service shaft"@en ;
     skos:altLabel "Shaft",
-        "Shaft"@pt-br .
+        "Shaft"@pt-br,
+        "Services shafts"@en ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/SL_90_90_78> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSpace> .
 
 :Shaker
     rdf:type owl:Class ;
@@ -9012,9 +9536,12 @@ skos:prefLabel
 :Shingle
     rdf:type owl:Class ;
     dcterms:identifier "Shingle" ;
-    skos:prefLabel "Shingle"@pt-br ;
+    skos:prefLabel "Shingle"@pt-br,
+        "Shingle"@en ;
     skos:altLabel "Shingle",
-        "Shingle"@pt-br .
+        "Shingle"@pt-br ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCoveringROOFING> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_25_93_72> .
 
 :Shoring
     rdf:type owl:Class ;
@@ -9176,9 +9703,12 @@ skos:prefLabel
 :Soalho
     rdf:type owl:Class ;
     dcterms:identifier "Soalho" ;
-    skos:prefLabel "Soalho"@pt-br ;
+    skos:prefLabel "Soalho"@pt-br,
+        "Wood strip flooring"@en ;
     skos:altLabel "Soalho",
-        "Soalho"@pt-br .
+        "Soalho"@pt-br ;
+    skos:closeMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Ss_30_20_95> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCoveringFLOORING> .
 
 :Sobejo
     rdf:type owl:Class ;
@@ -9212,9 +9742,11 @@ skos:prefLabel
 :Solario
     rdf:type owl:Class ;
     dcterms:identifier "Solario" ;
-    skos:prefLabel "Solário"@pt-br ;
+    skos:prefLabel "Solário"@pt-br,
+        "Sunroom"@en ;
     skos:altLabel "Solario",
-        "Solario"@pt-br .
+        "Solario"@pt-br ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSpace> .
 
 :SoldierPileWall
     rdf:type owl:Class ;
@@ -9260,11 +9792,11 @@ skos:prefLabel
 :Sotao
     rdf:type owl:Class ;
     dcterms:identifier "Sotao" ;
-    skos:prefLabel "Attic"@en,
-        "Sótão"@pt-br ;
-    skos:altLabel "Attic"@en,
-        "Sotao",
-        "Sotao"@pt-br .
+    skos:prefLabel "Sótão"@pt-br,
+        "Attic"@en ;
+    skos:altLabel "Sotao",
+        "Sotao"@pt-br ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSpace> .
 
 :Soundproofing
     rdf:type owl:Class ;
@@ -9368,9 +9900,12 @@ skos:prefLabel
 :StruturalGlazing
     rdf:type owl:Class ;
     dcterms:identifier "StruturalGlazing" ;
-    skos:prefLabel "Strutural glazing"@pt-br ;
+    skos:prefLabel "Strutural glazing"@pt-br,
+        "Structural glazing"@en ;
     skos:altLabel "StruturalGlazing",
-        "StruturalGlazing"@pt-br .
+        "StruturalGlazing"@pt-br ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCurtainWall> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Ss_25_10_20> .
 
 :Subsolo
     rdf:type owl:Class ;
@@ -9421,16 +9956,23 @@ skos:prefLabel
 :TabuaCorrida
     rdf:type owl:Class ;
     dcterms:identifier "TabuaCorrida" ;
-    skos:prefLabel "Tábua corrida"@pt-br ;
+    skos:prefLabel "Tábua corrida"@pt-br,
+        "Timber floorboard"@en ;
     skos:altLabel "TabuaCorrida",
-        "TabuaCorrida"@pt-br .
+        "TabuaCorrida"@pt-br,
+        "Timber floorboards"@en ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_25_71_97_87> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCoveringFLOORING> .
 
 :Taco
     rdf:type owl:Class ;
     dcterms:identifier "Taco" ;
-    skos:prefLabel "Taco"@pt-br ;
+    skos:prefLabel "Taco"@pt-br,
+        "Wood block"@en ;
     skos:altLabel "Taco",
-        "Taco"@pt-br .
+        "Taco"@pt-br ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_35_93_97> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCoveringFLOORING> .
 
 :TacoDeMadeira
     rdf:type owl:Class ;
@@ -9439,7 +9981,9 @@ skos:prefLabel
         "Taco de madeira"@pt-br ;
     skos:altLabel "HardwoodFlooring"@en,
         "TacoDeMadeira",
-        "TacoDeMadeira"@pt-br .
+        "TacoDeMadeira"@pt-br ;
+    skos:closeMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_35_93_97> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCoveringFLOORING> .
 
 :Talude
     rdf:type owl:Class ;
@@ -9509,19 +10053,23 @@ skos:prefLabel
 :Telha
     rdf:type owl:Class ;
     dcterms:identifier "Telha" ;
-    skos:prefLabel "Telha"@pt-br ;
+    skos:prefLabel "Telha"@pt-br,
+        "Roof tile"@en ;
     skos:altLabel "Telha",
-        "Telha"@pt-br .
+        "Telha"@pt-br ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCoveringROOFING> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_25_93_72> .
 
 :TelhaCeramica
     rdf:type owl:Class ;
     owl:equivalentClass :Tile ;
     dcterms:identifier "TelhaCeramica" ;
     skos:prefLabel "Telha cerâmica"@pt-br,
-        "Tile"@en ;
+        "Ceramic roof tile"@en ;
     skos:altLabel "TelhaCeramica",
-        "TelhaCeramica"@pt-br,
-        "Tile"@en .
+        "TelhaCeramica"@pt-br ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCoveringROOFING> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_25_93_72> .
 
 :TelhaDeAcrilico
     rdf:type owl:Class ;
@@ -9530,7 +10078,9 @@ skos:prefLabel
         "Telha de acrílico"@pt-br ;
     skos:altLabel "AcrylicRoof"@en,
         "TelhaDeAcrilico",
-        "TelhaDeAcrilico"@pt-br .
+        "TelhaDeAcrilico"@pt-br ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCoveringROOFING> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_25_93_72> .
 
 :TelhaDeAluminio
     rdf:type owl:Class ;
@@ -9539,7 +10089,9 @@ skos:prefLabel
         "Telha de alumínio"@pt-br ;
     skos:altLabel "AluminumRoofingSheet"@en,
         "TelhaDeAluminio",
-        "TelhaDeAluminio"@pt-br .
+        "TelhaDeAluminio"@pt-br ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCoveringROOFING> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_25_93_72> .
 
 :TelhaDeConcreto
     rdf:type owl:Class ;
@@ -9548,7 +10100,9 @@ skos:prefLabel
         "Telha de concreto"@pt-br ;
     skos:altLabel "ConcreteRoofTile"@en,
         "TelhaDeConcreto",
-        "TelhaDeConcreto"@pt-br .
+        "TelhaDeConcreto"@pt-br ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCoveringROOFING> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_25_93_72> .
 
 :TelhaDeVidro
     rdf:type owl:Class ;
@@ -9557,19 +10111,23 @@ skos:prefLabel
         "Telha de vidro"@pt-br ;
     skos:altLabel "GlassRoofTile"@en,
         "TelhaDeVidro",
-        "TelhaDeVidro"@pt-br .
+        "TelhaDeVidro"@pt-br ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCoveringROOFING> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_25_93_72> .
 
 :Telhado
     rdf:type owl:Class ;
     rdfs:subClassOf :Cobertura ;
     owl:equivalentClass :Roof ;
     dcterms:identifier "Telhado" ;
-    skos:prefLabel "Roof"@en,
-        "Telhado"@pt-br ;
-    skos:altLabel "Roof"@en,
-        "Telhado",
-        "Telhado"@pt-br ;
-    skos:definition "Estrutura de cobertura de uma edificação, geralmente inclinada, destinada a proteger os ambientes internos contra intempéries (chuva, sol, vento)."@pt-br .
+    skos:prefLabel "Telhado"@pt-br,
+        "Roof"@en ;
+    skos:altLabel "Telhado",
+        "Telhado"@pt-br,
+        "Roofs"@en ;
+    skos:definition "Estrutura de cobertura de uma edificação, geralmente inclinada, destinada a proteger os ambientes internos contra intempéries (chuva, sol, vento)."@pt-br ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcRoof> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/EF_30_10> .
 
 :TelhaFibrocimento
     rdf:type owl:Class ;
@@ -9578,7 +10136,9 @@ skos:prefLabel
         "Telha fibrocimento"@pt-br ;
     skos:altLabel "FibreCementRoofSheet"@en,
         "TelhaFibrocimento",
-        "TelhaFibrocimento"@pt-br .
+        "TelhaFibrocimento"@pt-br ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCoveringROOFING> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_25_93_72> .
 
 :TelhaTrapezoidal
     rdf:type owl:Class ;
@@ -9588,7 +10148,9 @@ skos:prefLabel
         "Trapezoid profile roofing sheet"@en ;
     skos:altLabel "TelhaTrapezoidal",
         "TelhaTrapezoidal"@pt-br,
-        "TrapezoidProfileRoofingSheet"@en .
+        "TrapezoidProfileRoofingSheet"@en ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCoveringROOFING> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_25_93_72> .
 
 :TelhaTrapezoidalSanduiche
     rdf:type owl:Class ;
@@ -9597,7 +10159,9 @@ skos:prefLabel
         "Telha trapezoidal sanduíche"@pt-br ;
     skos:altLabel "SandwichRoofingSheet"@en,
         "TelhaTrapezoidalSanduiche",
-        "TelhaTrapezoidalSanduiche"@pt-br .
+        "TelhaTrapezoidalSanduiche"@pt-br ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCoveringROOFING> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_25_93_72> .
 
 :Temperado
     rdf:type owl:Class ;
@@ -9631,10 +10195,12 @@ skos:prefLabel
 :Terca
     rdf:type owl:Class ;
     dcterms:identifier "Terca" ;
-    skos:prefLabel "Terça"@pt-br ;
+    skos:prefLabel "Terça"@pt-br,
+        "Purlin"@en ;
     skos:altLabel "Terca",
         "Terca"@pt-br ;
-    skos:definition "Elemento da cobertura que liga tesouras e apoia elementos secundários do telhado."@pt-br .
+    skos:definition "Elemento da cobertura que liga tesouras e apoia elementos secundários do telhado."@pt-br ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcMemberPURLIN> .
 
 :Terrace
     rdf:type owl:Class ;
@@ -9731,11 +10297,12 @@ skos:prefLabel
 :Teto
     rdf:type owl:Class ;
     dcterms:identifier "Teto" ;
-    skos:prefLabel "Ceiling"@en,
+    skos:prefLabel "Teto"@pt-br,
+        "Ceiling"@en ;
+    skos:altLabel "Teto",
         "Teto"@pt-br ;
-    skos:altLabel "Ceiling"@en,
-        "Teto",
-        "Teto"@pt-br .
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCoveringCEILING> ;
+    skos:closeMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Ss_30_25> .
 
 :Textura
     rdf:type owl:Class ;
@@ -9834,11 +10401,12 @@ skos:prefLabel
 :Tomada
     rdf:type owl:Class ;
     dcterms:identifier "Tomada" ;
-    skos:prefLabel "Outlet"@en,
+    skos:prefLabel "Tomada"@pt-br,
+        "Outlet"@en ;
+    skos:altLabel "Tomada",
         "Tomada"@pt-br ;
-    skos:altLabel "Outlet"@en,
-        "Tomada",
-        "Tomada"@pt-br .
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcOutlet> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_65_72_97> .
 
 :Tool
     rdf:type owl:Class ;
@@ -9980,19 +10548,23 @@ skos:prefLabel
 :Tubo
     rdf:type owl:Class ;
     dcterms:identifier "Tubo" ;
-    skos:prefLabel "Pipe"@en,
-        "Tubo"@pt-br ;
-    skos:altLabel "Pipe"@en,
-        "Tubo de hidráulica"@pt-br,
+    skos:prefLabel "Tubo"@pt-br,
+        "Pipe Segment"@en ;
+    skos:altLabel "Tubo de hidráulica"@pt-br,
         "Tubo",
-        "Tubo"@pt-br .
+        "Tubo"@pt-br,
+        "Pipe"@en ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcPipeSegment> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_65_52> .
 
 :TuboDeAguaFria
     rdf:type owl:Class ;
     owl:equivalentClass :ColdWaterPipe ;
     dcterms:identifier "TuboDeAguaFria" ;
     skos:prefLabel "Cold water pipe"@en,
-        "Tubo de água fria"@pt-br .
+        "Tubo de água fria"@pt-br ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcPipeSegment> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_65_52> .
 
 :TuboDeEsgoto
     rdf:type owl:Class ;
@@ -10002,7 +10574,9 @@ skos:prefLabel
         "Waste pipe"@en ;
     skos:altLabel "TuboDeEsgoto",
         "TuboDeEsgoto"@pt-br,
-        "WastePipe"@en .
+        "WastePipe"@en ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcPipeSegment> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_65_52> .
 
 :Tunel
     rdf:type owl:Class ;
@@ -10141,19 +10715,23 @@ skos:prefLabel
 :Vara
     rdf:type owl:Class ;
     dcterms:identifier "Vara" ;
-    skos:prefLabel "Vara"@pt-br ;
+    skos:prefLabel "Vara"@pt-br,
+        "Roof spar"@en ;
     skos:altLabel "Vara",
         "Vara"@pt-br ;
-    skos:definition "Elemento da cobertura disposto sobre as terças e perpendicularmente a elas."@pt-br .
+    skos:definition "Elemento da cobertura disposto sobre as terças e perpendicularmente a elas."@pt-br ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcMember> .
 
 :Varanda
     rdf:type owl:Class ;
     dcterms:identifier "Varanda" ;
-    skos:prefLabel "Porch"@en,
-        "Varanda"@pt-br ;
-    skos:altLabel "Porch"@en,
-        "Varanda",
-        "Varanda"@pt-br .
+    skos:prefLabel "Varanda"@pt-br,
+        "Veranda"@en ;
+    skos:altLabel "Varanda",
+        "Varanda"@pt-br,
+        "Porch"@en ;
+    skos:closeMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/SL_90_10_64> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSpace> .
 
 :VarnishPaint
     rdf:type owl:Class ;
@@ -10190,19 +10768,25 @@ skos:prefLabel
 :Verga
     rdf:type owl:Class ;
     dcterms:identifier "Verga" ;
-    skos:prefLabel "Verga"@pt-br ;
+    skos:prefLabel "Verga"@pt-br,
+        "Lintel"@en ;
     skos:altLabel "Verga",
-        "Verga"@pt-br ;
-    skos:definition "Elemento estrutural disposto sobre vãos de portas ou janelas para auxiliar na distribuição de cargas e tensões."@pt-br .
+        "Verga"@pt-br,
+        "Lintels"@en ;
+    skos:definition "Elemento estrutural disposto sobre vãos de portas ou janelas para auxiliar na distribuição de cargas e tensões."@pt-br ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcBeamLINTEL> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_20_85_48> .
 
 :Vergalhao
     rdf:type owl:Class ;
     dcterms:identifier "Vergalhao" ;
-    skos:prefLabel "Rebar"@en,
-        "Vergalhão"@pt-br ;
-    skos:altLabel "Rebar"@en,
-        "Vergalhao",
-        "Vergalhao"@pt-br .
+    skos:prefLabel "Vergalhão"@pt-br,
+        "Reinforcing Bar"@en ;
+    skos:altLabel "Vergalhao",
+        "Vergalhao"@pt-br,
+        "Rebar"@en ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcReinforcingBar> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_20_96_71> .
 
 :Vermiculita
     rdf:type owl:Class ;
@@ -10237,11 +10821,12 @@ skos:prefLabel
 :Vidro
     rdf:type owl:Class ;
     dcterms:identifier "Vidro" ;
-    skos:prefLabel "Glass"@en,
+    skos:prefLabel "Vidro"@pt-br,
+        "Glass"@en ;
+    skos:altLabel "Vidro",
         "Vidro"@pt-br ;
-    skos:altLabel "Glass"@en,
-        "Vidro",
-        "Vidro"@pt-br .
+    skos:closeMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcPlateCURTAIN_PANEL> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_25_71_33> .
 
 :VidroAcidato
     rdf:type owl:Class ;
@@ -10295,24 +10880,28 @@ skos:prefLabel
 :Viga
     rdf:type owl:Class ;
     dcterms:identifier "Viga" ;
-    skos:prefLabel "Beam"@en,
+    skos:prefLabel "Viga"@pt-br,
+        "Beam"@en ;
+    skos:altLabel "Viga",
         "Viga"@pt-br ;
-    skos:altLabel "Beam"@en,
-        "Viga",
-        "Viga"@pt-br ;
-    skos:definition "Elemento estrutural de eixo predominantemente horizontal submetido essencialmente à flexão."@pt-br .
+    skos:definition "Elemento estrutural de eixo predominantemente horizontal submetido essencialmente à flexão."@pt-br ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcBeamBEAM> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_20_85_08> .
 
 :VigaDeConcreto
     rdf:type owl:Class ;
     rdfs:subClassOf :Viga ;
     dcterms:identifier "VigaDeConcreto" ;
-    skos:prefLabel "Concrete beam"@en,
-        "Viga de concreto"@pt-br ;
-    skos:altLabel "ConcreteBeam"@en,
-        "VigaConcreto"@pt-br,
+    skos:prefLabel "Viga de concreto"@pt-br,
+        "Concrete beam"@en ;
+    skos:altLabel "VigaConcreto"@pt-br,
         "VigaDeConcreto",
-        "VigaDeConcreto"@pt-br ;
-    skos:definition "Viga fabricada com concreto simples, armado ou protendido, utilizada como elemento estrutural horizontal para suportar e distribuir cargas."@pt-br .
+        "VigaDeConcreto"@pt-br,
+        "Concrete beams"@en,
+        "ConcreteBeam"@en ;
+    skos:definition "Viga fabricada com concreto simples, armado ou protendido, utilizada como elemento estrutural horizontal para suportar e distribuir cargas."@pt-br ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_20_85_08_15> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcBeamBEAM> .
 
 
 ###  http://datacenter.app.br/ontology/domain/aeco/core/schema.ttl#ComodoContiguo
@@ -10328,7 +10917,8 @@ skos:prefLabel
 :NovoComodo rdf:type owl:Class ;
             dcterms:identifier "NovoComodo" ;
             skos:definition "Cômodo criado por construção, ampliação ou reconfiguração de uma edificação existente."@pt-br ;
-            skos:prefLabel "Novo cômodo"@pt-br .
+            skos:prefLabel "Novo cômodo"@pt-br,
+                "New room"@en .
 
 ###  http://datacenter.app.br/ontology/domain/aeco/core/schema.ttl#NovoComodoContiguo
 :NovoComodoContiguo rdf:type owl:Class ;
@@ -10336,13 +10926,15 @@ skos:prefLabel
                                     :NovoComodo ;
                     dcterms:identifier "NovoComodoContiguo" ;
                     skos:definition "Novo cômodo situado imediatamente junto a outro, compartilhando com ele uma divisa física, normalmente uma parede."@pt-br ;
-                    skos:prefLabel "Novo cômodo contíguo"@pt-br .
+                    skos:prefLabel "Novo cômodo contíguo"@pt-br,
+                        "New adjacent room"@en .
 
 ###  http://datacenter.app.br/ontology/domain/aeco/core/schema.ttl#PocoDeVentilacao
 :PocoDeVentilacao rdf:type owl:Class ;
                   dcterms:identifier "PocoDeVentilacao" ;
                   skos:definition "Espaço vertical ou vazio construtivo destinado a promover a ventilação natural de ambientes internos e a renovação do ar."@pt-br ;
-                  skos:prefLabel "Poço de ventilação"@pt-br .
+                  skos:prefLabel "Poço de ventilação"@pt-br,
+                      "Ventilation shaft"@en .
 
 ###  http://datacenter.app.br/ontology/domain/aeco/core/schema.ttl#RecomposicaoEstrutural
 :RecomposicaoEstrutural rdf:type owl:Class ;
@@ -10399,16 +10991,21 @@ skos:prefLabel
         "Viga de travamento"@pt-br ;
     skos:altLabel "StrapBeam"@en,
         "VigaDeTravamento",
-        "VigaDeTravamento"@pt-br .
+        "VigaDeTravamento"@pt-br ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcBeam> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_20_85_08> .
 
 :Vigota
     rdf:type owl:Class ;
     rdfs:subClassOf :Viga ;
     dcterms:identifier "Vigota" ;
-    skos:prefLabel "Vigota"@pt-br ;
+    skos:prefLabel "Vigota"@pt-br,
+        "Joist"@en ;
     skos:altLabel "Vigota",
         "Vigota"@pt-br ;
-    skos:definition "Viga de pequena seção transversal, frequentemente pré-moldada ou protendida."@pt-br .
+    skos:definition "Viga de pequena seção transversal, frequentemente pré-moldada ou protendida."@pt-br ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcBeamJOIST> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_20_85_08> .
 
 :Vinil
     rdf:type owl:Class ;
@@ -10615,7 +11212,8 @@ skos:prefLabel
         "Electrical chamber cover"@en ;
     skos:altLabel "Tampa de caixa de passagem elétrica"@pt-br ;
     skos:definition "Tampa removível de acesso a uma caixa de passagem ou inspeção de instalações elétricas."@pt-br ,
-        "Removable access cover for an electrical cable passage or inspection chamber."@en .
+        "Removable access cover for an electrical cable passage or inspection chamber."@en ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCovering> .
 
 # Equipment and terminals of the air conditioning systems.
 :Evaporadora rdf:type owl:Class ;
@@ -10623,56 +11221,77 @@ skos:prefLabel
     skos:prefLabel "Evaporadora"@pt-br ,
         "Evaporator"@en ;
     skos:definition "Equipamento de climatização que absorve calor do ambiente pela evaporação do fluido refrigerante."@pt-br ,
-        "Air-conditioning equipment that absorbs heat from the space by evaporating the refrigerant."@en .
+        "Air-conditioning equipment that absorbs heat from the space by evaporating the refrigerant."@en ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcEvaporator> .
 
 :Ventilador rdf:type owl:Class ;
     dcterms:identifier "Ventilador" ;
-    skos:prefLabel "Ventilador"@pt-br ,
+    skos:prefLabel "Ventilador"@pt-br,
         "Fan"@en ;
+    skos:altLabel "Fans"@en ;
     skos:definition "Equipamento que movimenta ar por um sistema de ventilação ou climatização."@pt-br ,
-        "Equipment that moves air through a ventilation or air-conditioning system."@en .
+        "Equipment that moves air through a ventilation or air-conditioning system."@en ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcFan> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_65_67_29> .
 
 :DifusorDeAr rdf:type owl:Class ;
     dcterms:identifier "DifusorDeAr" ;
-    skos:prefLabel "Difusor de ar"@pt-br ,
-        "Air diffuser"@en ;
+    skos:prefLabel "Difusor de ar"@pt-br,
+        "Diffuser"@en ;
+    skos:altLabel "Air diffuser"@en,
+        "Air diffusers"@en ;
     skos:definition "Terminal de ar que distribui o ar insuflado no ambiente."@pt-br ,
-        "Air terminal that spreads the supplied air into the space."@en .
+        "Air terminal that spreads the supplied air into the space."@en ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcAirTerminalDIFFUSER> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_70_65_04_02> .
 
 :GrelhaDeAr rdf:type owl:Class ;
     dcterms:identifier "GrelhaDeAr" ;
-    skos:prefLabel "Grelha de ar"@pt-br ,
-        "Air grille"@en ;
+    skos:prefLabel "Grelha de ar"@pt-br,
+        "Grille"@en ;
+    skos:altLabel "Air grille"@en,
+        "Air grilles"@en ;
     skos:definition "Terminal de ar em grelha, de insuflamento, retorno ou exaustão do ar do ambiente."@pt-br ,
-        "Grille air terminal, for the supply, return or exhaust of the air of a space."@en .
+        "Grille air terminal, for the supply, return or exhaust of the air of a space."@en ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcAirTerminalGRILLE> ,
+        <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_70_65_04_03> .
 
 :DutoDeAr rdf:type owl:Class ;
     dcterms:identifier "DutoDeAr" ;
-    skos:prefLabel "Duto de ar"@pt-br ,
-        "Air duct"@en ;
+    skos:prefLabel "Duto de ar"@pt-br,
+        "Duct Segment"@en ;
+    skos:altLabel "Air duct"@en ;
     skos:definition "Trecho de duto que conduz ar em um sistema de ventilação ou climatização."@pt-br ,
-        "Segment of duct that carries air in a ventilation or air-conditioning system."@en .
+        "Segment of duct that carries air in a ventilation or air-conditioning system."@en ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcDuctSegment> ;
+    skos:closeMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_65_65_25> .
 
 :Chiller rdf:type owl:Class ;
     dcterms:identifier "Chiller" ;
     skos:prefLabel "Chiller"@pt-br ,
         "Chiller"@en ;
     skos:definition "Equipamento que resfria a água de um sistema de climatização."@pt-br ,
-        "Equipment that chills the water of an air-conditioning system."@en .
+        "Equipment that chills the water of an air-conditioning system."@en ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcChiller> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_60_60_13> .
 
 :TorreDeResfriamento rdf:type owl:Class ;
     dcterms:identifier "TorreDeResfriamento" ;
-    skos:prefLabel "Torre de resfriamento"@pt-br ,
-        "Cooling tower"@en ;
+    skos:prefLabel "Torre de resfriamento"@pt-br,
+        "Cooling Tower"@en ;
     skos:definition "Equipamento que rejeita calor da água de condensação ao ar exterior."@pt-br ,
-        "Equipment that rejects the heat of the condensing water to the outdoor air."@en .
+        "Equipment that rejects the heat of the condensing water to the outdoor air."@en ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCoolingTower> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_60_60_13> .
 
 :Compressor rdf:type owl:Class ;
     dcterms:identifier "Compressor" ;
     skos:prefLabel "Compressor"@pt-br ,
         "Compressor"@en ;
     skos:definition "Equipamento que comprime o fluido refrigerante de um sistema de climatização."@pt-br ,
-        "Equipment that compresses the refrigerant of an air-conditioning system."@en .
+        "Equipment that compresses the refrigerant of an air-conditioning system."@en ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCompressor> ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/nbs/uniclass2015/1/class/Pr_65_67_16> .
 
 # Air-cooled condensers and protection fences.
 :Condensadora rdf:type owl:Class ;
@@ -10681,7 +11300,8 @@ skos:prefLabel
         "Air-cooled condenser"@en ;
     skos:altLabel "Unidade condensadora"@pt-br ;
     skos:definition "Equipamento de climatização que rejeita calor ao ar exterior pela condensação do fluido refrigerante."@pt-br ,
-        "Air-conditioning equipment that rejects heat to outdoor air by condensing the refrigerant."@en .
+        "Air-conditioning equipment that rejects heat to outdoor air by condensing the refrigerant."@en ;
+    skos:exactMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCondenserAIRCOOLED> .
 
 :Gradil rdf:type owl:Class ;
     dcterms:identifier "Gradil" ;
@@ -10694,4 +11314,5 @@ skos:prefLabel
         "Grade de proteção de área técnica"@pt-br ,
         "Grade para área técnica"@pt-br ;
     skos:definition "Elemento de fechamento e delimitação destinado à proteção de equipamentos ou áreas técnicas, representável como um único elemento independentemente do detalhamento das barras."@pt-br ,
-        "Enclosure or boundary element protecting equipment or technical areas, representable as a single element independently of individual bar detailing."@en .
+        "Enclosure or boundary element protecting equipment or technical areas, representable as a single element independently of individual bar detailing."@en ;
+    skos:broadMatch <https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcRailing> .

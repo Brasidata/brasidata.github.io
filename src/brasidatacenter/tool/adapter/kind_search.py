@@ -2,8 +2,9 @@
 
 A kind (a wall, a diaphragm wall, a floor trap) has a name in each language (``skos:prefLabel``), other names it is
 known by (``skos:altLabel``) and, when the ontologies bind it to an IFC class (``domain/aeco/representation/bsi_ifc.ttl``),
-the class it is in IFC. A person types the word they know, in any language, with or without accents or capitals: this finds
-the kinds that word names and the IFC classes it leads to.
+the class it is in IFC, the predefined type when the binding names one, the material names it requires (as a fallback when the predefined type is not decided, when the binding says so) and the property
+criteria (an expected value, or values the property must not have). A person types the word they know, in any language,
+with or without accents or capitals: this finds the kinds that word names and the IFC classes it leads to.
 """
 
 from __future__ import annotations
@@ -47,6 +48,52 @@ def _local(node: Any) -> str:
     return str(node).rsplit("#", 1)[-1]
 
 
+def _one(graph: Graph, subject: Any, predicate: Any, label: str) -> Any:
+    """The single value of the predicate, or None when it has none.
+
+    Raises:
+        ValueError: the predicate has more than one value.
+    """
+    values = list(graph.objects(subject, predicate))
+    if len(values) > 1:
+        raise ValueError(f"{label} has {len(values)} values.")
+    return values[0] if values else None
+
+
+def _property_criterion(graph: Graph, binding: Any, value: Any) -> dict[str, Any]:
+    """
+    The property criterion the binding states: the property, and either the value it must have or the values it must not.
+
+    Raises:
+        ValueError: the criterion is not a node, names no property, or has both an expected value and forbidden values, or neither.
+    """
+    if not isinstance(value, BNode):
+        raise ValueError(
+            f"The property criterion of {_local(binding)} must be a node with the property name and either an expected value or forbidden values."
+        )
+    name_value = _one(graph, value, _AECO.ifcPropertyName, f"The property name of {_local(binding)}")
+    if name_value is None or not str(name_value).strip():
+        raise ValueError(f"The property criterion of {_local(binding)} has no property name.")
+    name = str(name_value).strip()
+    if name.count(".") != 1 or name.startswith(".") or name.endswith("."):
+        raise ValueError(
+            f"The property criterion {name} of {_local(binding)} must be the property set, a dot and the property."
+        )
+    equals_value = _one(graph, value, _AECO.ifcPropertyEquals, f"The expected value of {name} on {_local(binding)}")
+    forbidden = sorted(str(item) for item in set(graph.objects(value, _AECO.ifcPropertyForbidden)))
+    has_equals = equals_value is not None
+    has_forbidden = bool(forbidden)
+    if has_equals == has_forbidden:
+        raise ValueError(
+            f"The property criterion {name} of {_local(binding)} must have either an expected value or forbidden values."
+        )
+    return {
+        "name": name,
+        "equals": None if not has_equals else str(equals_value),
+        "forbidden": None if not has_forbidden else forbidden,
+    }
+
+
 @lru_cache(maxsize=1)
 def _kinds() -> list[dict[str, Any]]:
     """
@@ -83,8 +130,13 @@ def _kinds() -> list[dict[str, Any]]:
 @lru_cache(maxsize=1)
 def _classes_of_kinds() -> dict[str, list[dict[str, Any]]]:
     """
-    The IFC classes each kind is bound to, by the IRI of the kind: the class, the predefined type when the binding names one,
-    and the properties (``Pset_DoorCommon.FireRating``) an element must have, with a value, to be of the kind.
+    The IFC classes each kind is bound to, by the IRI of the kind. A binding carries the class, the predefined type when the
+    binding names one, whether an undefined predefined type is of the kind, the material names (``requiresIfcMaterial``),
+    whether those names are only a fallback for an undecided predefined type (``materialIsFallback``) and the property
+    criteria (``ifcPropertyCriterion``: an expected value, or the values the property must not have).
+
+    Raises:
+        ValueError: a binding names a property with ``requiresIfcProperty`` and no value, a property criterion is incomplete, or a material fallback has no predefined type, no material, or also matches the undefined type as the plain kind.
     """
     graph: Graph = ontology_cache.parsed(ontology_path(*_BINDINGS))
     bound: dict[str, list[dict[str, Any]]] = {}
@@ -92,8 +144,10 @@ def _classes_of_kinds() -> dict[str, list[dict[str, Any]]]:
         classes: list[str] = []
         kinds: list[str] = []
         predefined: str | None = None
-        required: list[str] = []
+        materials: list[str] = []
+        properties: list[dict[str, Any]] = []
         when_undefined = False
+        material_fallback = False
         for parent in graph.objects(binding, RDFS.subClassOf):
             if isinstance(parent, URIRef) and str(parent).startswith(_IFC4):
                 classes.append(_local(parent))
@@ -105,12 +159,36 @@ def _classes_of_kinds() -> dict[str, list[dict[str, Any]]]:
                 elif prop is not None and _local(prop).startswith("predefinedType_") and value is not None:
                     predefined = _local(value)
                 elif prop == _AECO.requiresIfcProperty and value is not None:
-                    required.append(str(value))
+                    raise ValueError(
+                        f"The binding {_local(binding)} uses requiresIfcProperty ({value}), which only names a property. "
+                        "A property criterion has an expected value or forbidden values (aeco:ifcPropertyCriterion)."
+                    )
+                elif prop == _AECO.requiresIfcMaterial and value is not None:
+                    material_name = str(value).strip()
+                    if not material_name:
+                        raise ValueError(f"The binding {_local(binding)} requires an IfcMaterial name, and the name is empty.")
+                    materials.append(material_name)
+                elif prop == _AECO.ifcPropertyCriterion and value is not None:
+                    properties.append(_property_criterion(graph, binding, value))
                 elif prop == _AECO.matchesUndefinedPredefinedType and value is not None:
                     when_undefined = bool(value.toPython())
+                elif prop == _AECO.materialIsFallback and value is not None:
+                    material_fallback = bool(value.toPython())
+        if material_fallback and (predefined is None or not materials or when_undefined):
+            raise ValueError(
+                f"The binding {_local(binding)} says the material is a fallback, so it must name the predefined type and at least one material, and it must not also match the undefined type as the plain kind."
+            )
+        properties.sort(key=lambda item: (item["name"], item["equals"] or "", tuple(item["forbidden"] or [])))
         for kind in kinds:
             for name in classes:
-                entry = {"class": name, "predefined": predefined, "properties": required, "when_undefined": when_undefined}
+                entry = {
+                    "class": name,
+                    "predefined": predefined,
+                    "when_undefined": when_undefined,
+                    "materials": sorted(set(materials)),
+                    "material_fallback": material_fallback,
+                    "properties": properties,
+                }
                 if entry not in bound.setdefault(kind, []):
                     bound[kind].append(entry)
     return bound
@@ -172,8 +250,9 @@ def _score(query: str, names: list[tuple[str, int]]) -> int:
 def search(term: str, limit: int = 8) -> dict[str, Any]:
     """
     What the term names: ``kinds``, the kinds of the taxonomy, best match first, each with its names by language, its
-    definitions and the IFC classes it is bound to, and those of the kinds it is made of (an air conditioning system has the ones of
-    its components); and ``ifc_classes``, the classes of IFC4 whose name has the term in it.
+    definitions and the IFC bindings it has (class, predefined type, material names and property criteria), and those of the
+    kinds it is made of (an air conditioning system has the ones of its components); and ``ifc_classes``, the classes of IFC4
+    whose name has the term in it.
     """
     query = _fold(term).strip()
     if not query:
@@ -232,12 +311,18 @@ def named_kinds() -> list[dict[str, Any]]:
 
 def kind_bindings(identifier: str) -> list[dict[str, Any]]:
     """
-    The IFC classes the kind is bound to, each as ``{"class": str, "predefined": str | None, "properties": list[str]}``: the
-    class of IFC4, the predefined type its elements have when the binding names one, and the properties
-    (``Pset_DoorCommon.FireRating``) an element must have, with a value, to be of the kind.
+    The IFC classes the kind is bound to. Each binding is ``class``, ``predefined``, ``when_undefined``, ``materials``,
+    ``material_fallback`` and ``properties``. ``predefined`` is the predefined type the elements have when the binding names one, otherwise None.
+    ``when_undefined`` says whether an element whose predefined type is not defined is of the kind. ``materials`` are the
+    names of the IfcMaterial an element may carry, empty when the binding states no material. ``material_fallback`` says
+    whether those names apply only when the predefined type of the element and of its type object are unset, NOTDEFINED or
+    USERDEFINED; a type that matches needs no material, and another type is not the kind. A property criterion is
+    ``name``, ``equals`` and ``forbidden``: the property set, a dot and the property, and either the value it must have
+    (``forbidden`` is None) or the values it must not have (``equals`` is None). The empty string is the empty value.
 
     Raises:
         LookupError: no kind of the taxonomy has the identifier, or the kind is bound to no IFC class.
+        ValueError: a binding names a property without an expected value or forbidden values, a property criterion has both or neither, or a material fallback has no predefined type, no material, or also matches the undefined type as the plain kind.
     """
     for kind in _kinds():
         if kind["identifier"] == identifier:

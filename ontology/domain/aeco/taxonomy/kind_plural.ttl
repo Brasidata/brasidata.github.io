@@ -746,6 +746,12 @@ kind:TelhaTrapezoidal
 kind:Cisterna
     skos:altLabel "Cisternas"@pt-br .
 
+kind:CisternaAberta
+    skos:altLabel "Cisternas abertas"@pt-br .
+
+kind:CisternaFechada
+    skos:altLabel "Cisternas fechadas"@pt-br .
+
 kind:Contrapiso
     skos:altLabel "Contrapisos"@pt-br .
 
@@ -885,3 +891,10 @@ kind:Cadeira
 kind:Joelho
     skos:altLabel "Joelhos"@pt-br ,
         "Elbows"@en .
+
+kind:Vidro
+    skos:altLabel "Vidros"@pt-br .
+
+kind:Fossa
+    skos:altLabel "Fossas"@pt-br ,
+        "Pits"@en .

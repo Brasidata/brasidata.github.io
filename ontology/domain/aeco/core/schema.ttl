@@ -236,8 +236,62 @@ skos:prefLabel rdf:type owl:AnnotationProperty .
     rdfs:range xsd:string ;
     rdfs:label "requires IFC property"@en ,
                "exige propriedade IFC"@pt-br , "exige propiedad IFC"@es-ES ;
-    skos:definition "The property an IFC element must have, with a value, to be of the kind the binding is for, written as the name of its property set, a dot and the name of the property (Pset_DoorCommon.FireRating)."@en ,
-                    "A propriedade que um elemento IFC precisa ter, com valor, para ser do kind a que a vinculação se refere, escrita como o nome do conjunto de propriedades, um ponto e o nome da propriedade (Pset_DoorCommon.FireRating)."@pt-br , "La propiedad que un elemento IFC necesita tener, con valor, para ser del kind al que se refiere la vinculación, escrita como el nombre del conjunto de propiedades, un punto y el nombre de la propiedad (Pset_DoorCommon.FireRating)."@es-ES .
+    skos:definition "Not a listing criterion. It only names a property (the property set, a dot and the property, as Pset_DoorCommon.FireRating) and says nothing about the value. A listing judges a property by ifcPropertyCriterion. A binding that still uses requiresIfcProperty is refused."@en ,
+                    "Não é critério de listagem. Apenas nomeia uma propriedade (o conjunto, um ponto e a propriedade, como Pset_DoorCommon.FireRating) e nada diz sobre o valor. Uma listagem julga uma propriedade por ifcPropertyCriterion. Uma vinculação que ainda use requiresIfcProperty é recusada."@pt-br , "No es un criterio de listado. Solo nombra una propiedad (el conjunto, un punto y la propiedad, como Pset_DoorCommon.FireRating) y no dice nada del valor. Un listado juzga una propiedad por ifcPropertyCriterion. Una vinculación que todavía use requiresIfcProperty se rechaza."@es-ES .
+
+:requiresIfcMaterial rdf:type owl:DatatypeProperty ;
+    rdfs:domain :IfcElementBinding ;
+    rdfs:range xsd:string ;
+    rdfs:label "requires IFC material"@en ,
+               "exige material IFC"@pt-br , "exige material IFC"@es-ES ;
+    skos:definition "A name of the IfcMaterial an element must carry, through its material associations, to be of the kind. Each name is its own restriction and the names are alternatives: the element matches when one of its materials has one of these names. The name is the whole name of the material. When materialIsFallback is true, the names apply only while the predefined type of the element and of its type object are unset, NOTDEFINED or USERDEFINED."@en ,
+                    "Nome do IfcMaterial que um elemento precisa ter, pelas suas associações de material, para ser do kind. Cada nome é a sua própria restrição e os nomes são alternativas: o elemento corresponde quando um dos seus materiais tem um desses nomes. O nome é o nome inteiro do material. Quando materialIsFallback é verdadeiro, os nomes valem só enquanto o tipo predefinido do elemento e o do seu objeto de tipo estão ausentes, NOTDEFINED ou USERDEFINED."@pt-br , "Nombre del IfcMaterial que un elemento tiene que llevar, por sus asociaciones de material, para ser del kind. Cada nombre es su propia restricción y los nombres son alternativas: el elemento corresponde cuando uno de sus materiales tiene uno de esos nombres. El nombre es el nombre entero del material. Cuando materialIsFallback es verdadero, los nombres valen solo mientras el tipo predefinido del elemento y el de su objeto de tipo están ausentes, NOTDEFINED o USERDEFINED."@es-ES .
+
+:materialIsFallback rdf:type owl:DatatypeProperty ;
+    rdfs:domain :IfcElementBinding ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "material is fallback"@en ,
+               "material é reserva"@pt-br , "material es reserva"@es-ES ;
+    skos:definition "True when the material names stand in for a predefined type that is not decided. An element whose predefined type, or whose type object's predefined type, is the one the binding names is of the kind without a material. An element whose predefined type is another is not of the kind. The material names apply only when both the element's predefined type and its type object's are unset, NOTDEFINED or USERDEFINED. The binding then also names that predefined type and at least one material, and it does not also match the undefined type as the plain kind of the class."@en ,
+                    "Verdadeiro quando os nomes de material substituem um tipo predefinido que não está decidido. Um elemento cujo tipo predefinido, ou o do seu objeto de tipo, é o que a vinculação nomeia é do kind sem material. Um elemento cujo tipo predefinido é outro não é do kind. Os nomes de material valem só quando o tipo predefinido do elemento e o do seu objeto de tipo estão ausentes, NOTDEFINED ou USERDEFINED. A vinculação então também nomeia esse tipo predefinido e ao menos um material, e não trata o tipo indefinido como o kind simples da classe."@pt-br , "Verdadero cuando los nombres de material sustituyen un tipo predefinido que no está decidido. Un elemento cuyo tipo predefinido, o el de su objeto de tipo, es el que nombra la vinculación es del kind sin material. Un elemento cuyo tipo predefinido es otro no es del kind. Los nombres de material valen solo cuando el tipo predefinido del elemento y el de su objeto de tipo están ausentes, NOTDEFINED o USERDEFINED. La vinculación entonces también nombra ese tipo predefinido y al menos un material, y no trata el tipo indefinido como el kind simple de la clase."@es-ES .
+
+:IfcPropertyCriterion rdf:type owl:Class ;
+    rdfs:label "IFC property criterion"@en ,
+               "Critério de propriedade IFC"@pt-br , "Criterio de propiedad IFC"@es-ES ;
+    skos:definition "A property an element is judged by, together with either the value the property must have or the values it must not have."@en ,
+                    "Uma propriedade pela qual um elemento é julgado, junto com o valor que a propriedade precisa ter ou com os valores que ela não pode ter."@pt-br , "Una propiedad por la que se juzga un elemento, junto con el valor que la propiedad tiene que tener o con los valores que no puede tener."@es-ES .
+
+:ifcPropertyName rdf:type owl:DatatypeProperty ;
+    rdfs:domain :IfcPropertyCriterion ;
+    rdfs:range xsd:string ;
+    rdfs:label "IFC property name"@en ,
+               "nome da propriedade IFC"@pt-br , "nombre de la propiedad IFC"@es-ES ;
+    skos:definition "The property the criterion judges, written as the name of its property set, a dot and the name of the property (Pset_DoorCommon.FireRating)."@en ,
+                    "A propriedade que o critério julga, escrita como o nome do conjunto de propriedades, um ponto e o nome da propriedade (Pset_DoorCommon.FireRating)."@pt-br , "La propiedad que el criterio juzga, escrita como el nombre del conjunto de propiedades, un punto y el nombre de la propiedad (Pset_DoorCommon.FireRating)."@es-ES .
+
+:ifcPropertyEquals rdf:type owl:DatatypeProperty ;
+    rdfs:domain :IfcPropertyCriterion ;
+    rdfs:range xsd:string ;
+    rdfs:label "IFC property equals"@en ,
+               "propriedade IFC igual a"@pt-br , "propiedad IFC igual a"@es-ES ;
+    skos:definition "The value the property must have. A criterion has this or forbidden values, not both and not neither."@en ,
+                    "O valor que a propriedade precisa ter. Um critério tem este ou valores proibidos, não os dois e não nenhum."@pt-br , "El valor que la propiedad tiene que tener. Un criterio tiene este o valores prohibidos, no ambos y no ninguno."@es-ES .
+
+:ifcPropertyForbidden rdf:type owl:DatatypeProperty ;
+    rdfs:domain :IfcPropertyCriterion ;
+    rdfs:range xsd:string ;
+    rdfs:label "IFC property forbidden value"@en ,
+               "valor proibido da propriedade IFC"@pt-br , "valor prohibido de la propiedad IFC"@es-ES ;
+    skos:definition "A value the property must not have. The empty string is the empty value, and a missing property is empty. A criterion lists these or an expected value, not both and not neither."@en ,
+                    "Um valor que a propriedade não pode ter. A cadeia vazia é o valor vazio, e uma propriedade ausente está vazia. Um critério lista estes ou um valor esperado, não os dois e não nenhum."@pt-br , "Un valor que la propiedad no puede tener. La cadena vacía es el valor vacío, y una propiedad ausente está vacía. Un criterio lista estos o un valor esperado, no ambos y no ninguno."@es-ES .
+
+:ifcPropertyCriterion rdf:type owl:ObjectProperty ;
+    rdfs:domain :IfcElementBinding ;
+    rdfs:range :IfcPropertyCriterion ;
+    rdfs:label "IFC property criterion"@en ,
+               "critério de propriedade IFC"@pt-br , "criterio de propiedad IFC"@es-ES ;
+    skos:definition "The property criterion an element must satisfy to be of the kind the binding is for."@en ,
+                    "O critério de propriedade que um elemento precisa satisfazer para ser do kind a que a vinculação se refere."@pt-br , "El criterio de propiedad que un elemento tiene que satisfacer para ser del kind al que se refiere la vinculación."@es-ES .
 
 :hasComponentKind rdf:type owl:ObjectProperty ;
     rdfs:label "has component kind"@en ,
