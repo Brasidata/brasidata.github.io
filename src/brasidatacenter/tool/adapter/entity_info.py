@@ -283,9 +283,30 @@ def _read(graph: Graph, subject: URIRef, entity_iri: str) -> dict[str, Any]:
         "creatable": _creatable(graph, subject),
         "commentable": _commentable(graph, subject),
         "entity_iri": entity_iri,
+        "discriminator": _discriminator(graph, subject),
         "tree_children": _tree_children(graph, subject),
         "fields": sorted(fields, key=lambda declared: declared["order"]),
     }
+
+
+def _discriminator(graph: Graph, subject: URIRef) -> str | None:
+    """
+    The identifier of the field whose value decides which of the other fields an entity has
+    (``facade:hasDiscriminatorField``), or None when the facade declares none.
+
+    Raises:
+        ValueError: the facade declares more than one, or one that is not one of its own fields.
+    """
+    discriminators = list(graph.objects(subject, _FACADE.hasDiscriminatorField))
+    if not discriminators:
+        return None
+    if len(discriminators) > 1:
+        raise ValueError(f"The facade {subject} declares {len(discriminators)} discriminator fields, at most one is allowed.")
+    discriminator = discriminators[0]
+    if discriminator not in set(graph.objects(subject, _FACADE.hasFacadeField)):
+        raise ValueError(f"The discriminator field {discriminator} of the facade {subject} is not one of its fields.")
+
+    return _required_text(graph, discriminator, _SCHEMA.identifier)
 
 
 def _read_field(graph: Graph, subject: URIRef) -> dict[str, Any]:

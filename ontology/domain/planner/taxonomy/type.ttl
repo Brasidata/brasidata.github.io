@@ -26,8 +26,8 @@
         "Something a person has set aside a stretch of time for, from a start to an end."@en ,
         "Algo para o que uma pessoa reservou um intervalo de tempo, de um início a um término."@pt-br , "Algo para lo que una persona ha reservado un intervalo de tiempo, desde un inicio hasta un fin."@es-ES ;
     rdfs:comment
-        "An appointment may state the context it happens in and the task it is for. What it states is not checked against the windows of the context: an appointment outside them is still an appointment."@en ,
-        "Um compromisso pode dizer o contexto em que acontece e a tarefa a que se destina. O que ele diz não é conferido com as janelas do contexto: um compromisso fora delas continua sendo um compromisso."@pt-br , "Un compromiso puede indicar el contexto en el que ocurre y la tarea a la que se destina. Lo que indica no se contrasta con las ventanas del contexto: un compromiso fuera de ellas sigue siendo un compromiso."@es-ES .
+        "An appointment may state the context it happens in and the task it is for. What it states is not checked against the dates and times of the context: an appointment outside them is still an appointment."@en ,
+        "Um compromisso pode dizer o contexto em que acontece e a tarefa a que se destina. O que ele diz não é conferido com as datas e horas do contexto: um compromisso fora delas continua sendo um compromisso."@pt-br , "Un compromiso puede indicar el contexto en el que ocurre y la tarea a la que se destina. Lo que indica no se contrasta con las fechas y horas del contexto: un compromiso fuera de ellas sigue siendo un compromiso."@es-ES .
 
 :Context rdf:type owl:Class ;
     rdfs:subClassOf obdc:DataEntity ;
@@ -38,44 +38,90 @@
         "The place or the way a person is while the time passes, such as at the office, on the street or on the move."@en ,
         "O lugar ou o modo em que uma pessoa está enquanto o tempo passa, como no escritório, na rua ou em deslocamento."@pt-br , "El lugar o el modo en que una persona está mientras pasa el tiempo, como en la oficina, en la calle o en desplazamiento."@es-ES ;
     rdfs:comment
-        "A context says whether its time can be booked. The availability of a person is the time of the windows of the contexts that can be booked, less the appointments."@en ,
-        "Um contexto diz se o seu tempo pode ser agendado. A disponibilidade de uma pessoa é o tempo das janelas dos contextos que podem ser agendados, menos os compromissos."@pt-br , "Un contexto indica si su tiempo puede agendarse. La disponibilidad de una persona es el tiempo de las ventanas de los contextos que pueden agendarse, menos los compromisos."@es-ES .
+        "A context says how its time is available (at a place, remotely or blocked) and when it holds: an occurrence from a start date and time to an end date and time, and how that occurrence repeats, with no last date. The availability of a person is the time of the contexts that are not blocked, less the time of the blocked ones and the appointments. The times are those of the person, with no time zone."@en ,
+        "Um contexto diz como o seu tempo está disponível (em um local, remoto ou bloqueado) e quando vale: a partir de uma data de início, de uma hora de início a uma hora de término em cada data, e como se repete. A disponibilidade de uma pessoa é o tempo dos contextos que não são bloqueio, menos o tempo dos bloqueados e os compromissos. Os horários são os da pessoa, sem fuso."@pt-br , "Un contexto indica cómo está disponible su tiempo (en un lugar, a distancia o bloqueado) y cuándo vale: desde una fecha de inicio, de una hora de inicio a una hora de fin en cada fecha, y cómo se repite. La disponibilidad de una persona es el tiempo de los contextos que no son bloqueo, menos el tiempo de los bloqueados y los compromisos. Las horas son las de la persona, sin huso horario."@es-ES .
 
-:ContextWindow rdf:type owl:Class ;
-    rdfs:subClassOf obdc:DataEntity ;
-    dcterms:identifier "context_window" ;
-    rdfs:label "Context window"@en ,
-        "Janela de contexto"@pt-br , "Ventana de contexto"@es-ES ;
+:ContextAvailability rdf:type owl:Class ;
+    dcterms:identifier "context_availability" ;
+    rdfs:label "Context availability"@en ,
+        "Disponibilidade do contexto"@pt-br , "Disponibilidad del contexto"@es-ES ;
     skos:definition
-        "A stretch of the day, on some days of the week, in which a person is in a context, such as Monday to Friday from 08:00 to 17:00 at the office."@en ,
-        "Um trecho do dia, em alguns dias da semana, em que uma pessoa está em um contexto, como de segunda a sexta, das 08:00 às 17:00, no escritório."@pt-br , "Un tramo del día, en algunos días de la semana, en el que una persona está en un contexto, como de lunes a viernes, de 08:00 a 17:00, en la oficina."@es-ES ;
-    rdfs:comment
-        "The days of the week are the numbers of ISO 8601: 1 is Monday and 7 is Sunday. The times are those of the person, with no time zone. A window that has no first or last date holds for ever on that side."@en ,
-        "Os dias da semana são os números da ISO 8601: 1 é segunda-feira e 7 é domingo. Os horários são os da pessoa, sem fuso. Uma janela sem primeira ou última data vale para sempre daquele lado."@pt-br , "Los días de la semana son los números de la ISO 8601: 1 es lunes y 7 es domingo. Las horas son las de la persona, sin huso horario. Una ventana sin primera o última fecha vale para siempre por ese lado."@es-ES .
+        "How the time of a context is available. Its direct subclasses are the values the availability of a context takes."@en ,
+        "Como o tempo de um contexto está disponível. Suas subclasses diretas são os valores que a disponibilidade de um contexto aceita."@pt-br , "Cómo está disponible el tiempo de un contexto. Sus subclases directas son los valores que acepta la disponibilidad de un contexto."@es-ES .
+
+:OnSite rdf:type owl:Class ;
+    rdfs:subClassOf :ContextAvailability ;
+    dcterms:identifier "on_site" ;
+    skos:prefLabel "On site"@en ,
+        "Localidade"@pt-br ,
+        "Localidad"@es ;
+    skos:definition
+        "The person is at a place, which the context names, and can be booked there."@en ,
+        "A pessoa está em um local, que o contexto nomeia, e pode ser agendada ali."@pt-br , "La persona está en un lugar, que el contexto nombra, y puede agendarse allí."@es-ES .
+
+:Remote rdf:type owl:Class ;
+    rdfs:subClassOf :ContextAvailability ;
+    dcterms:identifier "remote" ;
+    skos:prefLabel "Remote"@en ,
+        "Remoto"@pt-br ,
+        "Remoto"@es ;
+    skos:definition
+        "The person is not at a fixed place and can be booked."@en ,
+        "A pessoa não está em um lugar fixo e pode ser agendada."@pt-br , "La persona no está en un lugar fijo y puede agendarse."@es-ES .
+
+:Blocked rdf:type owl:Class ;
+    rdfs:subClassOf :ContextAvailability ;
+    dcterms:identifier "blocked" ;
+    skos:prefLabel "Blocked"@en ,
+        "Bloqueio"@pt-br ,
+        "Bloqueo"@es ;
+    skos:definition
+        "The time is taken and cannot be booked, such as the commute."@en ,
+        "O tempo está ocupado e não pode ser agendado, como o deslocamento."@pt-br , "El tiempo está ocupado y no puede agendarse, como el desplazamiento."@es-ES .
+
+:ContextRecurrence rdf:type owl:Class ;
+    dcterms:identifier "context_recurrence" ;
+    rdfs:label "Context recurrence"@en ,
+        "Repetição do contexto"@pt-br , "Repetición del contexto"@es-ES ;
+    skos:definition
+        "How a context repeats. Its direct subclasses are the values the recurrence of a context takes."@en ,
+        "Como um contexto se repete. Suas subclasses diretas são os valores que a repetição de um contexto aceita."@pt-br , "Cómo se repite un contexto. Sus subclases directas son los valores que acepta la repetición de un contexto."@es-ES .
+
+:NoRepeat rdf:type owl:Class ;
+    rdfs:subClassOf :ContextRecurrence ;
+    dcterms:identifier "none" ;
+    skos:prefLabel "Does not repeat"@en , "Não se repete"@pt-br , "No se repite"@es ;
+    skos:definition
+        "The context has its first occurrence only."@en ,
+        "O contexto tem somente a primeira ocorrência."@pt-br , "El contexto tiene solo la primera ocurrencia."@es-ES .
+
+:Daily rdf:type owl:Class ;
+    rdfs:subClassOf :ContextRecurrence ;
+    dcterms:identifier "daily" ;
+    skos:prefLabel "Daily"@en , "Diária"@pt-br , "Diaria"@es ;
+    skos:definition
+        "The occurrence repeats every day."@en ,
+        "A ocorrência se repete todos os dias."@pt-br , "La ocurrencia se repite todos los días."@es-ES .
+
+:Weekly rdf:type owl:Class ;
+    rdfs:subClassOf :ContextRecurrence ;
+    dcterms:identifier "weekly" ;
+    skos:prefLabel "Weekly"@en , "Semanal"@pt-br , "Semanal"@es ;
+    skos:definition
+        "The occurrence repeats every week."@en ,
+        "A ocorrência se repete toda semana."@pt-br , "La ocurrencia se repite cada semana."@es-ES .
+
+:Monthly rdf:type owl:Class ;
+    rdfs:subClassOf :ContextRecurrence ;
+    dcterms:identifier "monthly" ;
+    skos:prefLabel "Monthly"@en , "Mensal"@pt-br , "Mensual"@es ;
+    skos:definition
+        "The occurrence repeats every month, on the day of the month of its start date; a month without that day has none."@en ,
+        "A ocorrência se repete todo mês, no dia do mês da data de início; um mês sem esse dia não tem ocorrência."@pt-br , "La ocurrencia se repite cada mes, en el día del mes de la fecha de inicio; un mes sin ese día no tiene ocurrencia."@es-ES .
 
 #################################################################
 # Object Properties
 #################################################################
-
-:inContext rdf:type owl:ObjectProperty ;
-    owl:inverseOf :hasContextWindow ;
-    rdfs:domain :ContextWindow ;
-    rdfs:range :Context ;
-    rdfs:label "In context"@en ,
-        "Em contexto"@pt-br , "En contexto"@es-ES ;
-    skos:definition
-        "Links a context window to the context the person is in during it."@en ,
-        "Relaciona uma janela de contexto ao contexto em que a pessoa está durante ela."@pt-br , "Relaciona una ventana de contexto con el contexto en el que la persona está durante ella."@es-ES .
-
-:hasContextWindow rdf:type owl:ObjectProperty ;
-    owl:inverseOf :inContext ;
-    rdfs:domain :Context ;
-    rdfs:range :ContextWindow ;
-    rdfs:label "Has context window"@en ,
-        "Tem janela de contexto"@pt-br , "Tiene ventana de contexto"@es-ES ;
-    skos:definition
-        "Links a context to a window in which the person is in it, as the inverse of inContext."@en ,
-        "Relaciona um contexto a uma janela em que a pessoa está nele, como inversa de inContext."@pt-br , "Relaciona un contexto con una ventana en la que la persona está en él, como inversa de inContext."@es-ES .
 
 :appointmentContext rdf:type owl:ObjectProperty ;
     rdfs:domain :Appointment ;
@@ -126,56 +172,65 @@
         "The moment an appointment ends."@en ,
         "O momento em que um compromisso termina."@pt-br , "El momento en que termina un compromiso."@es-ES .
 
-:bookable rdf:type owl:DatatypeProperty ;
+:availability rdf:type owl:DatatypeProperty ;
     rdfs:domain :Context ;
-    rdfs:range <http://www.w3.org/2001/XMLSchema#boolean> ;
-    rdfs:label "Bookable"@en ,
-        "Agendável"@pt-br , "Agendable"@es-ES ;
+    rdfs:range <http://www.w3.org/2001/XMLSchema#string> ;
+    rdfs:label "Availability"@en ,
+        "Disponibilidade"@pt-br , "Disponibilidad"@es-ES ;
     skos:definition
-        "Whether the time of the context can be booked for appointments. It is true for the office and false for the commute."@en ,
-        "Se o tempo do contexto pode ser agendado para compromissos. É verdadeiro para o escritório e falso para o deslocamento."@pt-br , "Si el tiempo del contexto puede agendarse para compromisos. Es verdadero para la oficina y falso para el desplazamiento."@es-ES .
+        "How the time of the context is available: the dcterms:identifier of a direct subclass of ContextAvailability."@en ,
+        "Como o tempo do contexto está disponível: o dcterms:identifier de uma subclasse direta de ContextAvailability."@pt-br , "Cómo está disponible el tiempo del contexto: el dcterms:identifier de una subclase directa de ContextAvailability."@es-ES .
 
-:weekday rdf:type owl:DatatypeProperty ;
-    rdfs:domain :ContextWindow ;
-    rdfs:range <http://www.w3.org/2001/XMLSchema#integer> ;
-    rdfs:label "Weekday"@en ,
-        "Dia da semana"@pt-br , "Día de la semana"@es-ES ;
+:location rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Context ;
+    rdfs:range <http://www.w3.org/2001/XMLSchema#string> ;
+    rdfs:label "Location"@en ,
+        "Local"@pt-br , "Lugar"@es-ES ;
     skos:definition
-        "A day of the week on which a context window holds, from 1 (Monday) to 7 (Sunday), as in ISO 8601."@en ,
-        "Um dia da semana em que uma janela de contexto vale, de 1 (segunda-feira) a 7 (domingo), como na ISO 8601."@pt-br , "Un día de la semana en el que una ventana de contexto vale, de 1 (lunes) a 7 (domingo), como en la ISO 8601."@es-ES .
+        "The name of the place of a context whose availability is on site, as free text. A context with another availability has none."@en ,
+        "O nome do local de um contexto cuja disponibilidade é localidade, em texto livre."@pt-br , "El nombre del lugar de un contexto cuya disponibilidad es localidad, en texto libre."@es-ES .
 
-:windowStart rdf:type owl:DatatypeProperty ;
-    rdfs:domain :ContextWindow ;
-    rdfs:range <http://www.w3.org/2001/XMLSchema#time> ;
-    rdfs:label "Window start"@en ,
-        "Início da janela"@pt-br , "Inicio de la ventana"@es-ES ;
-    skos:definition
-        "The time of the day at which a context window starts."@en ,
-        "A hora do dia em que uma janela de contexto começa."@pt-br , "La hora del día en que empieza una ventana de contexto."@es-ES .
-
-:windowEnd rdf:type owl:DatatypeProperty ;
-    rdfs:domain :ContextWindow ;
-    rdfs:range <http://www.w3.org/2001/XMLSchema#time> ;
-    rdfs:label "Window end"@en ,
-        "Término da janela"@pt-br , "Fin de la ventana"@es-ES ;
-    skos:definition
-        "The time of the day at which a context window ends."@en ,
-        "A hora do dia em que uma janela de contexto termina."@pt-br , "La hora del día en que termina una ventana de contexto."@es-ES .
-
-:validFrom rdf:type owl:DatatypeProperty ;
-    rdfs:domain :ContextWindow ;
+:startDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Context ;
     rdfs:range <http://www.w3.org/2001/XMLSchema#date> ;
-    rdfs:label "Valid from"@en ,
-        "Válida de"@pt-br , "Válida desde"@es-ES ;
+    rdfs:label "Start date"@en ,
+        "Data de início"@pt-br , "Fecha de inicio"@es-ES ;
     skos:definition
-        "The first date on which a context window holds."@en ,
-        "A primeira data em que uma janela de contexto vale."@pt-br , "La primera fecha en que vale una ventana de contexto."@es-ES .
+        "The date on which the first occurrence of a context starts, at its start time."@en ,
+        "A data em que a primeira ocorrência de um contexto começa, na hora de início."@pt-br , "La fecha en que empieza la primera ocurrencia de un contexto, a la hora de inicio."@es-ES .
 
-:validUntil rdf:type owl:DatatypeProperty ;
-    rdfs:domain :ContextWindow ;
+:endDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Context ;
     rdfs:range <http://www.w3.org/2001/XMLSchema#date> ;
-    rdfs:label "Valid until"@en ,
-        "Válida até"@pt-br , "Válida hasta"@es-ES ;
+    rdfs:label "End date"@en ,
+        "Data de término"@pt-br , "Fecha de fin"@es-ES ;
     skos:definition
-        "The last date on which a context window holds."@en ,
-        "A última data em que uma janela de contexto vale."@pt-br , "La última fecha en que vale una ventana de contexto."@es-ES .
+        "The date on which the first occurrence of a context ends, at its end time. The occurrence repeats as the recurrence says, with no last date."@en ,
+        "A data em que a primeira ocorrência de um contexto termina, na hora de término. A ocorrência se repete como a repetição diz, sem data final."@pt-br , "La fecha en que termina la primera ocurrencia de un contexto, a la hora de fin. La ocurrencia se repite como dice la repetición, sin fecha final."@es-ES .
+
+:startTime rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Context ;
+    rdfs:range <http://www.w3.org/2001/XMLSchema#time> ;
+    rdfs:label "Start time"@en ,
+        "Hora de início"@pt-br , "Hora de inicio"@es-ES ;
+    skos:definition
+        "The time of the day at which a context starts, on each date it holds."@en ,
+        "A hora do dia em que um contexto começa, em cada data em que vale."@pt-br , "La hora del día en que empieza un contexto, en cada fecha en que vale."@es-ES .
+
+:endTime rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Context ;
+    rdfs:range <http://www.w3.org/2001/XMLSchema#time> ;
+    rdfs:label "End time"@en ,
+        "Hora de término"@pt-br , "Hora de fin"@es-ES ;
+    skos:definition
+        "The time of the day at which a context ends, on each date it holds."@en ,
+        "A hora do dia em que um contexto termina, em cada data em que vale."@pt-br , "La hora del día en que termina un contexto, en cada fecha en que vale."@es-ES .
+
+:recurrence rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Context ;
+    rdfs:range <http://www.w3.org/2001/XMLSchema#string> ;
+    rdfs:label "Recurrence"@en ,
+        "Repetição"@pt-br , "Repetición"@es-ES ;
+    skos:definition
+        "How the context repeats: the dcterms:identifier of a direct subclass of ContextRecurrence."@en ,
+        "Como o contexto se repete: o dcterms:identifier de uma subclasse direta de ContextRecurrence."@pt-br , "Cómo se repite el contexto: el dcterms:identifier de una subclase directa de ContextRecurrence."@es-ES .

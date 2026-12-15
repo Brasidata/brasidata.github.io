@@ -279,9 +279,19 @@
     rdfs:label "applies to type"@en ,
         "aplica-se ao tipo"@pt-br ,
         "se aplica al tipo"@es ;
-    skos:definition "The entity types the field belongs to. An entity has the field only when the value of its type field (the field of the facade written to rdf:type) is the dcterms:identifier of one of these classes; a field that declares none belongs to every entity of the facade."@en ,
-        "Os tipos de entidade a que o campo pertence. Uma entidade só tem o campo quando o valor do seu campo de tipo (o campo da fachada gravado em rdf:type) é o dcterms:identifier de uma destas classes; um campo que não declara nenhuma pertence a toda entidade da fachada."@pt-br ,
-        "Los tipos de entidad a los que pertenece el campo. Una entidad solo tiene el campo cuando el valor de su campo de tipo (el campo de la fachada que se escribe en rdf:type) es el dcterms:identifier de una de estas clases; un campo que no declara ninguna pertenece a toda entidad de la fachada."@es .
+    skos:definition "The values of the discriminator field of the facade (hasDiscriminatorField) for which the field belongs to the entity: the dcterms:identifier of each of these classes. An entity has the field only when the value of its discriminator field is one of them; a field that declares none belongs to every entity of the facade. A facade whose fields declare it must declare its discriminator field."@en ,
+        "Os valores do campo discriminador da fachada (hasDiscriminatorField) para os quais o campo pertence à entidade: o dcterms:identifier de cada uma destas classes. Uma entidade só tem o campo quando o valor do seu campo discriminador é um deles; um campo que não declara nenhuma pertence a toda entidade da fachada. Uma fachada cujos campos a declaram deve declarar seu campo discriminador."@pt-br ,
+        "Los valores del campo discriminador de la fachada (hasDiscriminatorField) para los que el campo pertenece a la entidad: el dcterms:identifier de cada una de estas clases. Una entidad solo tiene el campo cuando el valor de su campo discriminador es uno de ellos; un campo que no declara ninguna pertenece a toda entidad de la fachada. Una fachada cuyos campos la declaran debe declarar su campo discriminador."@es .
+
+:hasDiscriminatorField rdf:type owl:ObjectProperty ;
+    rdfs:domain :DataEntityFacade ;
+    rdfs:range :FacadeField ;
+    rdfs:label "has discriminator field"@en ,
+        "tem campo discriminador"@pt-br ,
+        "tiene campo discriminador"@es ;
+    skos:definition "The field of the facade whose value decides which of the other fields an entity has (appliesToType). It is a field that takes its values from the subclasses of a class (hasValuesFromSubclassesOf), such as the type of an annotation or the availability of a context."@en ,
+        "O campo da fachada cujo valor decide quais dos outros campos uma entidade tem (appliesToType). É um campo que toma seus valores das subclasses de uma classe (hasValuesFromSubclassesOf), como o tipo de uma anotação ou a disponibilidade de um contexto."@pt-br ,
+        "El campo de la fachada cuyo valor decide cuáles de los otros campos tiene una entidad (appliesToType). Es un campo que toma sus valores de las subclases de una clase (hasValuesFromSubclassesOf), como el tipo de una anotación o la disponibilidad de un contexto."@es .
 
 :hasValuesFromSubclassesOf rdf:type owl:ObjectProperty ;
     rdfs:domain :FacadeField ;
@@ -367,7 +377,35 @@
             sh:path :isCommentable ;
             sh:maxCount 1 ;
             sh:datatype xsd:boolean
-        ] .
+        ] ,
+        [
+            sh:path :hasDiscriminatorField ;
+            sh:maxCount 1 ;
+            sh:class :FacadeField
+        ] ;
+    sh:sparql [
+        rdf:type sh:SPARQLConstraint ;
+        sh:message "The discriminator field of a facade is one of its own fields."@en ;
+        sh:select """
+            SELECT $this ?discriminator
+            WHERE {
+                $this <http://datacenter.app.br/ontology/tool/ontobdc/facade/ns.ttl#hasDiscriminatorField> ?discriminator .
+                FILTER NOT EXISTS { $this <http://datacenter.app.br/ontology/tool/ontobdc/facade/ns.ttl#hasFacadeField> ?discriminator }
+            }
+        """
+    ] ,
+    [
+        rdf:type sh:SPARQLConstraint ;
+        sh:message "A field that applies to some types only needs its facade to declare the discriminator field."@en ;
+        sh:select """
+            SELECT $this ?field
+            WHERE {
+                $this <http://datacenter.app.br/ontology/tool/ontobdc/facade/ns.ttl#hasFacadeField> ?field .
+                ?field <http://datacenter.app.br/ontology/tool/ontobdc/facade/ns.ttl#appliesToType> ?type .
+                FILTER NOT EXISTS { $this <http://datacenter.app.br/ontology/tool/ontobdc/facade/ns.ttl#hasDiscriminatorField> ?discriminator }
+            }
+        """
+    ] .
 
 :FacadeFieldShape
     rdf:type sh:NodeShape ;

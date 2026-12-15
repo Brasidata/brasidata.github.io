@@ -40,6 +40,15 @@
         "Uma etapa pode começar quando cada uma de suas variáveis de entrada obrigatórias tem pelo menos um valor, e termina quando cada uma de suas variáveis de saída obrigatórias tem. Executar uma etapa substitui os valores de suas variáveis de saída. Quando uma etapa termina, as transições que saem dela são avaliadas: uma transição sem requisitos sempre dispara, e uma com requisitos dispara quando todos são satisfeitos. Um requisito se refere apenas a uma variável produzida pela etapa de onde a transição sai. Os requisitos das transições que saem de uma etapa devem se excluir mutuamente e cobrir todos os resultados da etapa, de modo que exatamente uma transição dispare. Uma etapa de que nenhuma transição sai é uma etapa final."@pt-br .
 
 
+###  http://datacenter.app.br/ontology/tool/ontobdc/core/code.ttl#CapabilityRun
+:CapabilityRun rdf:type pko:ProcedureType ;
+    dcterms:identifier "capability_run" ;
+    rdfs:label "Capability Run"@en ,
+        "Execução de capacidade"@pt-br ;
+    skos:definition
+        "A procedure execution strategy in which the procedure is one capability run, given the parameters of the job as its inputs."@en ,
+        "Estratégia de execução de procedimentos em que o procedimento é a execução de uma capacidade, com os parâmetros do job como suas entradas."@pt-br .
+
 ###  http://datacenter.app.br/ontology/tool/ontobdc/core/code.ttl#CliCommand
 :CliCommand rdf:type owl:Class ;
     rdfs:subClassOf fno:Function ;
