@@ -1,0 +1,164 @@
+@prefix : <http://datacenter.app.br/ontology/domain/aeco/taxonomy/discipline_module.ttl#> .
+@prefix discipline: <http://datacenter.app.br/ontology/domain/aeco/taxonomy/discipline.ttl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+
+# Ontology declaration
+# ---------------------------------------------------------------
+
+<http://datacenter.app.br/ontology/domain/aeco/taxonomy/discipline_module.ttl>
+    rdf:type owl:Ontology ;
+    rdfs:label "AECO IFC Modules and Disciplines"@en ,
+        "Módulos IFC e Disciplinas do AECO"@pt-br ;
+    rdfs:comment "DRAFT. The schema modules of the IFC 4.3 specification of buildingSMART that group product entities (the domain and shared layers), and the AECO discipline each one belongs to. Which module a class is declared in comes from the specification; which discipline a module belongs to is an editorial decision of this ontology, and a module that belongs to no single discipline has no :discipline."@en ,
+        "RASCUNHO. Os módulos do schema da especificação IFC 4.3 da buildingSMART que agrupam entidades de produto (as camadas de domínio e compartilhada), e a disciplina do AECO a que cada um pertence. O módulo em que uma classe é declarada vem da especificação; a disciplina a que um módulo pertence é uma decisão editorial desta ontologia, e um módulo que não pertence a uma só disciplina não tem :discipline."@pt-br ;
+    dcterms:source "https://github.com/buildingSMART/IFC4.3.x-development/tree/fb6899a5ce9456e0f20b68e61414026058b605b1/docs/schemas" ;
+    owl:imports <http://datacenter.app.br/ontology/domain/aeco/taxonomy/discipline.ttl> .
+
+
+# Vocabulary
+# ---------------------------------------------------------------
+
+:IfcModule rdf:type owl:Class ;
+    rdfs:label "IFC schema module"@en ,
+        "Módulo do schema IFC"@pt-br ;
+    rdfs:comment "A schema of the IFC specification, such as IfcHvacDomain. Every entity of the specification is declared in exactly one module: its documentation is the file Entities/<Entity>.md in the folder of the module."@en ,
+        "Um schema da especificação IFC, como IfcHvacDomain. Toda entidade da especificação é declarada em exatamente um módulo: a sua documentação é o arquivo Entities/<Entidade>.md na pasta do módulo."@pt-br .
+
+:layer rdf:type owl:DatatypeProperty ;
+    rdfs:domain :IfcModule ;
+    rdfs:range xsd:string ;
+    rdfs:label "layer"@en ,
+        "camada"@pt-br ;
+    rdfs:comment "The layer of the specification the module belongs to: domain (industry specific) or shared."@en ,
+        "A camada da especificação a que o módulo pertence: domain (específica de uma indústria) ou shared (compartilhada)."@pt-br .
+
+:discipline rdf:type owl:ObjectProperty ;
+    rdfs:domain :IfcModule ;
+    rdfs:range owl:Class ;
+    rdfs:label "discipline"@en ,
+        "disciplina"@pt-br ;
+    rdfs:comment "The AECO discipline (a class of discipline.ttl) the entities of the module belong to. A module that belongs to no single discipline does not have it."@en ,
+        "A disciplina do AECO (uma classe de discipline.ttl) a que as entidades do módulo pertencem. Um módulo que não pertence a uma só disciplina não a tem."@pt-br .
+
+
+# Modules
+# ---------------------------------------------------------------
+
+:IfcArchitectureDomain rdf:type owl:NamedIndividual , :IfcModule ;
+    rdfs:label "IfcArchitectureDomain" ;
+    rdfs:comment "Architecture domain."@en ,
+        "Domínio de arquitetura."@pt-br ;
+    :layer "domain" ;
+    :discipline discipline:Architectural  .
+
+:IfcBuildingControlsDomain rdf:type owl:NamedIndividual , :IfcModule ;
+    rdfs:label "IfcBuildingControlsDomain" ;
+    rdfs:comment "Building controls domain."@en ,
+        "Domínio de controles prediais."@pt-br ;
+    :layer "domain" ;
+    :discipline discipline:MEP  .
+
+:IfcConstructionMgmtDomain rdf:type owl:NamedIndividual , :IfcModule ;
+    rdfs:label "IfcConstructionMgmtDomain" ;
+    rdfs:comment "Construction management domain."@en ,
+        "Domínio de gestão da construção."@pt-br ;
+    :layer "domain"  .
+
+:IfcElectricalDomain rdf:type owl:NamedIndividual , :IfcModule ;
+    rdfs:label "IfcElectricalDomain" ;
+    rdfs:comment "Electrical domain."@en ,
+        "Domínio elétrico."@pt-br ;
+    :layer "domain" ;
+    :discipline discipline:Electrical  .
+
+:IfcHvacDomain rdf:type owl:NamedIndividual , :IfcModule ;
+    rdfs:label "IfcHvacDomain" ;
+    rdfs:comment "HVAC domain."@en ,
+        "Domínio de climatização (HVAC)."@pt-br ;
+    :layer "domain" ;
+    :discipline discipline:Mechanical  .
+
+:IfcPlumbingFireProtectionDomain rdf:type owl:NamedIndividual , :IfcModule ;
+    rdfs:label "IfcPlumbingFireProtectionDomain" ;
+    rdfs:comment "Plumbing and fire protection domain."@en ,
+        "Domínio de hidráulica e proteção contra incêndio."@pt-br ;
+    :layer "domain" ;
+    :discipline discipline:Plumbing  .
+
+:IfcPortsAndWaterwaysDomain rdf:type owl:NamedIndividual , :IfcModule ;
+    rdfs:label "IfcPortsAndWaterwaysDomain" ;
+    rdfs:comment "Ports and waterways domain."@en ,
+        "Domínio de portos e hidrovias."@pt-br ;
+    :layer "domain" ;
+    :discipline discipline:Civil  .
+
+:IfcRailDomain rdf:type owl:NamedIndividual , :IfcModule ;
+    rdfs:label "IfcRailDomain" ;
+    rdfs:comment "Rail domain."@en ,
+        "Domínio ferroviário."@pt-br ;
+    :layer "domain" ;
+    :discipline discipline:Civil  .
+
+:IfcRoadDomain rdf:type owl:NamedIndividual , :IfcModule ;
+    rdfs:label "IfcRoadDomain" ;
+    rdfs:comment "Road domain."@en ,
+        "Domínio rodoviário."@pt-br ;
+    :layer "domain" ;
+    :discipline discipline:Civil  .
+
+:IfcStructuralAnalysisDomain rdf:type owl:NamedIndividual , :IfcModule ;
+    rdfs:label "IfcStructuralAnalysisDomain" ;
+    rdfs:comment "Structural analysis domain."@en ,
+        "Domínio de análise estrutural."@pt-br ;
+    :layer "domain" ;
+    :discipline discipline:Structural  .
+
+:IfcStructuralElementsDomain rdf:type owl:NamedIndividual , :IfcModule ;
+    rdfs:label "IfcStructuralElementsDomain" ;
+    rdfs:comment "Structural elements domain."@en ,
+        "Domínio de elementos estruturais."@pt-br ;
+    :layer "domain" ;
+    :discipline discipline:Structural  .
+
+:IfcSharedBldgElements rdf:type owl:NamedIndividual , :IfcModule ;
+    rdfs:label "IfcSharedBldgElements" ;
+    rdfs:comment "Shared building elements."@en ,
+        "Elementos de edificação compartilhados."@pt-br ;
+    :layer "shared"  .
+
+:IfcSharedBldgServiceElements rdf:type owl:NamedIndividual , :IfcModule ;
+    rdfs:label "IfcSharedBldgServiceElements" ;
+    rdfs:comment "Shared building service elements."@en ,
+        "Elementos de serviços prediais compartilhados."@pt-br ;
+    :layer "shared" ;
+    :discipline discipline:MEP  .
+
+:IfcSharedComponentElements rdf:type owl:NamedIndividual , :IfcModule ;
+    rdfs:label "IfcSharedComponentElements" ;
+    rdfs:comment "Shared component elements."@en ,
+        "Elementos componentes compartilhados."@pt-br ;
+    :layer "shared"  .
+
+:IfcSharedFacilitiesElements rdf:type owl:NamedIndividual , :IfcModule ;
+    rdfs:label "IfcSharedFacilitiesElements" ;
+    rdfs:comment "Shared facilities elements."@en ,
+        "Elementos de instalações físicas compartilhados."@pt-br ;
+    :layer "shared"  .
+
+:IfcSharedInfrastructureElements rdf:type owl:NamedIndividual , :IfcModule ;
+    rdfs:label "IfcSharedInfrastructureElements" ;
+    rdfs:comment "Shared infrastructure elements."@en ,
+        "Elementos de infraestrutura compartilhados."@pt-br ;
+    :layer "shared" ;
+    :discipline discipline:Civil  .
+
+:IfcSharedMgmtElements rdf:type owl:NamedIndividual , :IfcModule ;
+    rdfs:label "IfcSharedMgmtElements" ;
+    rdfs:comment "Shared management elements."@en ,
+        "Elementos de gestão compartilhados."@pt-br ;
+    :layer "shared"  .

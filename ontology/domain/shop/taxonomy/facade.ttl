@@ -1,0 +1,299 @@
+@prefix : <http://datacenter.app.br/ontology/domain/shop/taxonomy/facade.ttl#> .
+@prefix shop: <http://datacenter.app.br/ontology/domain/shop/taxonomy/type.ttl#> .
+@prefix reference: <http://datacenter.app.br/ontology/tool/ontobdc/facade/reference.ttl#> .
+@prefix facade: <http://datacenter.app.br/ontology/tool/ontobdc/facade/ns.ttl#> .
+@prefix socialfacade: <http://datacenter.app.br/ontology/domain/social/taxonomy/facade.ttl#> .
+@prefix csvw: <http://www.w3.org/ns/csvw#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <http://schema.org/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://datacenter.app.br/ontology/domain/shop/taxonomy/facade.ttl>
+    rdf:type owl:Ontology ;
+    schema:name "Shop Facade"@en ,
+        "Fachada do Shop"@pt-br ,
+        "Fachada del Shop"@es ;
+    schema:description "The public fields of a wish, a quotation and a purchase."@en ,
+        "Os campos públicos de um desejo, de uma cotação e de uma compra."@pt-br ,
+        "Los campos públicos de un deseo, de una cotización y de una compra."@es .
+
+#################################################################
+# Facades
+#################################################################
+
+:WishFacade
+    rdf:type facade:DataEntityFacade ;
+    facade:isDeletable true ;
+    facade:isCreatable true ;
+    facade:isCommentable true ;
+    schema:identifier "wish" ;
+    schema:name "Wish"@en ,
+        "Desejo"@pt-br ,
+        "Deseo"@es ;
+    schema:alternateName "Wishes"@en ;
+    schema:alternateName "Desejos"@pt-br ;
+    schema:alternateName "Deseos"@es ;
+    facade:isFacadeOf shop:Wish ;
+    facade:hasFacadeField
+        :GlobalIdField ,
+        :TitleField ,
+        :DescriptionField ,
+        :CreatedAtField ,
+        :UrlField ,
+        reference:RelatedEntitiesField ,
+        socialfacade:TagsField .
+
+:QuotationFacade
+    rdf:type facade:DataEntityFacade ;
+    facade:isDeletable true ;
+    facade:isCreatable true ;
+    facade:isCommentable true ;
+    schema:identifier "quotation" ;
+    schema:name "Quotation"@en ,
+        "Cotação"@pt-br ,
+        "Cotización"@es ;
+    schema:alternateName "Quotations"@en ;
+    schema:alternateName "Cotações"@pt-br ;
+    schema:alternateName "Cotizaciones"@es ;
+    facade:isFacadeOf shop:Quotation ;
+    facade:hasFacadeField
+        :GlobalIdField ,
+        :TitleField ,
+        :DescriptionField ,
+        :CreatedAtField ,
+        :PriceField ,
+        :CurrencyField ,
+        :SellerField ,
+        :ValidUntilField ,
+        :UrlField ,
+        :QuotationWishField ,
+        reference:RelatedEntitiesField ,
+        socialfacade:TagsField .
+
+:PurchaseFacade
+    rdf:type facade:DataEntityFacade ;
+    facade:isDeletable true ;
+    facade:isCreatable true ;
+    facade:isCommentable true ;
+    schema:identifier "purchase" ;
+    schema:name "Purchase"@en ,
+        "Compra"@pt-br ,
+        "Compra"@es ;
+    schema:alternateName "Purchases"@en ;
+    schema:alternateName "Compras"@pt-br ;
+    schema:alternateName "Compras"@es ;
+    facade:isFacadeOf shop:Purchase ;
+    facade:hasFacadeField
+        :GlobalIdField ,
+        :TitleField ,
+        :DescriptionField ,
+        :CreatedAtField ,
+        :PriceField ,
+        :CurrencyField ,
+        :SellerField ,
+        :PurchaseDateField ,
+        :PurchaseQuotationField ,
+        reference:RelatedEntitiesField ,
+        socialfacade:TagsField .
+
+:WishReferenceFacade
+    rdf:type facade:ResourceFacade ;
+    facade:isFacadeOf shop:Wish ;
+    facade:hasFacadeField :TitleField .
+
+:QuotationReferenceFacade
+    rdf:type facade:ResourceFacade ;
+    facade:isFacadeOf shop:Quotation ;
+    facade:hasFacadeField :TitleField .
+
+#################################################################
+# Fields
+#################################################################
+
+:GlobalIdField
+    rdf:type facade:FacadeField ;
+    schema:identifier "global_id" ;
+    schema:name "Global ID"@en ,
+        "Identificador global"@pt-br ,
+        "Identificador global"@es ;
+    facade:fieldDatatype xsd:string ;
+    facade:fieldOrder 0 ;
+    facade:isRequired true ;
+    facade:isMultivalued false ;
+    facade:hasDefault facade:UuidGenerator ;
+    facade:mapsToResource dcterms:identifier .
+
+:TitleField
+    rdf:type facade:FacadeField ;
+    facade:hasListingRole facade:ListingTitle ;
+    schema:identifier "title" ;
+    schema:name "Title"@en ,
+        "Título"@pt-br ,
+        "Título"@es ;
+    facade:fieldDatatype xsd:string ;
+    facade:fieldOrder 1 ;
+    facade:isRequired true ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:mapsToResource dcterms:title .
+
+:DescriptionField
+    rdf:type facade:FacadeField ;
+    facade:hasListingRole facade:ListingSummary ;
+    schema:identifier "description" ;
+    schema:name "Description"@en ,
+        "Descrição"@pt-br ,
+        "Descripción"@es ;
+    facade:fieldDatatype xsd:string ;
+    facade:fieldOrder 2 ;
+    facade:isRequired false ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:mapsToResource dcterms:description .
+
+:CreatedAtField
+    rdf:type facade:FacadeField ;
+    schema:identifier "created_at" ;
+    schema:name "Created at"@en ,
+        "Criado em"@pt-br ,
+        "Creado el"@es ;
+    facade:fieldDatatype xsd:dateTime ;
+    facade:fieldOrder 3 ;
+    facade:isRequired true ;
+    facade:isMultivalued false ;
+    csvw:format "M/d/yyyy h:mm a"@en ,
+        "dd/MM/yyyy HH:mm"@pt-br ,
+        "d/M/yyyy H:mm"@es ;
+    facade:hasDefault facade:CurrentDateTimeGenerator ;
+    facade:mapsToResource dcterms:created .
+
+:PriceField
+    rdf:type facade:FacadeField ;
+    schema:identifier "price" ;
+    schema:name "Price"@en ,
+        "Preço"@pt-br ,
+        "Precio"@es ;
+    facade:fieldDatatype xsd:decimal ;
+    facade:fieldOrder 4 ;
+    facade:isRequired true ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:mapsToResource schema:price .
+
+:CurrencyField
+    rdf:type facade:FacadeField ;
+    schema:identifier "currency" ;
+    schema:name "Currency"@en ,
+        "Moeda"@pt-br ,
+        "Moneda"@es ;
+    schema:description "The ISO 4217 code of the currency of the price, such as BRL."@en ,
+        "O código ISO 4217 da moeda do preço, como BRL."@pt-br ,
+        "El código ISO 4217 de la moneda del precio, como BRL."@es ;
+    facade:fieldDatatype xsd:string ;
+    facade:fieldOrder 5 ;
+    facade:isRequired true ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:mapsToResource schema:priceCurrency .
+
+:SellerField
+    rdf:type facade:FacadeField ;
+    schema:identifier "seller" ;
+    schema:name "Seller"@en ,
+        "Vendedor"@pt-br ,
+        "Vendedor"@es ;
+    schema:description "The name of who sells, as free text."@en ,
+        "O nome de quem vende, em texto livre."@pt-br ,
+        "El nombre de quien vende, en texto libre."@es ;
+    facade:fieldDatatype xsd:string ;
+    facade:fieldOrder 6 ;
+    facade:isRequired true ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:mapsToResource schema:seller .
+
+:ValidUntilField
+    rdf:type facade:FacadeField ;
+    schema:identifier "valid_until" ;
+    schema:name "Valid until"@en ,
+        "Válida até"@pt-br ,
+        "Válida hasta"@es ;
+    facade:fieldDatatype xsd:date ;
+    facade:fieldOrder 7 ;
+    facade:isRequired false ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    csvw:format "M/d/yyyy"@en ,
+        "dd/MM/yyyy"@pt-br ,
+        "d/M/yyyy"@es ;
+    facade:mapsToResource schema:priceValidUntil .
+
+:PurchaseDateField
+    rdf:type facade:FacadeField ;
+    schema:identifier "purchase_date" ;
+    schema:name "Purchase date"@en ,
+        "Data da compra"@pt-br ,
+        "Fecha de compra"@es ;
+    facade:fieldDatatype xsd:date ;
+    facade:fieldOrder 7 ;
+    facade:isRequired true ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    csvw:format "M/d/yyyy"@en ,
+        "dd/MM/yyyy"@pt-br ,
+        "d/M/yyyy"@es ;
+    facade:mapsToResource schema:orderDate .
+
+:UrlField
+    rdf:type facade:FacadeField ;
+    schema:identifier "url" ;
+    schema:name "URL"@en ,
+        "URL"@pt-br ,
+        "URL"@es ;
+    schema:description "The address of a page about it, an http or https URL."@en ,
+        "O endereço de uma página sobre o item, uma URL http ou https."@pt-br ,
+        "La dirección de una página sobre el artículo, una URL http o https."@es ;
+    facade:fieldDatatype xsd:anyURI ;
+    facade:fieldOrder 8 ;
+    facade:isRequired false ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:mapsToResource schema:url .
+
+:QuotationWishField
+    rdf:type facade:FacadeField ;
+    schema:identifier "wish" ;
+    schema:name "Wish"@en ,
+        "Desejo"@pt-br ,
+        "Deseo"@es ;
+    schema:description "The IRI, in the container graph, of the wish the quotation answers."@en ,
+        "O IRI, no grafo do container, do desejo a que a cotação responde."@pt-br ,
+        "El IRI, en el grafo del contenedor, del deseo al que responde la cotización."@es ;
+    facade:fieldDatatype xsd:anyURI ;
+    facade:fieldOrder 9 ;
+    facade:isRequired false ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:hasResourceFacade :WishReferenceFacade ;
+    facade:mapsToResource shop:quotedWish .
+
+:PurchaseQuotationField
+    rdf:type facade:FacadeField ;
+    schema:identifier "quotation" ;
+    schema:name "Quotation"@en ,
+        "Cotação"@pt-br ,
+        "Cotización"@es ;
+    schema:description "The IRI, in the container graph, of the quotation the purchase accepted."@en ,
+        "O IRI, no grafo do container, da cotação aceita na compra."@pt-br ,
+        "El IRI, en el grafo del contenedor, de la cotización aceptada en la compra."@es ;
+    facade:fieldDatatype xsd:anyURI ;
+    facade:fieldOrder 9 ;
+    facade:isRequired false ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:hasResourceFacade :QuotationReferenceFacade ;
+    facade:mapsToResource shop:purchasedQuotation .

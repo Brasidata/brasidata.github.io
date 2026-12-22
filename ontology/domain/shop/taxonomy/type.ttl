@@ -1,0 +1,75 @@
+@prefix : <http://datacenter.app.br/ontology/domain/shop/taxonomy/type.ttl#> .
+@prefix obdc: <http://datacenter.app.br/ontology/tool/ontobdc/core/ns.ttl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <http://schema.org/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://datacenter.app.br/ontology/domain/shop/taxonomy/type.ttl>
+    rdf:type owl:Ontology ;
+    rdfs:label "Shop Types"@en ,
+        "Tipos do Shop"@pt-br ,
+        "Tipos del Shop"@es .
+
+#################################################################
+# Classes
+#################################################################
+
+:Wish rdf:type owl:Class ;
+    rdfs:subClassOf obdc:DataEntity , schema:Demand ;
+    dcterms:identifier "wish" ;
+    rdfs:label "Wish"@en ,
+        "Desejo"@pt-br ,
+        "Deseo"@es ;
+    skos:definition "Something a person wants to have or to hire, before there is a price for it."@en ,
+        "Algo que uma pessoa quer ter ou contratar, antes de haver um preço para isso."@pt-br ,
+        "Algo que una persona quiere tener o contratar, antes de que tenga un precio."@es .
+
+:Quotation rdf:type owl:Class ;
+    rdfs:subClassOf obdc:DataEntity , schema:Offer ;
+    dcterms:identifier "quotation" ;
+    rdfs:label "Quotation"@en ,
+        "Cotação"@pt-br ,
+        "Cotización"@es ;
+    skos:definition "The price a seller asks for something, which may answer a wish."@en ,
+        "O preço que um vendedor pede por algo, que pode responder a um desejo."@pt-br ,
+        "El precio que un vendedor pide por algo, que puede responder a un deseo."@es .
+
+:Purchase rdf:type owl:Class ;
+    rdfs:subClassOf obdc:DataEntity , schema:Order ;
+    dcterms:identifier "purchase" ;
+    rdfs:label "Purchase"@en ,
+        "Compra"@pt-br ,
+        "Compra"@es ;
+    skos:definition "Something that was bought, from a seller, for a price, on a date; it may follow a quotation."@en ,
+        "Algo que foi comprado, de um vendedor, por um preço, em uma data; pode vir de uma cotação."@pt-br ,
+        "Algo que se compró, a un vendedor, por un precio, en una fecha; puede venir de una cotización."@es .
+
+#################################################################
+# Object Properties
+#################################################################
+
+:quotedWish rdf:type owl:ObjectProperty ;
+    rdfs:subPropertyOf obdc:relatedEntity ;
+    rdfs:domain :Quotation ;
+    rdfs:range :Wish ;
+    rdfs:label "Quoted wish"@en ,
+        "Desejo cotado"@pt-br ,
+        "Deseo cotizado"@es ;
+    skos:definition "Links a quotation to the wish it answers."@en ,
+        "Relaciona uma cotação ao desejo a que responde."@pt-br ,
+        "Relaciona una cotización con el deseo al que responde."@es .
+
+:purchasedQuotation rdf:type owl:ObjectProperty ;
+    rdfs:subPropertyOf obdc:relatedEntity ;
+    rdfs:domain :Purchase ;
+    rdfs:range :Quotation ;
+    rdfs:label "Accepted quotation"@en ,
+        "Cotação aceita"@pt-br ,
+        "Cotización aceptada"@es ;
+    skos:definition "Links a purchase to the quotation it accepted."@en ,
+        "Relaciona uma compra à cotação aceita."@pt-br ,
+        "Relaciona una compra con la cotización aceptada."@es .

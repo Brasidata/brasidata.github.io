@@ -122,6 +122,27 @@
         :CreatedAtField ,
         :ReplyOfField .
 
+:UniformResourceLocatorFacade
+    rdf:type facade:DataEntityFacade ;
+    facade:isDeletable true ;
+    facade:isCreatable true ;
+    facade:isCommentable true ;
+    schema:identifier "uniform_resource_locator" ;
+    schema:name "Uniform Resource Locator"@en ,
+        "Localizador Uniforme de Recurso"@pt-br ,
+        "Localizador uniforme de recursos"@es ;
+    schema:alternateName "Uniform Resource Locators"@en ;
+    schema:alternateName "Localizadores Uniformes de Recurso"@pt-br ;
+    schema:alternateName "Localizadores uniformes de recursos"@es ;
+    facade:isFacadeOf social:UniformResourceLocator ;
+    facade:hasFacadeField
+        :GlobalIdField ,
+        :TitleField ,
+        :DescriptionField ,
+        :AddressField ,
+        :CreatedAtField ,
+        reference:RelatedEntitiesField .
+
 :GlobalIdField
     rdf:type facade:FacadeField ;
     schema:identifier "global_id" ;
@@ -374,3 +395,19 @@
     facade:isEditable true ;
     facade:mapsToResource schema:keywords ;
     facade:hasAlternativeVisualization facade:TagList .
+
+:AddressField
+    rdf:type facade:FacadeField ;
+    schema:identifier "address" ;
+    schema:name "Address"@en ,
+        "Endereço"@pt-br ,
+        "Dirección"@es ;
+    schema:description "The address of the resource, an http or https URL."@en ,
+        "O endereço do recurso, uma URL http ou https."@pt-br ,
+        "La dirección del recurso, una URL http o https."@es ;
+    facade:fieldDatatype xsd:anyURI ;
+    facade:fieldOrder 9 ;
+    facade:isRequired true ;
+    facade:isMultivalued false ;
+    facade:isEditable true ;
+    facade:mapsToResource schema:url .

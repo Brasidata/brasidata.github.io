@@ -149,4 +149,12 @@ sioc:Post rdf:type owl:Class .
         "O que uma pessoa disse, em uma thread, sobre uma entidade que pode ser comentada, ou em resposta a outro comentário da thread."@pt-br ,
         "Lo que una persona dijo, en un hilo, sobre una entidad que puede comentarse, o en respuesta a otro comentario del hilo."@es .
 
-
+:UniformResourceLocator rdf:type owl:Class ;
+    rdfs:subClassOf obdc:DataEntity, schema:WebPage, sioc:Item, prov:Entity ;
+    dcterms:identifier "uniform_resource_locator" ;
+    rdfs:label "Uniform Resource Locator"@en ,
+        "Localizador Uniforme de Recurso"@pt-br ,
+        "Localizador uniforme de recursos"@es ;
+    skos:definition "A resource of the web that can be read and cited, known by its address and by a title."@en ,
+        "Um recurso da web que pode ser lido e citado, conhecido pelo seu endereço e por um título."@pt-br ,
+        "Un recurso de la web que puede leerse y citarse, conocido por su dirección y por un título."@es .

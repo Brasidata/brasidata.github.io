@@ -9,6 +9,8 @@ ontology:
   data_container: http://datacenter.app.br/ontology/tool/ontobdc/core/ns.ttl#DataContainer
   conversation: http://datacenter.app.br/ontology/domain/social/taxonomy/type.ttl#Conversation
   person: http://datacenter.app.br/ontology/domain/social/taxonomy/type.ttl#Person
+  uniform_resource_locator: http://datacenter.app.br/ontology/domain/social/taxonomy/type.ttl#UniformResourceLocator
+  uniformresourcelocator: http://datacenter.app.br/ontology/domain/social/taxonomy/type.ttl#UniformResourceLocator
   social_group: http://datacenter.app.br/ontology/domain/social/taxonomy/type.ttl#SocialGroup
   socialgroup: http://datacenter.app.br/ontology/domain/social/taxonomy/type.ttl#SocialGroup
   task: http://datacenter.app.br/ontology/domain/productivity/taxonomy/type.ttl#Task
@@ -24,6 +26,16 @@ ontology:
   frentedetrabalho: http://datacenter.app.br/ontology/domain/productivity/taxonomy/type.ttl#WorkStream
   5w2h: http://datacenter.app.br/ontology/domain/productivity/taxonomy/type.ttl#FiveWTwoH
   fivewtwoh: http://datacenter.app.br/ontology/domain/productivity/taxonomy/type.ttl#FiveWTwoH
+  wish: http://datacenter.app.br/ontology/domain/shop/taxonomy/type.ttl#Wish
+  desejo: http://datacenter.app.br/ontology/domain/shop/taxonomy/type.ttl#Wish
+  deseo: http://datacenter.app.br/ontology/domain/shop/taxonomy/type.ttl#Wish
+  quotation: http://datacenter.app.br/ontology/domain/shop/taxonomy/type.ttl#Quotation
+  cotação: http://datacenter.app.br/ontology/domain/shop/taxonomy/type.ttl#Quotation
+  cotacao: http://datacenter.app.br/ontology/domain/shop/taxonomy/type.ttl#Quotation
+  cotización: http://datacenter.app.br/ontology/domain/shop/taxonomy/type.ttl#Quotation
+  cotizacion: http://datacenter.app.br/ontology/domain/shop/taxonomy/type.ttl#Quotation
+  purchase: http://datacenter.app.br/ontology/domain/shop/taxonomy/type.ttl#Purchase
+  compra: http://datacenter.app.br/ontology/domain/shop/taxonomy/type.ttl#Purchase
   appointment: http://datacenter.app.br/ontology/domain/planner/taxonomy/type.ttl#Appointment
   compromisso: http://datacenter.app.br/ontology/domain/planner/taxonomy/type.ttl#Appointment
   compromiso: http://datacenter.app.br/ontology/domain/planner/taxonomy/type.ttl#Appointment

@@ -31,6 +31,7 @@
         <http://datacenter.app.br/ontology/domain/aeco/taxonomy/kind.ttl> ,
         <http://datacenter.app.br/ontology/domain/aeco/taxonomy/material.ttl> ,
         <http://datacenter.app.br/ontology/domain/aeco/taxonomy/discipline.ttl> ,
+        <http://datacenter.app.br/ontology/domain/aeco/taxonomy/discipline_module.ttl> ,
         <http://datacenter.app.br/ontology/domain/aeco/representation/geometry.ttl> ,
         <http://datacenter.app.br/ontology/domain/aeco/representation/bsi_ifc.ttl> ,
         <http://datacenter.app.br/ontology/domain/aeco/representation/encoding.ttl> .
@@ -69,6 +70,14 @@
     rdfs:comment "Discipline taxonomy: the disciplines of the AECO domain (Architectural, Structural, MEP, Civil etc.), each one a specialization of the discipline of the same name of ADIRO Domain Common."@en ,
         "Taxonomia de disciplinas: as disciplinas do domínio AECO (Arquitetura, Estrutura, Instalações, Civil etc.), cada uma especializando a disciplina de mesmo nome do ADIRO Domain Common."@pt-br , "Taxonomía de disciplinas: las disciplinas del dominio AECO (Arquitectura, Estructura, Instalaciones, Civil, etc.), cada una especializando la disciplina del mismo nombre de ADIRO Domain Common."@es-ES ;
     owl:imports <http://datacenter.app.br/ontology/domain/aeco/core/schema.ttl> .
+
+<http://datacenter.app.br/ontology/domain/aeco/taxonomy/discipline_module.ttl>
+    rdf:type owl:Ontology ;
+    rdfs:label "AECO IFC Modules and Disciplines"@en ,
+        "Módulos IFC e Disciplinas do AECO"@pt-br ;
+    rdfs:comment "Draft: the modules of the IFC 4.3 specification that group product entities (domain and shared layers) and the AECO discipline each one belongs to."@en ,
+        "Rascunho: os módulos da especificação IFC 4.3 que agrupam entidades de produto (camadas de domínio e compartilhada) e a disciplina do AECO a que cada um pertence."@pt-br ;
+    owl:imports <http://datacenter.app.br/ontology/domain/aeco/taxonomy/discipline.ttl> .
 
 <http://datacenter.app.br/ontology/domain/aeco/representation/geometry.ttl>
     rdf:type owl:Ontology ;
